@@ -147,6 +147,8 @@ onBeforeUnmount(() => {
 
 .pure-toc-link.is-active {
   border-left-color: hsl(var(--pure-primary));
+  border-radius: 0 0.5rem 0.5rem 0;
+  background-color: hsl(var(--pure-primary) / 0.1);
   color: hsl(var(--pure-primary));
   font-weight: 500;
 }

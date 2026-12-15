@@ -1,19 +1,26 @@
 <script lang="ts" setup>
 import type { PurePost } from '../utils'
 
+import { useSiteConfig } from 'valaxy'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { getTagUrl, readingMinutes, resolveHeroImage, toText } from '../utils'
-import { usePureDate } from '../utils/date'
+import { formatPureDateCN } from '../utils/date'
 
 const props = defineProps<{
   frontmatter: PurePost
 }>()
 
 const route = useRoute()
+const siteConfig = useSiteConfig()
 const cover = computed(() => resolveHeroImage({ ...props.frontmatter, path: route.path }))
-const dateText = usePureDate(props.frontmatter.date)
-const updatedText = usePureDate(props.frontmatter.updated)
+const timezone = computed(() => siteConfig.value.timezone || 'Asia/Shanghai')
+const dateText = computed(() => formatPureDateCN(props.frontmatter.date, timezone.value))
+const updatedText = computed(() => formatPureDateCN(props.frontmatter.updated, timezone.value))
+const showPageInfo = computed(() => {
+  const draft = (props.frontmatter as { draft?: boolean }).draft
+  return Boolean(siteConfig.value.comment?.enable) && props.frontmatter.comment !== false && !draft
+})
 const minutes = computed(() => readingMinutes(props.frontmatter))
 const tags = computed(() => {
   const value = props.frontmatter.tags
@@ -49,7 +56,7 @@ const tags = computed(() => {
       </span>
       <span v-if="updatedText" class="pure-post-meta-item">
         <span>/</span>
-        <span>更新 {{ updatedText }}</span>
+        <span>更新日期 {{ updatedText }}</span>
       </span>
       <span v-if="minutes" class="pure-post-meta-item">
         <span class="i-ri-time-line" aria-hidden="true" />
@@ -78,6 +85,7 @@ const tags = computed(() => {
       <blockquote v-if="frontmatter.description">
         <q>{{ frontmatter.description }}</q>
       </blockquote>
+      <PurePageInfo v-if="showPageInfo" />
       <slot name="description" />
     </div>
 
@@ -134,6 +142,10 @@ const tags = computed(() => {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
+}
+
+.pure-post-meta-item > [class^='i-ri-'] {
+  font-size: 1.125rem;
 }
 
 .pure-post-tags {

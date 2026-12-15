@@ -42,16 +42,35 @@ const cardStyle = computed(() => {
         {{ dateText }}
       </time>
 
-      <div class="pure-preview-main">
-        <h2 class="pure-preview-title">
-          <span v-if="post.top" class="pure-preview-pin">置顶</span>
-          <RouterLink
-            class="pure-preview-link"
-            :to="to"
-          >
-            {{ post.title }}
-          </RouterLink>
-        </h2>
+      <div class="pure-preview-body">
+        <div class="pure-preview-heading">
+          <h2 class="pure-preview-title">
+            <span v-if="post.top" class="pure-preview-pin">置顶</span>
+            <RouterLink
+              class="pure-preview-link"
+              :to="to"
+            >
+              {{ post.title }}
+            </RouterLink>
+          </h2>
+
+          <span class="pure-preview-arrow" aria-hidden="true">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="5" y1="12" x2="19" y2="12" class="pure-arrow-line" />
+              <polyline points="12 5 19 12 12 19" class="pure-arrow-head" />
+            </svg>
+          </span>
+        </div>
 
         <template v-if="detailed">
           <p v-if="post.description" class="pure-preview-desc">
@@ -76,23 +95,6 @@ const cardStyle = computed(() => {
           </ul>
         </template>
       </div>
-
-      <span class="pure-preview-arrow" aria-hidden="true">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <line x1="5" y1="12" x2="19" y2="12" class="pure-arrow-line" />
-          <polyline points="12 5 19 12 12 19" class="pure-arrow-head" />
-        </svg>
-      </span>
     </div>
   </article>
 </template>
@@ -113,7 +115,7 @@ const cardStyle = computed(() => {
 }
 
 .pure-preview-card:hover {
-  background-color: color-mix(in srgb, var(--pure-preview-color, hsl(var(--pure-primary))) 16%, hsl(var(--pure-muted)));
+  background-color: var(--pure-preview-color, hsl(var(--pure-muted)));
 }
 
 .pure-preview-inner {
@@ -125,27 +127,42 @@ const cardStyle = computed(() => {
   padding: 0.625rem 1.25rem;
 }
 
+/* detailed：与旧站一致，移动端 px-4 py-2.5，sm 起 px-5 py-5 */
 .is-detailed .pure-preview-inner {
-  padding-top: 1.25rem;
-  padding-bottom: 1.25rem;
+  padding: 0.625rem 1rem;
+}
+
+.is-detailed.has-cover .pure-preview-inner {
+  padding-top: 6rem;
 }
 
 .pure-preview-date {
+  min-width: 95px;
   color: hsl(var(--pure-muted-foreground));
   font-size: 0.75rem;
   line-height: 1rem;
   white-space: nowrap;
 }
 
-.pure-preview-main {
+.pure-preview-body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.25rem;
   min-width: 0;
 }
 
+.pure-preview-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+}
+
 .pure-preview-title {
+  flex: 1;
+  min-width: 0;
   margin: 0;
   color: inherit;
   font-size: 1rem;
@@ -183,6 +200,39 @@ const cardStyle = computed(() => {
 .pure-preview-card:focus-within {
   outline: 2px solid var(--pure-preview-color, hsl(var(--pure-primary)));
   outline-offset: 2px;
+}
+
+.pure-preview-arrow {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  margin-block: 0.25rem;
+  color: hsl(var(--pure-muted-foreground));
+  transition: color 0.25s ease;
+}
+
+.pure-preview-card:hover .pure-preview-arrow {
+  color: var(--pure-preview-color, hsl(var(--pure-primary)));
+}
+
+.pure-arrow-line {
+  transform: translateX(1rem) scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s ease-in-out;
+}
+
+.pure-arrow-head {
+  transform: translateX(0);
+  transition: transform 0.3s ease-in-out;
+}
+
+.pure-preview-card:hover .pure-arrow-line {
+  transform: translateX(0.25rem) scaleX(1);
+}
+
+.pure-preview-card:hover .pure-arrow-head {
+  transform: translateX(0.25rem);
 }
 
 .pure-preview-desc {
@@ -246,49 +296,6 @@ const cardStyle = computed(() => {
   background-color: hsl(var(--pure-card));
 }
 
-.pure-preview-arrow {
-  position: absolute;
-  top: 50%;
-  right: 1.25rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: -0.5rem;
-  color: hsl(var(--pure-muted-foreground));
-  transition: color 0.25s ease;
-}
-
-.pure-preview-card:hover .pure-preview-arrow {
-  color: var(--pure-preview-color, hsl(var(--pure-primary)));
-}
-
-.pure-arrow-line {
-  transform: translateX(1rem) scaleX(0);
-  transform-origin: center;
-  transition: transform 0.3s ease-in-out;
-}
-
-.pure-arrow-head {
-  transform: translateX(0);
-  transition: transform 0.3s ease-in-out;
-}
-
-.pure-preview-card:hover .pure-arrow-line {
-  transform: translateX(0.25rem) scaleX(1);
-}
-
-.pure-preview-card:hover .pure-arrow-head {
-  transform: translateX(0.25rem);
-}
-
-.is-detailed {
-  min-height: 0;
-}
-
-.is-detailed.has-cover .pure-preview-inner {
-  padding-right: min(45%, 16rem);
-}
-
 .pure-preview-cover {
   position: absolute;
   top: 0;
@@ -307,57 +314,34 @@ const cardStyle = computed(() => {
   opacity: 0.7;
 }
 
-@media (max-width: 640px) {
-  .is-detailed.has-cover .pure-preview-inner {
-    padding-right: 1rem;
-    padding-top: 1rem;
+@media (min-width: 640px) {
+  .pure-preview-card:not(.is-detailed) .pure-preview-inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
   }
 
-  .is-detailed .pure-preview-date {
-    margin-bottom: 0.25rem;
+  .is-detailed .pure-preview-inner {
+    padding: 1.25rem;
   }
 
-  .pure-preview-cover {
-    top: auto;
-    bottom: 0;
-    width: 100%;
-    height: 40%;
-    opacity: 0.35;
-    -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 100%);
-    mask-image: linear-gradient(to top, transparent 0%, #000 100%);
+  .pure-preview-desc {
+    -webkit-line-clamp: 3;
   }
 
-  .pure-preview-card:hover .pure-preview-cover {
-    opacity: 0.5;
+  .has-cover .pure-preview-desc {
+    margin-right: 6rem;
   }
 }
 
-@media (min-width: 640px) {
-  .pure-preview-inner {
-    flex-direction: row;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .pure-preview-main {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .is-detailed .pure-preview-main {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.25rem;
-  }
-
-  .pure-preview-title {
-    flex: 1;
-  }
-
-  .pure-preview-arrow {
-    position: static;
-    margin-top: 0;
+@media (max-width: 767px) {
+  .pure-preview-cover {
+    right: auto;
+    left: 0;
+    width: 100%;
+    height: 66.6667%;
+    -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 100%);
+    mask-image: linear-gradient(to top, transparent 0%, #000 100%);
   }
 }
 </style>

@@ -1,9 +1,9 @@
 @use 'valaxy/client/styles/mixins/index.scss' as *;
 
-// use common code styles, you also can override them or copy/modify them
+// Valaxy 1.6.4 原生 Markdown 排版（tokens / typography / blockquote / list / code / table / media / footnote）
+@use 'valaxy/client/styles/markdown/index.scss';
+// 代码块与自定义容器等组件样式（沿用 starter 引入，保证代码块交互与容器样式完整）
 @use 'valaxy/client/styles/common/code.scss' as *;
-@use 'valaxy/client/styles/common/markdown.scss' as *;
-
 @use 'valaxy/client/styles/components/code.scss' as *;
 @use 'valaxy/client/styles/components/code-group.scss' as *;
 @use 'valaxy/client/styles/components/custom-block.scss' as *;
@@ -33,8 +33,15 @@ html.dark {
   h6 {
     color: var(--va-c-text-1);
     font-family: var(--va-font-family-base);
-    font-weight: 700;
+    font-weight: 600;
     scroll-margin-top: 6rem;
+  }
+
+  /* 旧站 prose 标题无下边框 */
+  h1,
+  h2 {
+    padding-bottom: 0;
+    border-bottom: 0;
   }
 
   ul {

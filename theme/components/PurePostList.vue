@@ -48,7 +48,7 @@ const posts = computed(() => {
 .pure-post-list {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;

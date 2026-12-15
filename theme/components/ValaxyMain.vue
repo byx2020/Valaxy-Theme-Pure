@@ -35,11 +35,6 @@ const backTo = computed(() => path.value.startsWith('/terms') ? '/terms' : '/')
       <article class="pure-article">
         <PurePostHeader :frontmatter="post" />
 
-        <details class="pure-toc-mobile">
-          <summary>目录</summary>
-          <PureTOC />
-        </details>
-
         <div class="markdown-body pure-markdown">
           <ValaxyMd :frontmatter="frontmatter">
             <slot name="main-content-md" />
@@ -118,29 +113,10 @@ const backTo = computed(() => path.value.startsWith('/terms') ? '/terms' : '/')
 
 .pure-aside-sticky {
   position: sticky;
-  top: 6rem;
-  max-height: calc(100vh - 8rem);
+  top: 5rem;
+  max-height: calc(100vh - 7rem);
   overflow-y: auto;
   padding-right: 0.25rem;
-}
-
-.pure-toc-mobile {
-  margin-top: 1.25rem;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid hsl(var(--pure-border));
-  border-radius: 0.75rem;
-  background-color: hsl(var(--pure-card));
-}
-
-.pure-toc-mobile summary {
-  color: hsl(var(--pure-foreground));
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.pure-toc-mobile :deep(.pure-toc) {
-  margin-top: 0.75rem;
 }
 
 .pure-comment-section {
@@ -155,7 +131,7 @@ const backTo = computed(() => path.value.startsWith('/terms') ? '/terms' : '/')
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   .pure-article-layout {
     grid-template-columns: minmax(0, 1fr) 15rem;
     gap: 2.5rem;
@@ -163,10 +139,6 @@ const backTo = computed(() => path.value.startsWith('/terms') ? '/terms' : '/')
 
   .pure-article-aside {
     display: block;
-  }
-
-  .pure-toc-mobile {
-    display: none;
   }
 }
 </style>

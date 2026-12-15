@@ -57,6 +57,7 @@
     "@iconify-json/simple-icons": "catalog:",
     "@valaxyjs/utils": "catalog:",
     "@vueuse/core": "catalog:",
+    "@waline/client": "catalog:",
     "qrcode": "catalog:",
     "valaxy-addon-waline": "catalog:",
     "vue-i18n": "catalog:"

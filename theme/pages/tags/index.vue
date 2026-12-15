@@ -25,13 +25,9 @@ const tagList = computed(() => {
       Tags
     </h1>
 
-    <p class="pure-tags-summary">
-      共 {{ tagList.length }} 个标签
-    </p>
-
     <ul class="pure-tag-cloud">
       <li v-for="item in tagList" :key="item.name">
-        <RouterLink class="pure-tag-pill" :to="getTagUrl(item.name)">
+        <RouterLink class="pure-tag-pill" :class="{ 'is-popular': item.count > 1 }" :to="getTagUrl(item.name)">
           <span>{{ item.name }}</span>
           <span class="pure-tag-count">{{ item.count }}</span>
         </RouterLink>
@@ -72,6 +68,11 @@ const tagList = computed(() => {
     color 0.2s ease,
     background-color 0.2s ease,
     border-color 0.2s ease;
+}
+
+.pure-tag-pill.is-popular {
+  padding: 0.375rem 0.9375rem;
+  font-size: 1.125rem;
 }
 
 .pure-tag-pill:hover {

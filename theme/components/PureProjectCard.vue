@@ -88,8 +88,13 @@ defineProps<{
   display: flex;
   flex-direction: column;
   gap: 0.125rem;
-  padding: 3rem 1.25rem 1rem;
-  background: linear-gradient(to bottom, transparent 0%, hsl(var(--pure-card) / 0.9) 80%);
+  padding: 9rem 1.25rem 1rem;
+  background: linear-gradient(to bottom, transparent 0%, hsl(var(--pure-card)) 80%);
+  transition: background 0.2s ease;
+}
+
+.pure-project-card:hover .pure-project-fg {
+  background: linear-gradient(to bottom, transparent 0%, hsl(var(--pure-card)) 100%);
 }
 
 .pure-project-title {

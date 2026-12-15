@@ -23,7 +23,9 @@ const groups = computed(() => {
       map.set(year, [])
     map.get(year)!.push(post)
   }
-  return [...map.entries()].map(([year, items]) => ({ year, items }))
+  return [...map.entries()]
+    .map(([year, items]) => ({ year, items }))
+    .sort((a, b) => Number(b.year) - Number(a.year))
 })
 </script>
 
@@ -40,54 +42,35 @@ const groups = computed(() => {
       归档
     </h1>
 
-    <div class="pure-archive">
-      <section v-for="group in groups" :key="group.year" class="pure-archive-year">
-        <div class="pure-archive-year-head">
-          <span class="pure-archive-year-num" aria-hidden="true">{{ group.year }}</span>
-          <h2 class="pure-archive-year-title">
-            {{ group.year }}
-            <span class="pure-archive-count">{{ group.items.length }} 篇</span>
-          </h2>
-        </div>
-
-        <ul class="pure-archive-list">
-          <li v-for="post in group.items" :key="post.path" class="pure-archive-item">
-            <time class="pure-archive-date" :datetime="String(post.updated || post.date || '')">
-              {{ formatPureDate(post.updated || post.date) }}
-            </time>
-            <RouterLink class="pure-archive-link" :to="post.path || '/'">
-              {{ post.title }}
-            </RouterLink>
-          </li>
-        </ul>
-      </section>
-    </div>
+    <section class="pure-archive" aria-label="文章列表">
+      <div v-for="group in groups" :key="group.year" class="pure-archive-year">
+        <h2 class="pure-archive-year-num" aria-hidden="true">
+          {{ group.year }}
+        </h2>
+        <p class="pure-archive-count">
+          {{ group.items.length }} 篇
+        </p>
+        <PurePostList :posts="group.items" />
+      </div>
+    </section>
   </main>
 </template>
 
 <style scoped>
-.pure-archive {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
+/* 对齐旧站 archives：大号描边年份水印 + 「N 篇」+ 紧凑文章卡片 */
 .pure-archive-year {
   position: relative;
-  padding-top: 2rem;
-}
-
-.pure-archive-year-head {
-  position: relative;
+  margin-top: 5rem;
 }
 
 .pure-archive-year-num {
   position: absolute;
-  top: -2rem;
-  left: -0.5rem;
+  top: -4rem;
+  left: -1.5rem;
   z-index: 0;
+  margin: 0;
   color: transparent;
-  font-size: clamp(4rem, 10vw, 6rem);
+  font-size: 8rem;
   font-weight: 700;
   line-height: 1;
   opacity: 0.12;
@@ -100,73 +83,16 @@ const groups = computed(() => {
   opacity: 0.25;
 }
 
-.pure-archive-year-title {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  margin: 0 0 1rem;
-  color: hsl(var(--pure-foreground));
-  font-size: 1.5rem;
-  font-weight: 500;
-}
-
 .pure-archive-count {
+  margin: 0 0 0.25rem;
+  padding-inline: 1.25rem;
   color: hsl(var(--pure-muted-foreground));
-  font-size: 0.875rem;
-  font-weight: 400;
-}
-
-.pure-archive-list {
-  position: relative;
-  z-index: 1;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-left: 1px solid hsl(var(--pure-border));
-}
-
-.pure-archive-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.625rem 0 0.625rem 1rem;
-  border-left: 2px solid transparent;
-  margin-left: -1px;
-  transition: border-color 0.2s ease;
-}
-
-.pure-archive-item:hover {
-  border-left-color: hsl(var(--pure-primary));
-}
-
-.pure-archive-date {
-  color: hsl(var(--pure-muted-foreground));
-  font-size: 0.75rem;
-  line-height: 1.2;
-}
-
-.pure-archive-link {
-  color: hsl(var(--pure-foreground));
   font-size: 1rem;
   line-height: 1.5;
-  text-decoration: none;
 }
 
-.pure-archive-link:hover {
-  color: hsl(var(--pure-primary));
-}
-
-@media (min-width: 640px) {
-  .pure-archive-item {
-    flex-direction: row;
-    align-items: baseline;
-    gap: 1rem;
-  }
-
-  .pure-archive-date {
-    min-width: 6.5rem;
-  }
+.pure-archive-year :deep(.pure-post-list) {
+  position: relative;
+  z-index: 1;
 }
 </style>

@@ -26,6 +26,7 @@ catalog:
   '@unocss/eslint-plugin': ^66.5.10
   '@valaxyjs/utils': 1.6.4
   '@vueuse/core': ^15.1.0
+  '@waline/client': ^3.17.0
   bumpp: ^12.3.0
   eslint: ^9.39.1
   eslint-plugin-format: ^1.1.0
