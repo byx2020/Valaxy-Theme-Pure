@@ -3,11 +3,11 @@
   "type": "module",
   "version": "0.1.0",
   "packageManager": "pnpm@10.34.4",
-  "description": "Pure theme for Valaxy",
+  "description": "A Pure-style theme for Valaxy",
   "author": {
-    "email": "me@yunyoujun.cn",
-    "name": "YunYouJun",
-    "url": "https://www.yunyoujun.cn"
+    "email": "byx2020@outlook.es",
+    "name": "byx2020",
+    "url": "https://www.byx2020.com"
   },
   "license": "MIT",
   "repository": {
@@ -17,8 +17,9 @@
   },
   "keywords": [
     "valaxy",
-    "theme",
-    "starter",
+    "valaxy-theme",
+    "pure",
+    "blog",
     "vue"
   ],
   "exports": {
