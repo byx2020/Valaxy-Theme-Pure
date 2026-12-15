@@ -4,17 +4,20 @@
 $common: () !default;
 $common: map.merge((), $common);
 
-// palette
+// palette（对齐旧站 www.byx2020.com 的 app.css）
 $light: (
-  'c-brand': #3e88f6,
-  'c-link': 'var(--st-c-brand)',
+  'c-brand': #9200d1,
+  'c-link': 'var(--pure-c-brand)',
 
-  'c-text': #101820,
+  'c-text': #09090b,
 ) !default;
 $light: map.merge((), $light);
 
 $dark: (
-  'c-text': #f0f8ff,
+  'c-brand': #9470db,
+  'c-link': 'var(--pure-c-brand)',
+
+  'c-text': #fafafa,
 ) !default;
 $dark: map.merge((), $dark);
 

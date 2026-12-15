@@ -11,28 +11,44 @@ export const defaultThemeConfig: ThemeConfig = {
   },
 
   colors: {
-    primary: '#0078E7',
+    primary: '#9200D1',
+  },
+
+  home: {
+    socials: [],
+    quote: {
+      enable: true,
+      server: '/quotes.json',
+      fallback: ['众星罗列夜明深，岩点孤灯月未沉'],
+    },
+    projects: {
+      title: '主要',
+      items: [],
+    },
+    posts: {
+      title: '文章',
+      limit: 9,
+      moreText: '更多我的文章',
+      moreLink: '/posts',
+    },
   },
 
   footer: {
-    since: 2022,
-    icon: {
-      name: 'i-ri-cloud-line',
-      animated: true,
-      color: 'var(--va-c-primary)',
-      url: 'https://sponsors.yunyoujun.cn',
-      title: 'Sponsor YunYouJun',
-    },
-
+    since: 2020,
     powered: true,
-
+    social: [],
     beian: {
       enable: false,
       icp: '',
     },
   },
 
-  nav: [],
+  nav: [
+    { text: '文章', link: '/posts' },
+    { text: '归档', link: '/archives' },
+    { text: '标签', link: '/tags' },
+    { text: '关于', link: '/about' },
+  ],
 }
 
 // write a vite plugin
@@ -41,14 +57,14 @@ export function themePlugin(options: ResolvedValaxyOptions<ThemeConfig>): Plugin
   const themeConfig = options.config.themeConfig || {}
 
   return {
-    name: 'valaxy-theme-starter',
+    name: 'valaxy-theme-pure',
 
     config() {
       return {
         css: {
           preprocessorOptions: {
             scss: {
-              additionalData: `$c-primary: ${themeConfig.colors?.primary || '#0078E7'} !default;`,
+              additionalData: `$c-primary: ${themeConfig.colors?.primary || '#9200D1'} !default;`,
             },
           },
         },
@@ -59,6 +75,11 @@ export function themePlugin(options: ResolvedValaxyOptions<ThemeConfig>): Plugin
   }
 }
 
+function addIcon(safelist: string[], icon?: string) {
+  if (icon && icon.startsWith('i-') && !safelist.includes(icon))
+    safelist.push(icon)
+}
+
 /**
  * generateSafelist by config
  * @param themeConfig
@@ -66,9 +87,9 @@ export function themePlugin(options: ResolvedValaxyOptions<ThemeConfig>): Plugin
 export function generateSafelist(themeConfig: ThemeConfig) {
   const safelist: string[] = []
 
-  const footerIcon = themeConfig.footer?.icon?.name
-  if (footerIcon)
-    safelist.push(footerIcon)
+  ;(themeConfig.nav || []).forEach(item => addIcon(safelist, item.icon))
+  ;(themeConfig.footer?.social || []).forEach(item => addIcon(safelist, item.icon))
+  ;(themeConfig.home?.socials || []).forEach(item => addIcon(safelist, item.icon))
 
   return safelist
 }

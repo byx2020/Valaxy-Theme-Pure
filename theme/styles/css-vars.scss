@@ -1,10 +1,10 @@
 @use './vars' as *;
 @use 'valaxy/client/styles/mixins/index.scss' as * with (
-  $namespace: 'st'
+  $namespace: 'pure'
 );
 
 :root {
-  --un-prose-links: var(--st-c-link);
+  --un-prose-links: var(--pure-c-link);
 
   @include set-css-var-from-map($common);
   @include set-css-var-from-map($z-index, 'z');
@@ -19,8 +19,70 @@ html.dark {
 }
 
 :root {
+  /* 旧站使用系统字体栈 */
   --va-font-family-base:
-    'Chinese Quotes', 'Inter var', 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
-    Roboto, 'Helvetica Neue', Helvetica, Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-    'Segoe UI Symbol', 'Noto Color Emoji';
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei',
+    sans-serif;
+}
+
+/* ===== Pure 配色基线：与旧站 www.byx2020.com 的 app.css 一致 =====
+ * 通道值沿用旧站 HSL 写法，便于后续与旧站逐项对照。
+ * 选择器用 html:root / html.dark:root，特异性高于 Valaxy 的 :root 与 .dark。 */
+html:root {
+  --pure-primary: 282 100% 41%;
+  --pure-foreground: 240 10% 3.9%;
+  --pure-muted-foreground: 240 3.8% 28.1%;
+  --pure-background: 240 67% 99%;
+  --pure-muted: 240 4.8% 95%;
+  --pure-card: 0 0% 100%;
+  --pure-border: 295 30% 66%;
+  --pure-input: 240 5.9% 90%;
+  --pure-ring: 240 5.9% 10%;
+  --pure-radius: 0.5rem;
+
+  --va-c-primary: hsl(var(--pure-primary));
+  --va-c-primary-light: hsl(var(--pure-primary) / 0.16);
+  --va-c-primary-lighter: hsl(var(--pure-primary) / 0.28);
+  --va-c-brand: hsl(var(--pure-primary));
+  --va-c-brand-soft: hsl(var(--pure-primary) / 0.12);
+  --va-c-link: hsl(var(--pure-primary));
+  --va-c-text-1: hsl(var(--pure-foreground));
+  --va-c-text-2: hsl(var(--pure-muted-foreground));
+  --va-c-text-3: hsl(var(--pure-muted-foreground) / 0.8);
+  --va-c-text-light: hsl(var(--pure-muted-foreground));
+  --va-c-text-dark: hsl(var(--pure-foreground));
+  --va-c-bg: hsl(var(--pure-background));
+  --va-c-bg-light: hsl(var(--pure-background));
+  --va-c-bg-soft: hsl(var(--pure-muted));
+  --va-c-bg-mute: hsl(var(--pure-muted));
+  --va-c-divider: hsl(var(--pure-border));
+}
+
+html.dark:root {
+  --pure-primary: 260 60% 65%;
+  --pure-foreground: 0 0% 98%;
+  --pure-muted-foreground: 240 5% 74.9%;
+  --pure-background: 240 20.54% 5.2%;
+  --pure-muted: 240 5.9% 12%;
+  --pure-card: 240 10% 3.9%;
+  --pure-border: 295 30% 33%;
+  --pure-input: 240 3.7% 15.9%;
+  --pure-ring: 240 4.9% 83.9%;
+
+  --va-c-primary: hsl(var(--pure-primary));
+  --va-c-primary-light: hsl(var(--pure-primary) / 0.24);
+  --va-c-primary-lighter: hsl(var(--pure-primary) / 0.36);
+  --va-c-brand: hsl(var(--pure-primary));
+  --va-c-brand-soft: hsl(var(--pure-primary) / 0.18);
+  --va-c-link: hsl(var(--pure-primary));
+  --va-c-text-1: hsl(var(--pure-foreground));
+  --va-c-text-2: hsl(var(--pure-muted-foreground));
+  --va-c-text-3: hsl(var(--pure-muted-foreground) / 0.8);
+  --va-c-text-light: hsl(var(--pure-muted-foreground));
+  --va-c-text-dark: hsl(var(--pure-foreground));
+  --va-c-bg: hsl(var(--pure-background));
+  --va-c-bg-light: hsl(var(--pure-background));
+  --va-c-bg-soft: hsl(var(--pure-muted));
+  --va-c-bg-mute: hsl(var(--pure-muted));
+  --va-c-divider: hsl(var(--pure-border));
 }

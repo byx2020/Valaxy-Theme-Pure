@@ -21,14 +21,14 @@ Use `pnpm docs:dev` to edit this documentation separately. Run `pnpm build` to v
 Once the theme is published, install it in an existing Valaxy project:
 
 ```sh
-pnpm add valaxy-theme-starter
+pnpm add valaxy-theme-pure
 ```
 
 ```ts
 import { defineValaxyConfig } from 'valaxy'
 
 export default defineValaxyConfig({
-  theme: 'starter',
+  theme: 'pure',
 })
 ```
 

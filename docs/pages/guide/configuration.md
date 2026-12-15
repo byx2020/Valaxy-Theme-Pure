@@ -10,11 +10,11 @@ Configure the theme in your blog’s `valaxy.config.ts`. Site metadata such as t
 Set `timezone` in `site.config.ts` to format publication dates in your preferred time zone, for example `Asia/Shanghai`. The theme uses UTC when it is unset so dates stay consistent between static rendering and the browser.
 
 ```ts
-import type { ThemeConfig } from 'valaxy-theme-starter'
+import type { ThemeConfig } from 'valaxy-theme-pure'
 import { defineValaxyConfig } from 'valaxy'
 
 export default defineValaxyConfig<ThemeConfig>({
-  theme: 'starter',
+  theme: 'pure',
   themeConfig: {
     colors: { primary: '#0078E7' },
     nav: [

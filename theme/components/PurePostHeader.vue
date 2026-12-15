@@ -1,0 +1,198 @@
+<script lang="ts" setup>
+import type { PurePost } from '../utils'
+
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+import { getTagUrl, readingMinutes, resolveHeroImage, toText } from '../utils'
+import { usePureDate } from '../utils/date'
+
+const props = defineProps<{
+  frontmatter: PurePost
+}>()
+
+const route = useRoute()
+const cover = computed(() => resolveHeroImage({ ...props.frontmatter, path: route.path }))
+const dateText = usePureDate(props.frontmatter.date)
+const updatedText = usePureDate(props.frontmatter.updated)
+const minutes = computed(() => readingMinutes(props.frontmatter))
+const tags = computed(() => {
+  const value = props.frontmatter.tags
+  return Array.isArray(value) ? value : value ? [value] : []
+})
+</script>
+
+<template>
+  <header class="pure-post-header">
+    <div v-if="cover" class="pure-hero">
+      <img
+        class="pure-hero-img"
+        :src="cover"
+        :alt="toText(frontmatter.heroImage?.alt || frontmatter.title)"
+        fetchpriority="high"
+        loading="eager"
+        decoding="async"
+      >
+      <img
+        class="pure-hero-blur"
+        :src="cover"
+        alt=""
+        aria-hidden="true"
+        fetchpriority="high"
+        loading="eager"
+      >
+    </div>
+
+    <div class="pure-post-meta">
+      <span class="pure-post-meta-item">
+        <span class="i-ri-calendar-line" aria-hidden="true" />
+        <time :datetime="String(frontmatter.date || '')">{{ dateText }}</time>
+      </span>
+      <span v-if="updatedText" class="pure-post-meta-item">
+        <span>/</span>
+        <span>更新 {{ updatedText }}</span>
+      </span>
+      <span v-if="minutes" class="pure-post-meta-item">
+        <span class="i-ri-time-line" aria-hidden="true" />
+        {{ minutes }} min
+      </span>
+      <span v-if="frontmatter.language" class="pure-post-meta-item">
+        <span class="i-ri-earth-line" aria-hidden="true" />
+        {{ frontmatter.language }}
+      </span>
+      <span v-if="tags.length" class="pure-post-meta-item pure-post-tags">
+        <span class="i-ri-hashtag" aria-hidden="true" />
+        <template v-for="(tag, index) in tags" :key="tag">
+          <RouterLink class="pure-post-tag" :to="getTagUrl(tag)">
+            {{ tag }}
+          </RouterLink>
+          <span v-if="index < tags.length - 1" aria-hidden="true">/</span>
+        </template>
+      </span>
+    </div>
+
+    <h1 class="pure-post-title">
+      {{ frontmatter.title }}
+    </h1>
+
+    <div class="pure-post-desc">
+      <blockquote v-if="frontmatter.description">
+        <q>{{ frontmatter.description }}</q>
+      </blockquote>
+      <slot name="description" />
+    </div>
+
+    <div class="pure-post-divider" aria-hidden="true" />
+  </header>
+</template>
+
+<style scoped>
+.pure-post-header {
+  width: 100%;
+}
+
+.pure-hero {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.pure-hero-img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  max-width: 65ch;
+  height: auto;
+  border-radius: 1rem;
+  object-fit: contain;
+}
+
+.pure-hero-blur {
+  position: absolute;
+  top: 1rem;
+  right: 0;
+  z-index: 0;
+  width: 100%;
+  max-width: 65ch;
+  height: 100%;
+  border-radius: 1.5rem;
+  object-fit: cover;
+  opacity: 0.6;
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+.pure-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  color: hsl(var(--pure-muted-foreground));
+  font-size: 0.75rem;
+  line-height: 1.5rem;
+}
+
+.pure-post-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pure-post-tags {
+  flex-wrap: wrap;
+}
+
+.pure-post-tag {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pure-post-tag:hover {
+  color: hsl(var(--pure-primary));
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.pure-post-title {
+  margin: 1.5rem 0 0.5rem;
+  color: hsl(var(--pure-foreground));
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 2rem;
+}
+
+.pure-post-desc {
+  margin-top: 0.75rem;
+  font-style: italic;
+}
+
+.pure-post-desc blockquote {
+  margin: 0;
+  color: hsl(var(--pure-muted-foreground));
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.pure-post-divider {
+  width: 50%;
+  margin-top: 1rem;
+  border-top: 1px solid hsl(var(--pure-border));
+}
+
+@media (min-width: 640px) {
+  .pure-post-title {
+    margin-top: 1.5rem;
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+
+  .pure-post-divider {
+    width: 33.3333%;
+    margin-top: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .pure-post-divider {
+    margin-inline: auto;
+  }
+}
+</style>

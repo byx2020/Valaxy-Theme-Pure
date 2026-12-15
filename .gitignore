@@ -69,3 +69,7 @@ demo/public/atom.xml
 demo/public/feed.xml
 demo/public/feed.json
 demo/public/valaxy-fuse-list.json
+
+# 独立输出目录的验证性构建产物（避免触发批量删除保护）
+dist-verify/
+dist-verify*/

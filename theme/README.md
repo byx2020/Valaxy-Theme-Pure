@@ -1,9 +1,116 @@
-# Valaxy Theme Starter
+# Valaxy Theme Pure
 
-A minimal theme for Valaxy 1.0.0-rc.11 and Vue 3. Source files are shipped so Valaxy can discover and extend the theme.
+Valaxy 1.6.4 主题，复刻 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure) / [www.byx2020.com](https://www.byx2020.com/) 的视觉风格（紫色主题色、系统字体栈、极简单栏 + 文章右侧目录）。
 
-To develop your own theme, start with the [workspace template](https://github.com/valaxyjs/valaxy-theme-starter), run `pnpm theme:init <name>`, and follow its README. To use the published starter in an existing blog, install `valaxy-theme-starter` and configure `theme: 'starter'` in `valaxy.config.ts`.
+## 安装与消费
 
-Layouts: `home`, `post`, `default` and `404`. Theme options, including navigation, colors and footer settings, are declared in `types/index.d.ts`. Site identity and article content belong in the consuming blog.
+```bash
+pnpm add valaxy-theme-pure valaxy
+```
+
+在站点 `valaxy.config.ts` 中：
+
+```ts
+import type { ThemeConfig } from 'valaxy-theme-pure'
+import { defineValaxyConfig } from 'valaxy'
+
+export default defineValaxyConfig<ThemeConfig>({
+  theme: 'pure',
+  themeConfig: {
+    colors: { primary: '#9200D1' },
+    nav: [
+      { text: '文章', link: '/posts' },
+      { text: '友链', link: '/links' },
+      { text: '关于', link: '/about' },
+    ],
+    footer: {
+      since: 2020,
+      powered: true,
+      social: [{ name: 'GitHub', link: 'https://github.com/byx2020', icon: 'i-ri-github-line' }],
+    },
+  },
+})
+```
+
+站点身份、导航、首页内容（`themeConfig.home`）、文章与自定义页面均放在使用方站点仓库；主题保持可复用。
+
+## 页面与布局
+
+| 路由/布局                                                      | 说明                                                                                                                   |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `pages/index.vue`（`home`）                                    | 首页：头像、作者、品牌色社交图标栏、随机语录、关于、主要项目卡片、最近 9 篇（仅首页过滤 `hide: 'index'`）              |
+| `pages/posts/index.vue`、`pages/posts/[page].vue`              | 文章列表与分页；支持 `/posts` 与 `/posts/2`（需站点在 `vite.config.ts` 的 `ssgOptions.includedRoutes` 注入分页路由）   |
+| `pages/archives/index.vue`                                     | 按年份分组的归档                                                                                                       |
+| `pages/tags/index.vue`、`pages/tags/[tag].vue`                 | 标签云与标签文章列表（SSG 需注入各标签路由）                                                                           |
+| `pages/search/index.vue`                                       | 基于 Valaxy `useLocalSearch` 的本地搜索                                                                                |
+| `pages/404.md` + `layouts/404.vue`                             | 404 页面                                                                                                               |
+| `layouts/post.vue` + `ValaxyMain.vue`                          | 文章页：封面（`heroImage`）、元信息、标题、摘要、右侧/移动端目录、正文、版权框（复制链接/二维码/分享）、上下篇、评论区 |
+| `layouts/default.vue`、`layouts/posts.vue`、`layouts/home.vue` | 壳子布局                                                                                                               |
+
+## 主题配置
+
+类型见 `types/index.d.ts`：
+
+- `colors.primary`：主题色（默认 `#9200D1`）
+- `nav`：导航项 `{ text, link }[]`
+- `footer`：`since`、`powered`、`social`、`beian`
+- `home`：`avatar`、`author`、`socials`、`quote`、`about`、`projects`、`posts`
+- `outline`：继承 Valaxy 默认主题配置
+
+## 文章 frontmatter 扩展
+
+沿用 Valaxy 原生字段（`date`、`updated`、`tags`、`hide: 'index' | true`、`draft`、`top` 等），并额外支持：
+
+```yaml
+language: 中文
+heroImage: {src: image/xxx.webp, color: '#B4C6DA'}
+```
+
+`heroImage.src` 相对文章目录解析；构建时封面需同时存在于站点 `public/images/covers/<slug>.webp`（站点迁移脚本会自动复制），主题会优先匹配 glob，未命中时回退该公共路径。
+
+## 评论（Waline）
+
+主题内置 `PureComment.vue`，懒加载 `valaxy-addon-waline` 的 `WalineClient`：
+
+```bash
+pnpm add valaxy-addon-waline
+```
+
+```ts
+import { addonWaline } from 'valaxy-addon-waline'
+
+export default defineValaxyConfig({
+  addons: [
+    addonWaline({
+      serverURL: 'https://waline.example.com/',
+      emoji: ['qq', 'tieba', 'bmoji', 'weibo'],
+      reaction: ['/icons/heart-item.svg'],
+    }),
+  ],
+})
+```
+
+站点 `siteConfig.comment.enable = true` 时开启，`comment.lazy` 控制进入视口后懒加载。评论 path 使用 addon 默认 `route.path.replace(/\/$/, '') || '/'`（与旧站无尾斜杠规则一致）。
+
+## 开发与验证
+
+```bash
+pnpm install
+pnpm dev                 # demo 开发服务器
+pnpm lint
+pnpm test
+pnpm typecheck
+pnpm --dir demo exec valaxy build --ssg --output dist-verify-<n>
+pnpm pack:theme          # 输出 artifacts/valaxy-theme-pure-0.1.0.tgz
+```
+
+> Valaxy 1.6.4 自带的 `client/config.ts` 在 TS 下会报两条上游 `TS2578`（`@ts-expect-error` 未使用），`scripts/typecheck.mjs` 仅过滤这两条已知诊断，其余类型错误照常失败。
+
+## 兼容性与限制
+
+- Valaxy `1.6.4`（peer `>=1.0.0-rc.11 <2`）、Vue `^3.5.46`、Vue Router `^5.6.0`。
+- 图片暂未做响应式尺寸/WebP 优化（沿用旧站源文件）；Valaxy 无 `astro:assets`。
+- 目录高亮依赖 `useOutline()`，由客户端挂载后生成。
+- `docs/` 为后续 `docs.byx2020.com` 的 press 文档素材，不随主题发布。
 
 MIT. See LICENSE.

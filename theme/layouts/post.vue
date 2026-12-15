@@ -1,7 +1,5 @@
 <template>
   <Layout>
-    <StarterArticle>
-      <RouterView />
-    </StarterArticle>
+    <RouterView />
   </Layout>
 </template>

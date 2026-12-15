@@ -1,4 +1,4 @@
-import type { ThemeConfig } from 'valaxy-theme-starter'
+import type { ThemeConfig } from 'valaxy-theme-pure'
 import { defineValaxyConfig } from 'valaxy'
 
 /**
@@ -6,7 +6,7 @@ import { defineValaxyConfig } from 'valaxy'
  * do not use export const config to avoid defu conflict
  */
 export default defineValaxyConfig<ThemeConfig>({
-  theme: 'starter',
+  theme: 'pure',
 
   themeConfig: {
     // colors: {
@@ -14,14 +14,14 @@ export default defineValaxyConfig<ThemeConfig>({
     // },
 
     nav: [
-      { text: 'Documentation', link: 'https://starter.valaxy.site/docs/' },
+      { text: 'Documentation', link: 'https://example.com/docs/' },
       {
         text: 'GitHub',
-        link: 'https://github.com/valaxyjs/valaxy-theme-starter',
+        link: 'https://github.com/byx2020/valaxy-theme-pure',
       },
       {
         text: 'RSS',
-        link: 'https://starter.valaxy.site/atom.xml',
+        link: 'https://example.com/atom.xml',
       },
       {
         text: 'Discord',

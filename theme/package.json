@@ -1,19 +1,18 @@
 {
-  "name": "valaxy-theme-starter",
+  "name": "valaxy-theme-pure",
   "type": "module",
-  "version": "0.3.4",
+  "version": "0.1.0",
   "packageManager": "pnpm@10.34.4",
-  "description": "AI-ready starter theme for Valaxy",
+  "description": "Pure theme for Valaxy",
   "author": {
     "email": "me@yunyoujun.cn",
     "name": "YunYouJun",
     "url": "https://www.yunyoujun.cn"
   },
   "license": "MIT",
-  "homepage": "https://starter.valaxy.site",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/valaxyjs/valaxy-theme-starter.git",
+    "url": "git+https://github.com/byx2020/valaxy-theme-pure.git",
     "directory": "theme"
   },
   "keywords": [
@@ -43,6 +42,8 @@
     "setup",
     "styles",
     "types",
+    "uno.config.ts",
+    "utils",
     "valaxy.config.ts"
   ],
   "peerDependencies": {
@@ -52,12 +53,16 @@
   },
   "dependencies": {
     "@iconify-json/ant-design": "catalog:",
+    "@iconify-json/ri": "catalog:",
     "@iconify-json/simple-icons": "catalog:",
     "@valaxyjs/utils": "catalog:",
     "@vueuse/core": "catalog:",
+    "qrcode": "catalog:",
+    "valaxy-addon-waline": "catalog:",
     "vue-i18n": "catalog:"
   },
   "devDependencies": {
+    "@types/qrcode": "catalog:",
     "valaxy": "catalog:"
   }
 }

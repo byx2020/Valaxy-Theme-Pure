@@ -1,8 +1,59 @@
 import type { DefaultTheme } from 'valaxy'
 
-export namespace StarterTheme {
+export namespace PureTheme {
   export type Config = ThemeConfig
   export type Sidebar = any
+}
+
+export interface PureHomeSocial {
+  name: string
+  link: string
+  /** iconify class, e.g. `i-ri-mail-line` */
+  icon: string
+  color?: string
+}
+
+export interface PureProjectItem {
+  title: string
+  description: string
+  link: string
+  image?: string
+}
+
+export interface PureHomeConfig {
+  /** 首页头像（public 路径） */
+  avatar?: string
+  /** 首页展示的作者名，缺省取 siteConfig.author.name */
+  author?: string
+  socials?: PureHomeSocial[]
+  quote?: {
+    enable?: boolean
+    /** 语录 JSON 地址，默认 `/quotes.json` */
+    server?: string
+    fallback?: string[]
+  }
+  about?: {
+    title?: string
+    paragraphs?: string[]
+    moreText?: string
+    moreLink?: string
+  }
+  projects?: {
+    title?: string
+    items?: PureProjectItem[]
+  }
+  posts?: {
+    title?: string
+    limit?: number
+    moreText?: string
+    moreLink?: string
+  }
+}
+
+export interface PureFooterSocial {
+  name: string
+  link: string
+  icon: string
 }
 
 /**
@@ -12,10 +63,15 @@ export interface ThemeConfig extends DefaultTheme.Config {
   colors: {
     /**
      * primary color
-     * @default '#0078E7'
+     * @default '#9200D1'
      */
     primary: string
   }
+
+  /**
+   * 首页内容（站点专属内容放在站点配置，保持主题可复用）
+   */
+  home?: PureHomeConfig
 
   /**
    * footer
@@ -27,35 +83,20 @@ export interface ThemeConfig extends DefaultTheme.Config {
     since: number
 
     /**
-     * Icon between year and copyright info.
-     */
-    icon: {
-      /**
-       * icon name, i-xxx
-       */
-      name: string
-      animated: boolean
-      color: string
-      url: string
-      title: string
-    }
-
-    /**
-     * Powered by valaxy & valaxy-theme-${name}, default is yun
+     * Powered by valaxy & valaxy-theme-pure
      */
     powered: boolean
 
     /**
-     * Chinese Users | 中国用户
-     * 备案 ICP
-     * 国内用户需要在网站页脚展示备案 ICP 号
-     * https://beian.miit.gov.cn/
+     * 页脚社交链接
+     */
+    social: PureFooterSocial[]
+
+    /**
+     * 备案信息
      */
     beian: {
       enable: boolean
-      /**
-       * 苏ICP备xxxxxxxx号
-       */
       icp: string
     }
   }>

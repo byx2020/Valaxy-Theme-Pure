@@ -1,5 +1,5 @@
 {
-  "name": "valaxy-theme-starter-demo",
+  "name": "valaxy-theme-pure-demo",
   "type": "module",
   "private": true,
   "scripts": {
@@ -9,6 +9,6 @@
   },
   "dependencies": {
     "valaxy": "catalog:",
-    "valaxy-theme-starter": "workspace:*"
+    "valaxy-theme-pure": "workspace:*"
   }
 }
