@@ -62,7 +62,8 @@ const fallbackSentence = computed(() => sentence.value)
   padding: 0.5rem 1rem;
   border: 1px solid hsl(var(--pure-border));
   border-radius: 9999px;
-  background-color: hsl(var(--pure-card));
+  /* 旧站语录胶囊无独立背景色，透出页面背景 */
+  background-color: transparent;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
 }
 

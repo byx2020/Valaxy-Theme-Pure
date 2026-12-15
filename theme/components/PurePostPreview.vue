@@ -18,8 +18,15 @@ const cover = computed(() => props.detailed ? resolveHeroImage(props.post) : '')
 const minutes = computed(() => readingMinutes(props.post))
 const tags = computed(() => Array.isArray(props.post.tags) ? props.post.tags : props.post.tags ? [props.post.tags] : [])
 const cardStyle = computed(() => {
-  const color = props.post.heroImage?.color
-  return color ? { '--pure-preview-color': color } : undefined
+  if (!props.detailed || !props.post.heroImage?.color)
+    return
+  const color = props.post.heroImage.color
+  // 对齐旧站 post-preview：仅详细的 /posts 卡片使用封面色高亮，
+  // 悬停背景为封面色的 20% 透明色，文字/箭头为封面色与前景色的混合色。
+  return {
+    '--pure-preview-highlight': `color-mix(in srgb, ${color} 40%, hsl(var(--pure-foreground)))`,
+    '--pure-preview-highlight-bg': `hsl(from ${color} h s l / 20%)`,
+  }
 })
 </script>
 
@@ -115,7 +122,7 @@ const cardStyle = computed(() => {
 }
 
 .pure-preview-card:hover {
-  background-color: var(--pure-preview-color, hsl(var(--pure-muted)));
+  background-color: var(--pure-preview-highlight-bg, hsl(var(--pure-muted)));
 }
 
 .pure-preview-inner {
@@ -194,11 +201,11 @@ const cardStyle = computed(() => {
 
 .pure-preview-card:hover .pure-preview-title,
 .pure-preview-card:hover .pure-preview-link {
-  color: var(--pure-preview-color, hsl(var(--pure-primary)));
+  color: var(--pure-preview-highlight, hsl(var(--pure-primary)));
 }
 
 .pure-preview-card:focus-within {
-  outline: 2px solid var(--pure-preview-color, hsl(var(--pure-primary)));
+  outline: 2px solid var(--pure-preview-highlight, hsl(var(--pure-primary)));
   outline-offset: 2px;
 }
 
@@ -213,7 +220,7 @@ const cardStyle = computed(() => {
 }
 
 .pure-preview-card:hover .pure-preview-arrow {
-  color: var(--pure-preview-color, hsl(var(--pure-primary)));
+  color: var(--pure-preview-highlight, hsl(var(--pure-primary)));
 }
 
 .pure-arrow-line {
@@ -290,9 +297,13 @@ const cardStyle = computed(() => {
     background-color 0.2s ease;
 }
 
+.pure-preview-card:hover .pure-preview-tag {
+  background-color: var(--pure-preview-highlight-bg, hsl(var(--pure-muted)));
+}
+
 .pure-preview-tag:hover {
-  border-color: var(--pure-preview-color, hsl(var(--pure-primary)));
-  color: var(--pure-preview-color, hsl(var(--pure-primary)));
+  border-color: var(--pure-preview-highlight, hsl(var(--pure-primary)));
+  color: var(--pure-preview-highlight, hsl(var(--pure-primary)));
   background-color: hsl(var(--pure-card));
 }
 
