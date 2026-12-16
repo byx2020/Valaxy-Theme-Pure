@@ -12,9 +12,42 @@ export interface PurePostExtra {
   readingTime?: number
   wordCount?: string | number
   hide?: 'index' | boolean
+  hideOnPageTypes?: PureHideOnPageTypes
 }
 
+/**
+ * 主题页面类型：目前仅实现 `home`（首页文章列表）。
+ * 预留扩展位：后续如需支持文章列表、归档、标签等页面，
+ * 在此追加对应字面量并在该页面调用 `isPostHiddenOnPage` 即可。
+ */
+export type PurePageType = 'home'
+/**
+ * 文章在哪些页面类型中隐藏；支持单个值或数组，省略/空值表示不隐藏。
+ * 当前仅 `home` 生效，数组形式为后续多页面扩展预留。
+ */
+export type PureHideOnPageTypes = PurePageType | PurePageType[]
+
 export type PurePost = Post & PurePostExtra
+
+/**
+ * 判断文章是否应在指定页面类型中隐藏，供各页面列表过滤复用。
+ * 当前仅首页生效：支持 `hideOnPageTypes`，并兼容 Valaxy 原生 `hide: 'index' | true`。
+ * 注意：该字段只影响主题渲染的页面，不影响 Valaxy 核心生成的搜索索引、Feed 与 sitemap。
+ */
+export function isPostHiddenOnPage(
+  post: Pick<PurePostExtra, 'hide' | 'hideOnPageTypes'>,
+  page: PurePageType,
+): boolean {
+  const scopes = Array.isArray(post.hideOnPageTypes)
+    ? post.hideOnPageTypes
+    : post.hideOnPageTypes
+      ? [post.hideOnPageTypes]
+      : []
+  if (scopes.includes(page))
+    return true
+  // 兼容原生 hide：在首页隐藏 hide: 'index' 与 hide: true，维持现有行为
+  return page === 'home' && Boolean(post.hide)
+}
 
 const coverModules = import.meta.glob('/pages/posts/**/*.{webp,jpg,jpeg,png,avif,gif}', {
   eager: true,

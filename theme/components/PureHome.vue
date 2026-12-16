@@ -4,6 +4,7 @@ import type { PurePost } from '../utils'
 import { usePostList, useSiteConfig } from 'valaxy'
 import { computed } from 'vue'
 import { useThemeConfig } from '../composables'
+import { isPostHiddenOnPage } from '../utils'
 
 const siteConfig = useSiteConfig()
 const themeConfig = useThemeConfig()
@@ -16,7 +17,7 @@ const socials = computed(() => home.value.socials || [])
 const visiblePosts = computed(() => {
   const limit = home.value.posts?.limit ?? 9
   return posts.value
-    .filter((post: PurePost) => post.hide !== 'index' && post.hide !== true)
+    .filter((post: PurePost) => !isPostHiddenOnPage(post, 'home'))
     .slice(0, limit)
 })
 const projects = computed(() => home.value.projects?.items || [])
