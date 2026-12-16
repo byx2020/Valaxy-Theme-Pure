@@ -3,6 +3,9 @@ import { useDebounce } from '@vueuse/core'
 import { useFuseSearch } from 'valaxy'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
+import { usePageTitle } from '../../composables'
+
+usePageTitle('搜索')
 
 const router = useRouter()
 const keyword = ref('')

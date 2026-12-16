@@ -3,6 +3,7 @@ import type { PurePost } from '../../utils'
 import { usePostList } from 'valaxy'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
+import { usePageTitle } from '../../composables'
 
 const route = useRoute()
 const posts = usePostList()
@@ -18,6 +19,8 @@ const tag = computed(() => {
     return value
   }
 })
+
+usePageTitle(computed(() => tag.value ? `标签：${tag.value}` : '标签'))
 
 const list = computed(() => {
   return (posts.value as PurePost[]).filter((post) => {

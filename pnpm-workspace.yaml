@@ -23,6 +23,7 @@ catalog:
   '@iconify-json/simple-icons': ^1.2.105
   '@types/node': ^24.0.0
   '@types/qrcode': ^1.5.6
+  '@unhead/vue': ^3.5.5
   '@unocss/eslint-plugin': ^66.5.10
   '@valaxyjs/utils': 1.6.4
   '@vueuse/core': ^15.1.0

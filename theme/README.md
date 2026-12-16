@@ -73,6 +73,45 @@ hideOnPageTypes: home
 
 `hideOnPageTypes` 为 pure 主题自定义 frontmatter 字段，只影响主题渲染的页面列表（当前仅 `home`），不会改变 Valaxy 核心生成的搜索索引、Feed、llms 与 sitemap；原生 `hide` 的既有语义保持不变。其他页面类型仅预留类型与过滤接口（`PurePageType`、`isPostHiddenOnPage`），尚未接入具体过滤逻辑。
 
+## SEO 与元数据
+
+标题、描述、canonical、Open Graph、Twitter Card 由 Valaxy 核心 `useValaxyApp` / `usePageSeo` / `useValaxyHead` 统一生成，主题不重复接管；主题仅补充页面级标题、封面分享图映射与主题色元数据。
+
+- **页面标题**：主题页面已内置标题（主页、文章、归档、标签、搜索等）；站点自定义 `.vue` 页面可调用 `usePageTitle`：
+
+```ts
+import { usePageTitle } from 'valaxy-theme-pure/client'
+
+usePageTitle('关于')
+```
+
+优先级：`frontmatter.title`（若存在）> 传入标题 > 站点 `title`。仅写入 `title`、`og:title`、`twitter:title`，不修改 description、canonical 与 robots。
+
+- **文章分享图**：frontmatter 显式提供 `ogImage`、`image`、`cover`、`firstImage` 时完全交给核心；否则存在 `heroImage` 时自动以解析后的封面作为 `og:image` / `twitter:image`；两者均无时回退站点默认图。推荐站点配置：
+
+```ts
+import { defineSiteConfig } from 'valaxy'
+
+export default defineSiteConfig({
+  seo: {
+    ogImage: '/images/social-card.png',
+  },
+})
+```
+
+```ts
+import { defineValaxyConfig } from 'valaxy'
+
+export default defineValaxyConfig({
+  // 关闭自动从正文提取首图，避免正文配图或异常值覆盖分享图
+  features: {
+    extractFirstImage: false,
+  },
+})
+```
+
+- **主题色元数据**：`theme/App.vue` 输出 `theme-color` 与 `msapplication-TileColor`，取静态 `themeConfig.colors.primary`，避免暗色模式造成水合差异。
+
 ## 搜索（Fuse）
 
 搜索页读取 Valaxy 原生 `fuse` provider 生成的索引，展示文章标题、摘要与标签，支持防抖检索、加载失败重试，以及 `↑`/`↓`/`Enter`/`Esc` 键盘操作。

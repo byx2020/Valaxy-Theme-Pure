@@ -1,7 +1,10 @@
 <script lang="ts" setup>
 import { useTags } from 'valaxy'
 import { computed } from 'vue'
+import { usePageTitle } from '../../composables'
 import { getTagUrl } from '../../utils'
+
+usePageTitle('标签')
 
 const tags = useTags()
 

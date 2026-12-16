@@ -2,6 +2,9 @@
 import type { PurePost } from '../../utils'
 import { formatDate, usePostList, useSiteConfig } from 'valaxy'
 import { computed } from 'vue'
+import { usePageTitle } from '../../composables'
+
+usePageTitle('归档')
 
 const siteConfig = useSiteConfig()
 const posts = usePostList()
