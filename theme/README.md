@@ -42,7 +42,7 @@ export default defineValaxyConfig<ThemeConfig>({
 | `pages/posts/index.vue`、`pages/posts/[page].vue`              | 文章列表与分页；支持 `/posts` 与 `/posts/2`（需站点在 `vite.config.ts` 的 `ssgOptions.includedRoutes` 注入分页路由）                        |
 | `pages/archives/index.vue`                                     | 按年份分组的归档                                                                                                                            |
 | `pages/tags/index.vue`、`pages/tags/[tag].vue`                 | 标签云与标签文章列表（SSG 需注入各标签路由）                                                                                                |
-| `pages/search/index.vue`                                       | 基于 Valaxy `useLocalSearch` 的本地搜索                                                                                                     |
+| `pages/search/index.vue`                                       | 基于 Valaxy `useFuseSearch` 的全文搜索（标题/摘要/标签/正文，需站点启用 `fuse` provider）                                                   |
 | `pages/404.md` + `layouts/404.vue`                             | 404 页面                                                                                                                                    |
 | `layouts/post.vue` + `ValaxyMain.vue`                          | 文章页：封面（`heroImage`）、元信息、标题、摘要、右侧/移动端目录、正文、版权框（复制链接/二维码/分享）、上下篇、评论区                      |
 | `layouts/default.vue`、`layouts/posts.vue`、`layouts/home.vue` | 壳子布局                                                                                                                                    |
@@ -72,6 +72,37 @@ hideOnPageTypes: home
 `heroImage.src` 相对文章目录解析；构建时封面需同时存在于站点 `public/images/covers/<slug>.webp`（站点迁移脚本会自动复制），主题会优先匹配 glob，未命中时回退该公共路径。
 
 `hideOnPageTypes` 为 pure 主题自定义 frontmatter 字段，只影响主题渲染的页面列表（当前仅 `home`），不会改变 Valaxy 核心生成的搜索索引、Feed、llms 与 sitemap；原生 `hide` 的既有语义保持不变。其他页面类型仅预留类型与过滤接口（`PurePageType`、`isPostHiddenOnPage`），尚未接入具体过滤逻辑。
+
+## 搜索（Fuse）
+
+搜索页读取 Valaxy 原生 `fuse` provider 生成的索引，展示文章标题、摘要与标签，支持防抖检索、加载失败重试，以及 `↑`/`↓`/`Enter`/`Esc` 键盘操作。
+
+站点 `site.config.ts` 需启用 `fuse` 并限定索引范围：
+
+```ts
+import { defineSiteConfig } from 'valaxy'
+
+export default defineSiteConfig({
+  search: {
+    enable: true,
+    provider: 'fuse',
+  },
+  fuse: {
+    // 默认 pages/**/*.md 会把条款页等也收进来，仅索引文章
+    pattern: 'pages/posts/**/*.md',
+    options: {
+      // 生成器以 includes('content') 判断是否写入正文，必须保留纯字符串 'content'
+      keys: ['title', 'tags', 'excerpt', 'content'],
+      threshold: 0.35,
+      ignoreLocation: true,
+    },
+  },
+})
+```
+
+- `pnpm build` 会自动执行 `valaxy fuse`，把 `valaxy-fuse-list.json` 写入 `public/` 与 `dist/`；静态托管直接可见。
+- 本地 `pnpm dev` 不会触发 fuse 构建钩子，新增或修改文章后需先执行 `pnpm exec valaxy fuse` 更新索引。
+- 沿用 Valaxy 语义：`hide` 为真的文章不会进入索引；`hideOnPageTypes` 不影响搜索。`search: false` 对 fuse 生成器不生效，需要排除时请调整 `fuse.pattern` 或使用 `hide`。
 
 ## 评论（Waline）
 
