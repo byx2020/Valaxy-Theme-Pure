@@ -1,72 +1,90 @@
-# Valaxy Theme Starter
+# valaxy-theme-pure
 
-A runnable starting point for a [Valaxy](https://valaxy.site) theme, with a separate demo that consumes the theme as a workspace package. Supports Valaxy 1.0.0-rc.14, Vue 3 and Vite 8. Requires Node.js 22.12+ and pnpm 10.
+[Valaxy](https://valaxy.site) 1.6.4 主题，复刻 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure) / [www.byx2020.com](https://www.byx2020.com/) 的视觉与阅读体验：紫色主题色、系统字体栈、极简单栏 + 文章右侧目录、移动端目录抽屉、旧站风格的 Markdown 排版与阅读时长。
 
-## Create a theme
+完整配置、frontmatter 扩展、搜索、SEO、评论与验证说明见 [`theme/README.md`](./theme/README.md)。
+
+## 安装与使用
 
 ```bash
-pnpm dlx degit valaxyjs/valaxy-theme-starter valaxy-theme-aurora
-cd valaxy-theme-aurora
-# Rename package references, configuration and component namespaces together.
-pnpm theme:init aurora --owner your-github-name
+pnpm add valaxy-theme-pure valaxy
+```
+
+在站点 `valaxy.config.ts` 中启用：
+
+```ts
+import type { ThemeConfig } from 'valaxy-theme-pure'
+import { defineValaxyConfig } from 'valaxy'
+
+export default defineValaxyConfig<ThemeConfig>({
+  theme: 'pure',
+  themeConfig: {
+    colors: { primary: '#9200D1' },
+    nav: [
+      { text: '文章', link: '/posts' },
+      { text: '友链', link: '/links' },
+      { text: '关于', link: '/about' },
+    ],
+    footer: {
+      since: 2020,
+      powered: true,
+      social: [{ name: 'GitHub', link: 'https://github.com/byx2020', icon: 'i-ri-github-line' }],
+    },
+  },
+})
+```
+
+站点身份、导航、首页内容（`themeConfig.home`）、文章与自定义页面放在使用方站点仓库；主题保持可复用。
+
+## 主要特性
+
+- **页面**：首页（`themeConfig.home` 配置驱动）、文章列表与分页、按年归档、标签云与标签文章、Fuse 全文搜索、404、关于/友链/条款页面模式
+- **文章**：`heroImage` 封面、日期/更新日期/阅读时长/语言/标签元信息、右侧粘性目录、移动端目录抽屉、版权框（复制链接/二维码/微博/X/Bluesky）、上下篇、Waline 评论
+- **Markdown**：Valaxy 原生 Shiki 双主题 / KaTeX / 代码复制 / medium-zoom，叠加旧站风格引用块、2px 网格表格、行内代码换行、图片无阴影、外链 `↗`、长代码块折叠
+- **SEO 与分享**：沿用 Valaxy 核心 title / description / canonical / Open Graph / Twitter Card，主题补充 `.vue` 页面标题、`heroImage` 分享图映射、`theme-color` 元数据
+- **平台特性**：`hideOnPageTypes` 仅首页隐藏文章；旧站 Astro Pure 口径阅读时长；亮/暗色与移动端适配
+
+### 可选站点配置
+
+在站点 `site.config.ts` / `valaxy.config.ts` 中按需启用：
+
+```ts
+// site.config.ts：默认分享图、长代码块折叠（约 15 行）
+export default defineSiteConfig({
+  seo: { ogImage: '/images/social-card.png' },
+  codeHeightLimit: 384,
+})
+
+// valaxy.config.ts：正文外链追加主题样式箭头、关闭正文首图自动提取
+export default defineValaxyConfig({
+  markdown: { externalLinks: { class: 'pure-external-link' } },
+  features: { extractFirstImage: false },
+})
+```
+
+## 仓库结构
+
+```text
+theme/    可发布主题包（npm: valaxy-theme-pure）
+demo/     本地开发预览站点（以 workspace 方式消费主题）
+docs/     后续文档站占位素材（暂未迁移，不随主题发布）
+scripts/  初始化与类型检查脚本
+tests/    单元测试
+```
+
+## 开发与检查
+
+```bash
 pnpm install
-pnpm dev
+pnpm dev            # 运行 demo 预览
+pnpm lint           # ESLint（含 Vue / 格式）
+pnpm test           # 单元测试
+pnpm typecheck      # vue-tsc（过滤 Valaxy 1.6.4 已知上游 TS2578）
+pnpm pack:theme     # 打包到 artifacts/valaxy-theme-pure-<version>.tgz
 ```
 
-Use a lowercase kebab-case name without the `valaxy-theme-` prefix. `--owner` is optional. Initialization only runs on a fresh starter and refuses conflicting filenames. Review site metadata, package author and license attribution afterward. Retain existing copyright notices when reusing code.
+发布流程：修改 `theme/package.json` 版本 → `pnpm lint && pnpm test && pnpm typecheck` → `pnpm pack:theme` → 提交并推送（提交信息使用简体中文）→ `npm publish ./artifacts/valaxy-theme-pure-<version>.tgz --registry=https://registry.npmjs.org` → 使用方站点升级依赖并验证。
 
-## Build with an AI coding assistant
+## 许可与致谢
 
-Install the theme authoring Skill in your assistant's workspace:
-
-```bash
-pnpm dlx skills add YunYouJun/valaxy --skill valaxy-theme
-```
-
-Use the Skill for the reusable development workflow and the [brief generator](https://valaxy.site/themes/write#generate-a-theme-with-ai) for this theme’s audience, visual direction and required blog features. Choose **Design brief + Skill** when the Skill is installed, or **Standalone prompt** for an assistant without Skill support. You do not need to maintain two copies of the framework instructions. The Skill guides the assistant through framework APIs, accessible reading layouts, SSG and package verification. It runs in your coding assistant; this template does not call an AI service or require an API key.
-
-Example request:
-
-> Create an editorial Valaxy theme for a personal engineering blog. Use serif headings, a warm paper palette and an archive with title and tag filtering. Include light/dark modes, a long article with an outline and a mobile layout. Keep theme options typed. Run the checks and verify a packed theme in a clean consumer before finishing.
-
-## Workspace
-
-- `theme/`: the distributable package, with components, layouts, styles, typed configuration and setup.
-- `docs/`: a Press documentation site for the new theme, with local search and guide pages.
-- `demo/`: a real blog using `valaxy-theme-starter` through `workspace:*` (renamed by `theme:init`).
-- `scripts/init-theme.mjs`: one-time package and component initialization.
-- `AGENTS.md`: concise authoring guidance for coding assistants.
-
-Valaxy discovers `styles/index.ts`, `setup/main.ts`, `components/` and `layouts/` automatically. `components/ValaxyMain.vue` receives the Markdown content slot. Render it through `ValaxyMd` so built-in Markdown enhancements continue to work. Keep `layouts/` thin and namespace ordinary theme components.
-
-## Validate and package
-
-```bash
-pnpm lint        # ESLint, Vue and formatting checks
-pnpm build       # SSG demo and docs builds; also generates declarations
-pnpm docs:dev    # develop theme documentation
-pnpm build:site  # assemble demo at / and docs at /docs/ in dist/
-pnpm typecheck   # Vue/TypeScript checks (run build first in a fresh checkout)
-pnpm check       # all checks, including initializer tests
-pnpm pack:theme  # writes a source-distributed .tgz under artifacts/
-```
-
-Also inspect the homepage and a long article in desktop/mobile browsers, keyboard navigation and both color schemes. Check a non-root Vite `base` for subdirectory hosting. Before release, install the `.tgz` in a fresh Valaxy blog and build it: a workspace build alone does not prove package portability.
-
-## Publish when ready
-
-After reviewing package metadata and the packed archive, publish manually with `pnpm --dir theme publish --access public --no-git-checks` using your own npm credentials. The tag-triggered release workflow runs the checks and publishes the theme using your repository’s `NPM_TOKEN` secret. Configure it before creating a release tag. `pnpm release` runs the version helper; review its Git actions before accepting them.
-
-CI exposes independent `lint` and `typecheck` jobs, plus Linux and Windows build/package checks on Node 22. `pnpm check` remains the local shortcut for all checks. The Pages workflow builds on pushes to `main` or manual dispatch and publishes the combined `dist` (demo at `/`, docs at `/docs/`) to `gh-pages`, preserving the starter’s branch-based hosting. In GitHub Pages settings, select **Deploy from a branch**, then **gh-pages / (root)**. Set the demo Vite base and site URL for your hosting path, and remove or replace `demo/public/CNAME` if you use a custom domain.
-
-## License
-
-MIT. The starter's original layout draws inspiration from [vuejs/blog](https://github.com/vuejs/blog) and [tailwind-nextjs-starter-blog](https://github.com/timlrx/tailwind-nextjs-starter-blog).
-
-## Theme documentation
-
-Keep installation, theme options, examples and upgrade notes in `docs/pages/`. Link to the Valaxy website for common framework instructions. Theme initialization updates the docs package, references and edit links while preserving `theme: 'press'`. Set the demo and docs site URLs after initialization; the placeholder domain is `example.com`. For subdirectory hosting, set the docs Vite base to the demo base followed by `docs/`. The documentation workspace is private and is not included in the theme package.
-
-Valaxy and Press `1.0.0-rc.14` include the documentation and local-search fixes used here. The workspace consumes their published packages directly and does not require compatibility patches.
-
-The documentation keeps one set of English content URLs and includes both English and Chinese interface translations. This preserves the language preference shared with the demo without creating duplicate `/zh/` documentation pages.
+MIT。视觉与交互参考 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure)；主题骨架基于 [Valaxy Theme Starter](https://github.com/valaxyjs/valaxy-theme-starter)，框架文档见 [Valaxy](https://valaxy.site)。

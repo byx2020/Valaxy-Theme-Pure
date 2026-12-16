@@ -89,6 +89,12 @@ const backTo = computed(() => path.value.startsWith('/terms') ? '/terms' : '/')
       <PureComment />
     </section>
   </main>
+
+  <PureTOCDrawer :enabled="isArticle">
+    <template #default="{ close, headers }">
+      <PureTOC :headers="headers" :show-title="false" @select="close" />
+    </template>
+  </PureTOCDrawer>
 </template>
 
 <style scoped>

@@ -10,6 +10,8 @@
 
 .markdown-body {
   --c-toc-link: var(--va-c-text-light);
+  // 旧站图片无阴影
+  --va-md-media-shadow: none;
 
   padding-top: 0.5rem;
   color: var(--va-c-text-2);
@@ -50,27 +52,64 @@ html.dark {
     }
   }
 
+  ul > li::marker {
+    color: hsl(var(--pure-muted-foreground) / 0.35);
+  }
+
+  /* 对齐旧站 prose 引用块：2px 边框 + 圆角 + 底部投影 + 大引号装饰 */
   blockquote {
-    margin: 16px 0;
-    border-left: 4px solid var(--va-c-divider);
-    padding-left: 12px;
+    position: relative;
+    margin: 1.6em 0;
+    padding: 1rem 1.6rem;
+    overflow: hidden;
+    border: 2px solid hsl(var(--pure-border));
+    border-radius: 0.75rem;
+    background-color: transparent;
+    box-shadow: 0 5px hsl(var(--pure-muted));
+    color: hsl(var(--pure-muted-foreground));
+    font-weight: 500;
     transition: border-color 0.2s;
 
     p {
       margin: 0;
-      color: var(--va-c-text-2);
-      font-size: 16px;
+      color: inherit;
+      font-size: 1rem;
+      line-height: inherit;
       transition: color 0.5s;
+    }
+
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+
+    &::after {
+      position: absolute;
+      content: '”';
+      top: 2.6rem;
+      right: -1.4rem;
+      color: hsl(var(--pure-muted-foreground));
+      font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+      font-size: 10rem;
+      line-height: 1;
+      opacity: 0.1;
+      pointer-events: none;
+      transform: rotate(-15deg);
     }
   }
 
   code:not(pre > code) {
-    color: var(--va-c-text-1);
+    padding: 0.3em 0.5em;
+    border-radius: 0.5rem;
     background-color: var(--va-c-bg-mute);
-    padding: 3px 6px;
-    border-radius: 4px;
-    font-weight: 500;
+    color: var(--va-c-text-1);
     font-size: 0.85em;
+    font-weight: 500;
+    white-space: pre-wrap;
+    word-break: break-all;
 
     &::before {
       content: none;
@@ -81,11 +120,77 @@ html.dark {
     }
   }
 
-  img {
-    border-radius: 0.5rem;
+  /* 对齐旧站表格：2px 网格边框、无表头底色与行 hover */
+  .table-container {
+    margin: 1.6em 0;
+    border: 0;
+    border-radius: 0;
+    animation: none;
+    mask-image: none;
   }
 
-  a {
+  table,
+  .table-container > table {
+    display: block;
+    width: 100%;
+    margin: 1.6em 0;
+    overflow-x: auto;
+    border-collapse: collapse;
+    border-spacing: 0;
+    font-size: 0.9em;
+    line-height: 1.7142857;
+  }
+
+  .table-container > table {
+    margin: 0;
+  }
+
+  table :is(th, td),
+  .table-container > table :is(th, td) {
+    padding: 0.6em;
+    border: 2px solid hsl(var(--pure-border)) !important;
+    text-align: start;
+  }
+
+  thead th,
+  .table-container > table thead th {
+    background-color: transparent;
+    color: hsl(var(--pure-foreground));
+    font-weight: 700;
+    vertical-align: bottom;
+  }
+
+  tbody tr,
+  .table-container > table tbody tr {
+    background-color: transparent;
+    transition: none;
+  }
+
+  tbody tr:hover,
+  .table-container > table tbody tr:hover {
+    background-color: transparent;
+  }
+
+  img {
+    border-radius: 0.5rem;
+    box-shadow: none;
+  }
+
+  a:not(.header-anchor) {
     color: var(--va-c-link);
+    font-weight: 500;
+  }
+
+  /* 站点 markdown.externalLinks 为外链追加纯样式箭头（对齐旧站 content.externalLinks） */
+  a.pure-external-link::after {
+    content: ' ↗';
+    user-select: none;
+  }
+
+  /* 长代码块折叠：配合站点 codeHeightLimit = 384（约 15 行）触发 Valaxy useCollapseCode */
+  div[class*='language-'].folded {
+    position: relative;
+    max-height: 15rem;
+    overflow: hidden;
   }
 }

@@ -8,6 +8,10 @@ import { defineValaxyConfig } from 'valaxy'
 export default defineValaxyConfig<ThemeConfig>({
   theme: 'pure',
 
+  markdown: {
+    externalLinks: { class: 'pure-external-link' },
+  },
+
   themeConfig: {
     // colors: {
     //   primary: 'red',

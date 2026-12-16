@@ -44,7 +44,7 @@ export default defineValaxyConfig<ThemeConfig>({
 | `pages/tags/index.vue`、`pages/tags/[tag].vue`                 | 标签云与标签文章列表（SSG 需注入各标签路由）                                                                                                |
 | `pages/search/index.vue`                                       | 基于 Valaxy `useFuseSearch` 的全文搜索（标题/摘要/标签/正文，需站点启用 `fuse` provider）                                                   |
 | `pages/404.md` + `layouts/404.vue`                             | 404 页面                                                                                                                                    |
-| `layouts/post.vue` + `ValaxyMain.vue`                          | 文章页：封面（`heroImage`）、元信息、标题、摘要、右侧/移动端目录、正文、版权框（复制链接/二维码/分享）、上下篇、评论区                      |
+| `layouts/post.vue` + `ValaxyMain.vue`                          | 文章页：封面（`heroImage`）、元信息、标题、摘要、右侧目录、移动端目录抽屉、正文、版权框（复制链接/二维码/分享）、上下篇、评论区             |
 | `layouts/default.vue`、`layouts/posts.vue`、`layouts/home.vue` | 壳子布局                                                                                                                                    |
 
 ## 主题配置
@@ -167,6 +167,63 @@ export default defineValaxyConfig({
 
 站点 `siteConfig.comment.enable = true` 时开启，`comment.lazy` 控制进入视口后懒加载。评论 path 使用 addon 默认 `route.path.replace(/\/$/, '') || '/'`（与旧站无尾斜杠规则一致）。
 
+## Markdown 与阅读体验
+
+### 阅读时长
+
+主题通过 Valaxy `statistics` 钩子（`theme/node/statistics.ts`）按旧站 Astro Pure 口径计算阅读时长：去除 Markdown 语法后，CJK 字符按字计数、其余按空白分词计数，按 200 词/分钟向上取整。显式写在 frontmatter 的 `readingTime` / `wordCount` 仍优先保留；站点 `statistics.readTime.speed` 对主题页面不再生效。`statistics.enable` 需为 `true`。
+
+### 移动端目录抽屉
+
+- 文章页与自定义页面（如关于、友链）在窄屏（`<768px`）滚动超过 300px 后显示右下角目录按钮，打开右侧抽屉展示目录。
+- 支持遮罩点击、Esc、关闭按钮、点击目录项后关闭与平滑滚动、打开时锁定页面滚动、路由切换与窗口放大到桌面断点时自动关闭。
+- 文章页由 `ValaxyMain.vue` 自动接入；`.vue` 页面可复用 `PureTOCDrawer`：
+
+```vue
+<PureTOCDrawer :enabled="headings.length > 0">
+  <template #default="{ close }">
+    <ul class="doc-toc-list">
+      <li v-for="item in headings" :key="item.id">
+        <a :href="`#${item.id}`" @click="close">{{ item.text }}</a>
+      </li>
+    </ul>
+  </template>
+</PureTOCDrawer>
+```
+
+### 外链箭头
+
+站点 `valaxy.config.ts` 为正文外链追加类名，主题 `styles/markdown.scss` 输出 ` ↗`（不可选中）：
+
+```ts
+export default defineValaxyConfig({
+  markdown: {
+    externalLinks: { class: 'pure-external-link' },
+  },
+})
+```
+
+### 长代码块折叠
+
+站点 `site.config.ts` 设置 `codeHeightLimit`（px）启用 Valaxy 内置 `useCollapseCode`；主题将折叠阈值按约 15 行设置、折叠高度对齐旧站 `15rem`：
+
+```ts
+export default defineSiteConfig({
+  codeHeightLimit: 384,
+})
+```
+
+超过阈值的长代码块会添加 `.folded` 并显示展开按钮，点击后完整展开；短代码块不受影响。
+
+### 旧站风格排版细节
+
+`theme/styles/markdown.scss` 在 Valaxy 原生基础上对齐旧站：
+
+- 图片无阴影；引用块 2px 边框 + 圆角 + 底部投影 + 大引号装饰
+- 表格 2px 网格边框、无表头底色与行 hover；行内代码 `pre-wrap` 换行与旧站内边距/圆角
+- 列表标记淡化、标题 `scroll-margin-top: 6rem`、标题无下边框
+- 外链 `↗`、长代码块折叠样式
+
 ## 开发与验证
 
 ```bash
@@ -176,7 +233,7 @@ pnpm lint
 pnpm test
 pnpm typecheck
 pnpm --dir demo exec valaxy build --ssg --output dist-verify-<n>
-pnpm pack:theme          # 输出 artifacts/valaxy-theme-pure-0.1.0.tgz
+pnpm pack:theme          # 输出 artifacts/valaxy-theme-pure-<version>.tgz
 ```
 
 > Valaxy 1.6.4 自带的 `client/config.ts` 在 TS 下会报两条上游 `TS2578`（`@ts-expect-error` 未使用），`scripts/typecheck.mjs` 仅过滤这两条已知诊断，其余类型错误照常失败。
@@ -185,7 +242,7 @@ pnpm pack:theme          # 输出 artifacts/valaxy-theme-pure-0.1.0.tgz
 
 - Valaxy `1.6.4`（peer `>=1.0.0-rc.11 <2`）、Vue `^3.5.46`、Vue Router `^5.6.0`。
 - 图片暂未做响应式尺寸/WebP 优化（沿用旧站源文件）；Valaxy 无 `astro:assets`。
-- 目录高亮依赖 `useOutline()`，由客户端挂载后生成。
+- 目录高亮与移动端抽屉依赖 `useOutline()` 与客户端挂载后生成；SSR HTML 先输出正文与标题。
 - `docs/` 为后续 `docs.byx2020.com` 的 press 文档素材，不随主题发布。
 
 MIT. See LICENSE.

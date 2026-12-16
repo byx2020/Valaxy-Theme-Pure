@@ -3,11 +3,20 @@ import type { MenuItem } from 'valaxy'
 import { useOutline } from 'valaxy'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
+const props = withDefaults(defineProps<{
+  showTitle?: boolean
+  /** 可选：由父组件传入的目录项；未传时读取当前页面 outline */
+  headers?: MenuItem[]
+}>(), {
+  showTitle: true,
+})
+
 const emit = defineEmits<{
   select: []
 }>()
 
-const { headers } = useOutline()
+const { headers: outlineHeaders } = useOutline()
+const headers = computed(() => props.headers ?? outlineHeaders.value)
 const activeHash = ref('')
 
 interface FlatHeader extends MenuItem {
@@ -79,7 +88,7 @@ onBeforeUnmount(() => {
 
 <template>
   <nav v-if="flatHeaders.length" class="pure-toc" aria-label="文章目录">
-    <div class="pure-toc-title">
+    <div v-if="props.showTitle" class="pure-toc-title">
       目录
     </div>
     <ul class="pure-toc-list">
