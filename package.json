@@ -14,7 +14,7 @@
     "demo": "pnpm --dir demo dev",
     "lint": "eslint .",
     "release": "pnpm --dir theme exec bumpp",
-    "typecheck": "node scripts/typecheck.mjs",
+    "typecheck": "vue-tsc --noEmit --skipLibCheck",
     "theme:init": "node scripts/init-theme.mjs",
     "test": "node --test tests/*.test.mjs",
     "check": "pnpm lint && pnpm test && pnpm build && pnpm typecheck",
