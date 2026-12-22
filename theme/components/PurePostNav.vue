@@ -1,22 +1,32 @@
 <script lang="ts" setup>
-import { usePrevNext } from 'valaxy'
-import { computed } from 'vue'
+import { useLocaleTitle, usePostList } from 'valaxy'
+import { computed, onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import { resolvePostUrl } from '../utils'
 
-const [prev, next] = usePrevNext()
-
-const prevPost = computed(() => {
-  const post = prev.value
-  return post ? { title: post.title, to: resolvePostUrl(post) } : null
+const route = useRoute()
+const posts = usePostList()
+const index = computed(() => {
+  const current = resolvePostUrl({ path: route.path })
+  return posts.value.findIndex(post => resolvePostUrl(post) === current)
 })
-const nextPost = computed(() => {
-  const post = next.value
-  return post ? { title: post.title, to: resolvePostUrl(post) } : null
+const prev = computed(() => index.value > 0 ? posts.value[index.value - 1] : null)
+const next = computed(() => index.value >= 0 ? posts.value[index.value + 1] || null : null)
+const prevTitle = useLocaleTitle(prev)
+const nextTitle = useLocaleTitle(next)
+const prevPost = computed(() => prev.value ? { title: prevTitle.value, to: resolvePostUrl(prev.value) } : null)
+const nextPost = computed(() => next.value ? { title: nextTitle.value, to: resolvePostUrl(next.value) } : null)
+// Valaxy 的 route/meta 表在 SSR 与客户端水合初期可能尚未完全一致，
+// 上下篇链接改为挂载后再渲染，避免文章页 SSR 水合不一致。
+const mounted = ref(false)
+
+onMounted(() => {
+  mounted.value = true
 })
 </script>
 
 <template>
-  <nav v-if="prevPost || nextPost" class="pure-post-nav" aria-label="文章导航">
+  <nav v-if="mounted && (prevPost || nextPost)" class="pure-post-nav" aria-label="文章导航">
     <div class="pure-post-nav-item">
       <template v-if="nextPost">
         <span class="pure-post-nav-label">上一篇</span>

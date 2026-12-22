@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import type { PurePost } from '../utils'
 
-import { useSiteConfig } from 'valaxy'
-import { computed } from 'vue'
+import { useLocaleTitle, useSiteConfig } from 'valaxy'
+import { computed, toRef } from 'vue'
 import { useRoute } from 'vue-router'
 import { getTagUrl, readingMinutes, resolveHeroImage, toText } from '../utils'
 import { formatPureDateCN } from '../utils/date'
@@ -13,6 +13,7 @@ const props = defineProps<{
 
 const route = useRoute()
 const siteConfig = useSiteConfig()
+const title = useLocaleTitle(toRef(props, 'frontmatter'))
 const cover = computed(() => resolveHeroImage({ ...props.frontmatter, path: route.path }))
 const timezone = computed(() => siteConfig.value.timezone || 'Asia/Shanghai')
 const dateText = computed(() => formatPureDateCN(props.frontmatter.date, timezone.value))
@@ -34,7 +35,7 @@ const tags = computed(() => {
       <img
         class="pure-hero-img"
         :src="cover"
-        :alt="toText(frontmatter.heroImage?.alt || frontmatter.title)"
+        :alt="toText(frontmatter.heroImage?.alt || title)"
         fetchpriority="high"
         loading="eager"
         decoding="async"
@@ -78,7 +79,7 @@ const tags = computed(() => {
     </div>
 
     <h1 class="pure-post-title">
-      {{ frontmatter.title }}
+      {{ title }}
     </h1>
 
     <div class="pure-post-desc">

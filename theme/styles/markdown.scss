@@ -1,6 +1,6 @@
 @use 'valaxy/client/styles/mixins/index.scss' as *;
 
-// Valaxy 1.6.4 原生 Markdown 排版（tokens / typography / blockquote / list / code / table / media / footnote）
+// Valaxy 1.7.0 原生 Markdown 排版（tokens / typography / blockquote / list / code / table / media / footnote）
 @use 'valaxy/client/styles/markdown/index.scss';
 // 代码块与自定义容器等组件样式（沿用 starter 引入，保证代码块交互与容器样式完整）
 @use 'valaxy/client/styles/common/code.scss' as *;
@@ -192,5 +192,57 @@ html.dark {
     position: relative;
     max-height: 15rem;
     overflow: hidden;
+  }
+
+  /* Valaxy 1.7.0 交互式 Vue 演示（```demo 代码块 → ValaxyDemo 容器） */
+  .va-demo {
+    overflow: hidden;
+    background-color: hsl(var(--pure-card));
+    box-shadow:
+      hsl(var(--pure-foreground) / 0.04) 0 1px 2px,
+      hsl(var(--pure-foreground) / 0.03) 0 8px 24px -12px;
+  }
+
+  .va-demo .va-demo-bar {
+    background-color: hsl(var(--pure-muted) / 0.65);
+  }
+
+  .va-demo .va-demo-bar strong {
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .va-demo .va-demo-bar button {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid hsl(var(--pure-border));
+    border-radius: 9999px;
+    background-color: hsl(var(--pure-card));
+    color: hsl(var(--pure-primary));
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.5;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+
+    &:hover {
+      border-color: hsl(var(--pure-primary));
+      background-color: hsl(var(--pure-primary) / 0.1);
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid hsl(var(--pure-primary));
+      outline-offset: 2px;
+    }
+  }
+
+  .va-demo .va-demo-preview {
+    background-color: hsl(var(--pure-card));
+  }
+
+  .va-demo details {
+    background-color: hsl(var(--pure-muted) / 0.35);
   }
 }

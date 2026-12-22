@@ -1,10 +1,10 @@
 <script lang="ts" setup>
 import type { PurePost } from '../utils'
 
-import { useSiteConfig } from 'valaxy'
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { useLocaleTitle, useSiteConfig } from 'valaxy'
+import { computed, onBeforeUnmount, ref, toRef } from 'vue'
 import { useRoute } from 'vue-router'
-import { resolveHeroImage, toText } from '../utils'
+import { resolveHeroImage } from '../utils'
 import { usePureDate } from '../utils/date'
 
 const props = defineProps<{
@@ -21,7 +21,7 @@ const link = computed(() => {
   const path = (route.path || '/').replace(/\/+$/, '') || '/'
   return base ? `${base}${path}` : path
 })
-const title = computed(() => toText(props.frontmatter.title))
+const title = useLocaleTitle(toRef(props, 'frontmatter'))
 
 const showQr = ref(false)
 const qrData = ref('')

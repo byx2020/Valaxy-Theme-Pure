@@ -1,8 +1,9 @@
 <script lang="ts" setup>
 import type { PurePost } from '../utils'
 
-import { computed } from 'vue'
-import { getTagUrl, readingMinutes, resolveHeroImage, resolvePostUrl, toText } from '../utils'
+import { useLocaleTitle } from 'valaxy'
+import { computed, toRef } from 'vue'
+import { getTagUrl, readingMinutes, resolveHeroImage, resolvePostUrl } from '../utils'
 import { usePureDate } from '../utils/date'
 
 const props = withDefaults(defineProps<{
@@ -11,6 +12,8 @@ const props = withDefaults(defineProps<{
 }>(), {
   detailed: false,
 })
+
+const title = useLocaleTitle(toRef(props, 'post'))
 
 const dateText = usePureDate(props.post.updated || props.post.date)
 const to = computed(() => resolvePostUrl(props.post))
@@ -40,7 +43,7 @@ const cardStyle = computed(() => {
       v-if="detailed && cover"
       class="pure-preview-cover"
       :src="cover"
-      :alt="toText(post.title)"
+      :alt="title"
       loading="lazy"
       decoding="async"
     >
@@ -57,7 +60,7 @@ const cardStyle = computed(() => {
               class="pure-preview-link"
               :to="to"
             >
-              {{ post.title }}
+              {{ title }}
             </RouterLink>
           </h2>
 

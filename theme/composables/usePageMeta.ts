@@ -1,7 +1,7 @@
 import type { MaybeRefOrGetter } from 'vue'
 import type { PurePost } from '../utils'
 import { useHead } from '@unhead/vue'
-import { useFrontmatter, useSiteConfig } from 'valaxy'
+import { useFrontmatter, useLocaleTitle, useSiteConfig } from 'valaxy'
 import { computed, toValue } from 'vue'
 import { useRoute } from 'vue-router'
 import { resolveHeroImage, toText } from '../utils'
@@ -17,7 +17,8 @@ type PageTitle = MaybeRefOrGetter<string | undefined>
  */
 export function usePageTitle(title: PageTitle) {
   const fm = useFrontmatter()
-  const resolved = computed(() => toText(fm.value.title) || toText(toValue(title)))
+  const fmTitle = useLocaleTitle(fm)
+  const resolved = computed(() => fmTitle.value || toText(toValue(title)))
 
   useHead(computed(() => {
     if (!resolved.value)
@@ -65,7 +66,7 @@ export function usePostShareImage() {
   const fm = useFrontmatter()
   const siteConfig = useSiteConfig()
 
-  const title = computed(() => toText(fm.value.title))
+  const title = useLocaleTitle(fm)
   const shareImage = computed(() => {
     const post = fm.value as PurePost
     if (post.ogImage || post.image || post.cover || post.firstImage)
