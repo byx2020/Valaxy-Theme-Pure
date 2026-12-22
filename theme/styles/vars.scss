@@ -4,7 +4,7 @@
 $common: () !default;
 $common: map.merge((), $common);
 
-// palette（对齐旧站 www.byx2020.com 的 app.css）
+// palette（对齐旧站 astro.byx2020.com 的 app.css）
 $light: (
   'c-brand': #9200d1,
   'c-link': 'var(--pure-c-brand)',

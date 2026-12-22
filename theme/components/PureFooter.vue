@@ -23,7 +23,7 @@ const beian = computed(() => themeConfig.value.footer?.beian)
           基于
           <a href="https://valaxy.site" target="_blank" rel="noopener">Valaxy</a>
           &amp;
-          <a href="https://github.com/byx2020/Valaxy-Theme-Pure" target="_blank" rel="noopener">Pure</a>
+          <a href="https://docs.byx2020.com/pure/" target="_blank" rel="noopener">Pure</a>
           构建
         </div>
         <div v-if="beian?.enable && beian.icp" class="pure-footer-beian">

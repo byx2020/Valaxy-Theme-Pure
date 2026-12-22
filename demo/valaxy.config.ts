@@ -2,8 +2,7 @@ import type { ThemeConfig } from 'valaxy-theme-pure'
 import { defineValaxyConfig } from 'valaxy'
 
 /**
- * User Config
- * do not use export const config to avoid defu conflict
+ * Demo 配置
  */
 export default defineValaxyConfig<ThemeConfig>({
   theme: 'pure',
@@ -18,27 +17,19 @@ export default defineValaxyConfig<ThemeConfig>({
     // },
 
     nav: [
-      { text: 'Documentation', link: 'https://example.com/docs/' },
+      { text: '文档', link: 'https://docs.byx2020.com/pure/' },
       {
         text: 'GitHub',
         link: 'https://github.com/byx2020/Valaxy-Theme-Pure',
       },
       {
-        text: 'RSS',
-        link: 'https://example.com/atom.xml',
-      },
-      {
-        text: 'Discord',
-        link: 'https://discord.gg/sGe4U4p4CK',
-      },
-      {
-        text: 'Valaxy →',
-        link: 'https://github.com/YunYouJun/valaxy',
+        text: 'Valaxy',
+        link: 'https://valaxy.site',
       },
     ],
 
     footer: {
-      since: 2016,
+      since: 2020,
     },
   },
 })

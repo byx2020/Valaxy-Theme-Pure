@@ -1,6 +1,6 @@
 # Theme workspace
 
-本仓库是 `valaxy-theme-pure` 主题的工作区：`theme/` 为可发布 npm 包，`demo/` 为本地预览站点，`docs/` 为后续文档站占位素材（当前阶段暂不处理）。
+本仓库是 `valaxy-theme-pure` 主题的工作区：`theme/` 为可发布 npm 包，`demo/` 为本地预览站点。主题文档已迁移至 [docs.byx2020.com/pure/](https://docs.byx2020.com/pure/)（由 [EdgeDocs](https://github.com/byx2020/EdgeDocs) 仓库维护），本仓库不再内置文档站。
 
 ## 约定
 
@@ -10,7 +10,7 @@
 - 当前开发基线为 Valaxy 1.7.1：目录使用核心 `useOutline`（自动按 CSS i18n 语言过滤标题），本地化标题使用 `useLocaleTitle`，组件自动导入由内置 `valaxy:components` 插件处理。
 - 保持 `ValaxyMain` → `ValaxyMd` 渲染契约与 RouterView / slot 布局流；SSR 阶段不要直接引用 `window` / `document`（事件监听放在 `onMounted` 中，或使用 VueUse）。
 - 主题保持可复用：站点身份、导航、首页内容与自定义页面放在使用方站点仓库。
-- 主题兄弟包 `docs/` 暂不构建/发布；图片暂不做响应式优化。
+- 图片暂不做响应式优化；视觉参考基准为旧站 `astro.byx2020.com`，线上示例为 `www.byx2020.com`。
 
 ## 结构
 
@@ -19,7 +19,8 @@
 - `theme/node/`：默认主题配置、Vite 插件、`statistics` 阅读时长钩子
 - `theme/styles/`：设计变量、布局与 Markdown 覆盖（旧站风格）
 - `theme/layouts/` 与 `theme/pages/`：布局与页面路由
-- `theme/types/index.d.ts`：主题配置类型；`theme/README.md`：完整使用说明
+- `theme/types/index.d.ts`：主题配置类型；`theme/README.md`：npm 包使用说明
+- `demo/`：本地开发预览站点（配置中的文档与友链均指向正式站点）
 
 ## 检查与发布
 
@@ -32,4 +33,4 @@ pnpm --dir demo exec valaxy build --ssg --output dist-verify-<n>
 pnpm pack:theme   # artifacts/valaxy-theme-pure-<version>.tgz
 ```
 
-发布前先更新 `theme/package.json` 版本、README 与类型说明，再打包并用本地 tarball 在站点验证；发布后站点升级依赖并推送触发部署。正式域名切换与文档站上线由后续阶段单独处理。
+发布前先更新 `theme/package.json` 版本、README 与类型说明，再打包并用本地 tarball 在站点验证；发布后站点升级依赖并推送触发部署。文档更新请提交到 [EdgeDocs](https://github.com/byx2020/EdgeDocs) 仓库并在 `docs.byx2020.com/pure/` 发布。

@@ -10,10 +10,14 @@
     "url": "https://www.byx2020.com"
   },
   "license": "MIT",
+  "homepage": "https://docs.byx2020.com/pure/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/byx2020/Valaxy-Theme-Pure.git",
     "directory": "theme"
+  },
+  "bugs": {
+    "url": "https://github.com/byx2020/Valaxy-Theme-Pure/issues"
   },
   "keywords": [
     "valaxy",

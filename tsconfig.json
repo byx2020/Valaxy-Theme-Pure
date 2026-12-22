@@ -33,7 +33,6 @@
   "exclude": [
     "**/dist/**",
     "**/node_modules/**",
-    "artifacts",
-    "docs/**"
+    "artifacts"
   ]
 }
