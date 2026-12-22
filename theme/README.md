@@ -1,6 +1,6 @@
 # Valaxy Theme Pure
 
-Valaxy 1.6.4 主题，复刻 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure) / [www.byx2020.com](https://www.byx2020.com/) 的视觉风格（紫色主题色、系统字体栈、极简单栏 + 文章右侧目录）。
+Valaxy 1.7.0 主题，复刻 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure) / [www.byx2020.com](https://www.byx2020.com/) 的视觉风格（紫色主题色、系统字体栈、极简单栏 + 文章右侧目录）。
 
 ## 安装与消费
 
@@ -224,6 +224,24 @@ export default defineSiteConfig({
 - 列表标记淡化、标题 `scroll-margin-top: 6rem`、标题无下边框
 - 外链 `↗`、长代码块折叠样式
 
+### 交互式 Vue 演示（Valaxy 1.7.0）
+
+站点在 `components/` 中放置 Vue 组件（如 `DemoCounter.vue`）后，可在 Markdown 中用 `demo` 代码块嵌入完整源码预览、重置与源码折叠：
+
+````md
+```demo
+DemoCounter
+```
+````
+
+Valaxy 会生成 `ValaxyDemo` 容器（`.va-demo`）；主题按 Pure 的卡片、边框与主题色变量补充了容器外观，亮/暗色自动适配。`demo` 代码块内容不会进入摘要、Feed 与搜索索引；组件名需为已注册的 PascalCase 名称。
+
+### 国际化与本地化（Valaxy 1.7.0）
+
+- **CSS i18n**：Valaxy 1.x 默认启用 `features.cssI18n`（`::: zh-CN` / `::: en` 容器块）。文章目录通过核心 `useOutline()` 获取标题，1.7.0 起会自动按当前语言过滤其他语言容器内的标题。单语站点可在 `valaxy.config.ts` 设置 `features: { cssI18n: false }` 跳过单页 CSS 国际化。
+- **本地化标题**：frontmatter 的 `title` 支持对象形式（如 `title: { zh-CN: '标题', en: 'Title' }`），文章标题、列表卡片、版权分享文案以及页面标题/分享图 alt 均通过 Valaxy `useLocaleTitle` 按当前 locale 解析。
+- **语言校验**：`?lang=` 查询参数由核心校验是否属于 `siteConfig.lang`、`siteConfig.languages`、`cssI18n.languages` 或主题 locales；文件夹/标签等文案仍沿用 Valaxy 的 `locales` 约定。
+
 ## 开发与验证
 
 ```bash
@@ -231,16 +249,18 @@ pnpm install
 pnpm dev                 # demo 开发服务器
 pnpm lint
 pnpm test
-pnpm typecheck
+pnpm typecheck           # vue-tsc --noEmit --skipLibCheck（docs 占位站由独立构建验证）
+pnpm --dir demo exec valaxy check --changed --vue --json
 pnpm --dir demo exec valaxy build --ssg --output dist-verify-<n>
+pnpm --dir docs exec valaxy build --ssg --output dist-verify-<n>
 pnpm pack:theme          # 输出 artifacts/valaxy-theme-pure-<version>.tgz
 ```
 
-> Valaxy 1.6.4 自带的 `client/config.ts` 在 TS 下会报两条上游 `TS2578`（`@ts-expect-error` 未使用），`scripts/typecheck.mjs` 仅过滤这两条已知诊断，其余类型错误照常失败。
+> Valaxy 1.7.0 已消除 1.6.x 的两条上游 `TS2578` 类型噪声，仓库不再维护自定义类型检查过滤脚本；`docs/` 占位站使用 Press 1.7.0，其可选评论组件/深层类型导入会在根 `vue-tsc` 中产生上游 `TS2307`，因此在根 `tsconfig.json` 中排除 `docs/**`，由 `docs` 的独立 SSG 构建验证。
 
 ## 兼容性与限制
 
-- Valaxy `1.6.4`（peer `>=1.0.0-rc.11 <2`）、Vue `^3.5.46`、Vue Router `^5.6.0`。
+- Valaxy `1.7.0` 为开发基线（peer `>=1.0.0-rc.11 <2`）、Vue `^3.5.46`、Vue Router `^5.6.0`、`@waline/client` `^3.18.0`。
 - 图片暂未做响应式尺寸/WebP 优化（沿用旧站源文件）；Valaxy 无 `astro:assets`。
 - 目录高亮与移动端抽屉依赖 `useOutline()` 与客户端挂载后生成；SSR HTML 先输出正文与标题。
 - `docs/` 为后续 `docs.byx2020.com` 的 press 文档素材，不随主题发布。

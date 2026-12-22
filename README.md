@@ -1,6 +1,6 @@
 # valaxy-theme-pure
 
-[Valaxy](https://valaxy.site) 1.6.4 主题，复刻 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure) / [www.byx2020.com](https://www.byx2020.com/) 的视觉与阅读体验：紫色主题色、系统字体栈、极简单栏 + 文章右侧目录、移动端目录抽屉、旧站风格的 Markdown 排版与阅读时长。
+[Valaxy](https://valaxy.site) 1.7.0 主题，复刻 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure) / [www.byx2020.com](https://www.byx2020.com/) 的视觉与阅读体验：紫色主题色、系统字体栈、极简单栏 + 文章右侧目录、移动端目录抽屉、旧站风格的 Markdown 排版与阅读时长。
 
 完整配置、frontmatter 扩展、搜索、SEO、评论与验证说明见 [`theme/README.md`](./theme/README.md)。
 
@@ -40,7 +40,8 @@ export default defineValaxyConfig<ThemeConfig>({
 
 - **页面**：首页（`themeConfig.home` 配置驱动）、文章列表与分页、按年归档、标签云与标签文章、Fuse 全文搜索、404、关于/友链/条款页面模式
 - **文章**：`heroImage` 封面、日期/更新日期/阅读时长/语言/标签元信息、右侧粘性目录、移动端目录抽屉、版权框（复制链接/二维码/微博/X/Bluesky）、上下篇、Waline 评论
-- **Markdown**：Valaxy 原生 Shiki 双主题 / KaTeX / 代码复制 / medium-zoom，叠加旧站风格引用块、2px 网格表格、行内代码换行、图片无阴影、外链 `↗`、长代码块折叠
+- **Markdown**：Valaxy 原生 Shiki 双主题 / KaTeX / 代码复制 / medium-zoom / 交互式 Vue 演示容器（`demo` 代码块），叠加旧站风格引用块、2px 网格表格、行内代码换行、图片无阴影、外链 `↗`、长代码块折叠
+- **国际化**：支持 CSS i18n（`::: zh-CN` / `::: en`），目录随当前语言过滤；文章标题、列表与分享文案使用 Valaxy `useLocaleTitle` 解析本地化标题
 - **SEO 与分享**：沿用 Valaxy 核心 title / description / canonical / Open Graph / Twitter Card，主题补充 `.vue` 页面标题、`heroImage` 分享图映射、`theme-color` 元数据
 - **平台特性**：`hideOnPageTypes` 仅首页隐藏文章；旧站 Astro Pure 口径阅读时长；亮/暗色与移动端适配
 
@@ -79,7 +80,7 @@ pnpm install
 pnpm dev            # 运行 demo 预览
 pnpm lint           # ESLint（含 Vue / 格式）
 pnpm test           # 单元测试
-pnpm typecheck      # vue-tsc（过滤 Valaxy 1.6.4 已知上游 TS2578）
+pnpm typecheck      # vue-tsc --noEmit --skipLibCheck（docs 占位站由独立构建验证）
 pnpm pack:theme     # 打包到 artifacts/valaxy-theme-pure-<version>.tgz
 ```
 

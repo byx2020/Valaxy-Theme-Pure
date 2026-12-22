@@ -7,6 +7,7 @@
 - 使用 pnpm 10.34.4（与 `packageManager` 一致）与 Vue 3 `<script setup lang="ts">`。
 - 所有仓库的 commit message 统一使用简体中文（不使用英文 conventional commit 前缀）。
 - 不修改 Valaxy 核心；需要扩展时使用主题组件、composables、styles、node 钩子或站点配置。
+- 当前开发基线为 Valaxy 1.7.0：目录使用核心 `useOutline`（自动按 CSS i18n 语言过滤标题），本地化标题使用 `useLocaleTitle`，组件自动导入由内置 `valaxy:components` 插件处理。
 - 保持 `ValaxyMain` → `ValaxyMd` 渲染契约与 RouterView / slot 布局流；SSR 阶段不要直接引用 `window` / `document`（事件监听放在 `onMounted` 中，或使用 VueUse）。
 - 主题保持可复用：站点身份、导航、首页内容与自定义页面放在使用方站点仓库。
 - 主题兄弟包 `docs/` 暂不构建/发布；图片暂不做响应式优化。
@@ -26,6 +27,8 @@
 pnpm lint
 pnpm test
 pnpm typecheck
+pnpm --dir demo exec valaxy check --changed --vue --json
+pnpm --dir demo exec valaxy build --ssg --output dist-verify-<n>
 pnpm pack:theme   # artifacts/valaxy-theme-pure-<version>.tgz
 ```
 
