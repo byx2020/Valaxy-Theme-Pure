@@ -11,6 +11,8 @@ packages:
 
 # Match Valaxy's workspace: keep transitive semver on the maintained major.
 overrides:
+  # 安全更新：parse5 8.1.1 修复 jsdom 传递依赖的解析问题（GHSA-wp8c-jm64-5g84）
+  parse5: ^8.1.1
   semver: ^7.7.4
   # 统一 Vue / Vue Router 版本，避免出现多副本导致类型符号不兼容（typecheck 报错）
   vue: ^3.5.46
@@ -25,7 +27,7 @@ catalog:
   '@types/qrcode': ^1.5.6
   '@unhead/vue': ^3.5.5
   '@unocss/eslint-plugin': ^66.5.10
-  '@valaxyjs/utils': 1.7.0
+  '@valaxyjs/utils': 1.7.1
   '@vueuse/core': ^15.1.0
   '@waline/client': ^3.18.0
   bumpp: ^12.3.0
@@ -33,9 +35,9 @@ catalog:
   eslint-plugin-format: ^1.1.0
   qrcode: ^1.5.4
   typescript: ^5.9.3
-  valaxy: 1.7.0
+  valaxy: 1.7.1
   valaxy-addon-waline: ^0.2.3
-  valaxy-theme-press: 1.7.0
+  valaxy-theme-press: 1.7.1
   vite: ^8.4.0
   vue: ^3.5.46
   vue-i18n: ^11.5.2

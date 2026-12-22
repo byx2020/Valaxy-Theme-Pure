@@ -1,6 +1,6 @@
 # valaxy-theme-pure
 
-[Valaxy](https://valaxy.site) 1.7.0 主题，复刻 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure) / [www.byx2020.com](https://www.byx2020.com/) 的视觉与阅读体验：紫色主题色、系统字体栈、极简单栏 + 文章右侧目录、移动端目录抽屉、旧站风格的 Markdown 排版与阅读时长。
+[Valaxy](https://valaxy.site) 1.7.1 主题，复刻 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure) / [www.byx2020.com](https://www.byx2020.com/) 的视觉与阅读体验：紫色主题色、系统字体栈、极简单栏 + 文章右侧目录、移动端目录抽屉、旧站风格的 Markdown 排版与阅读时长。
 
 完整配置、frontmatter 扩展、搜索、SEO、评论与验证说明见 [`theme/README.md`](./theme/README.md)。
 

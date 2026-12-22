@@ -1,6 +1,6 @@
 # Valaxy Theme Pure
 
-Valaxy 1.7.0 主题，复刻 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure) / [www.byx2020.com](https://www.byx2020.com/) 的视觉风格（紫色主题色、系统字体栈、极简单栏 + 文章右侧目录）。
+Valaxy 1.7.1 主题，复刻 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure) / [www.byx2020.com](https://www.byx2020.com/) 的视觉风格（紫色主题色、系统字体栈、极简单栏 + 文章右侧目录）。
 
 ## 安装与消费
 
@@ -260,7 +260,8 @@ pnpm pack:theme          # 输出 artifacts/valaxy-theme-pure-<version>.tgz
 
 ## 兼容性与限制
 
-- Valaxy `1.7.0` 为开发基线（peer `>=1.0.0-rc.11 <2`）、Vue `^3.5.46`、Vue Router `^5.6.0`、`@waline/client` `^3.18.0`。
+- Valaxy `1.7.1` 为开发基线（peer `>=1.0.0-rc.11 <2`）、Vue `^3.5.46`、Vue Router `^5.6.0`、`@waline/client` `^3.18.0`。
+- 1.7.1 起 Feeds 与 LLMS 对无时区日期按站点 `timezone` 解析并按站点日历日输出；Pure 主题的日期展示沿用站点 `timezone`（未配置时回退 `Asia/Shanghai`）。
 - 图片暂未做响应式尺寸/WebP 优化（沿用旧站源文件）；Valaxy 无 `astro:assets`。
 - 目录高亮与移动端抽屉依赖 `useOutline()` 与客户端挂载后生成；SSR HTML 先输出正文与标题。
 - `docs/` 为后续 `docs.byx2020.com` 的 press 文档素材，不随主题发布。
