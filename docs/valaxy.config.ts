@@ -27,7 +27,7 @@ export default defineValaxyConfig<PressTheme.Config>({
       { text: 'Customization', link: '/guide/customization' },
     ],
     editLink: {
-      pattern: 'https://github.com/byx2020/valaxy-theme-pure/edit/main/docs/:path',
+      pattern: 'https://github.com/byx2020/Valaxy-Theme-Pure/edit/main/docs/:path',
     },
   },
 })

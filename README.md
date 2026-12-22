@@ -88,4 +88,4 @@ pnpm pack:theme     # 打包到 artifacts/valaxy-theme-pure-<version>.tgz
 
 ## 许可与致谢
 
-MIT。视觉与交互参考 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure)；主题骨架基于 [Valaxy Theme Starter](https://github.com/valaxyjs/valaxy-theme-starter)，框架文档见 [Valaxy](https://valaxy.site)。
+MIT。视觉与交互参考 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure)；本仓库为独立维护的 Pure 主题，随 [Valaxy](https://valaxy.site) 版本更新适配，框架文档见 [Valaxy](https://valaxy.site)。

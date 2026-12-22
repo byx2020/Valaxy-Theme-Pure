@@ -1,7 +1,7 @@
 {
   "name": "valaxy-theme-pure",
   "type": "module",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "packageManager": "pnpm@10.34.4",
   "description": "A Pure-style theme for Valaxy",
   "author": {
@@ -12,7 +12,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/byx2020/valaxy-theme-pure.git",
+    "url": "git+https://github.com/byx2020/Valaxy-Theme-Pure.git",
     "directory": "theme"
   },
   "keywords": [

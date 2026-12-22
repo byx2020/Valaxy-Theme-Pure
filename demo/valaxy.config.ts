@@ -21,7 +21,7 @@ export default defineValaxyConfig<ThemeConfig>({
       { text: 'Documentation', link: 'https://example.com/docs/' },
       {
         text: 'GitHub',
-        link: 'https://github.com/byx2020/valaxy-theme-pure',
+        link: 'https://github.com/byx2020/Valaxy-Theme-Pure',
       },
       {
         text: 'RSS',
