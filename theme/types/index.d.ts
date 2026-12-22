@@ -8,9 +8,19 @@ export namespace PureTheme {
 export interface PureHomeSocial {
   name: string
   link: string
-  /** iconify class, e.g. `i-ri-mail-line` */
+  /**
+   * Iconify 类名（如 `i-ri-mail-line`），或内置自绘图标 `custom:<name>`
+   * （支持 `email`、`tieba`、`xiaohongshu`、`bilibili`、`netease`、`steam`、`qq-group`）
+   */
   icon: string
   color?: string
+  /** 暗色模式下的图标颜色，缺省沿用 `color` */
+  darkColor?: string
+  /**
+   * 视觉缩放系数（仅缩放图标视觉，不改变布局盒尺寸），
+   * 用于将不同设计密度的图标统一到相同的视觉高度
+   */
+  scale?: number
 }
 
 export interface PureProjectItem {

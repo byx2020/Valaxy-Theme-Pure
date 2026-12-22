@@ -53,9 +53,28 @@ export default defineValaxyConfig<ThemeConfig>({
 
 - `colors.primary`：主题色（默认 `#9200D1`）
 - `nav`：导航项 `{ text, link }[]`
-- `footer`：`since`、`powered`、`social`、`beian`
+- `footer`：`since`、`powered`、`social`、`beian`（`powered` 文案为「基于 Valaxy & Pure 构建」）
 - `home`：`avatar`、`author`、`socials`、`quote`、`about`、`projects`、`posts`
 - `outline`：继承 Valaxy 默认主题配置
+
+### 首页社交图标
+
+`home.socials` 的每项支持 `{ name, link, icon, color?, darkColor?, scale? }`。`icon` 既可以是 Iconify 类名（如 `i-ri-github-line`），也可以使用主题内置自绘图标 `custom:<name>`：`email`、`tieba`、`xiaohongshu`、`bilibili`、`netease`、`steam`、`qq-group`。`darkColor` 可在暗色模式下覆盖图标颜色（例如深色 Steam 图标在暗色背景改用浅色）。
+
+不同来源图标的画布留白与墨迹高度不同，可用 `scale`（基于 `1` 的等比视觉缩放，不改变布局盒尺寸）统一视觉高度：
+
+```ts
+const home = {
+  socials: [
+    { name: '邮箱', link: 'mailto:hi@example.com', icon: 'custom:email', color: '#0078D4', scale: 1.0125 },
+    { name: '百度贴吧', link: 'https://tieba.baidu.com/', icon: 'custom:tieba', color: '#306EFF', scale: 0.8416 },
+    { name: '小红书', link: 'https://www.xiaohongshu.com/', icon: 'custom:xiaohongshu', color: '#FF2442', scale: 0.9474 },
+    { name: 'GitHub', link: 'https://github.com/byx2020', icon: 'i-ri-github-line', color: '#181717' },
+  ],
+}
+```
+
+`custom:xiaohongshu` 使用裁切后的宽字标 `viewBox`（`1.68 6.88 20.64 10.24`），会按原比例自动撑宽；其余图标按方形画布显示。以上缩放系数源自旧站 `www.byx2020.com` 的视觉基准。
 
 ## 文章 frontmatter 扩展
 

@@ -5,6 +5,7 @@ import { usePostList, useSiteConfig } from 'valaxy'
 import { computed } from 'vue'
 import { useThemeConfig } from '../composables'
 import { isPostHiddenOnPage } from '../utils'
+import PureSocialIcon from './PureSocialIcon.vue'
 
 const siteConfig = useSiteConfig()
 const themeConfig = useThemeConfig()
@@ -51,9 +52,12 @@ const projects = computed(() => home.value.projects?.items || [])
             :title="item.name"
             :aria-label="item.name"
             class="pure-home-social"
-            :style="{ color: item.color || 'inherit' }"
+            :style="{
+              '--pure-social-color': item.color || 'inherit',
+              '--pure-social-dark-color': item.darkColor || item.color || 'inherit',
+            }"
           >
-            <span :class="item.icon" />
+            <PureSocialIcon :icon="item.icon" :scale="item.scale" />
           </a>
         </div>
 
@@ -122,7 +126,7 @@ const projects = computed(() => home.value.projects?.items || [])
   flex-direction: column;
   align-items: center;
   width: 100%;
-  padding-top: 1.5rem;
+  padding-top: 0;
   padding-bottom: 2rem;
 }
 
@@ -142,7 +146,7 @@ const projects = computed(() => home.value.projects?.items || [])
   border: 1px solid hsl(var(--pure-border));
   border-radius: 9999px;
   object-fit: cover;
-  background-color: hsl(var(--pure-card));
+  background-color: transparent;
 }
 
 .pure-home-intro {
@@ -172,10 +176,15 @@ const projects = computed(() => home.value.projects?.items || [])
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.5rem;
+  min-width: 1.5rem;
   height: 1.5rem;
-  font-size: 1.5rem;
+  color: var(--pure-social-color);
+  line-height: 1;
   transition: opacity 0.2s ease;
+}
+
+:global(html.dark) .pure-home-social {
+  color: var(--pure-social-dark-color);
 }
 
 .pure-home-social:hover {

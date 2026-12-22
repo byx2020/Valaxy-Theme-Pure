@@ -119,8 +119,6 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   margin-bottom: 3rem;
-  padding-top: 0.25rem;
-  padding-bottom: 0.25rem;
   border: 1px solid transparent;
   border-radius: 0.75rem;
   transition:
@@ -193,9 +191,9 @@ onBeforeUnmount(() => {
   flex: none;
   padding: 0.5rem 0.75rem;
   color: hsl(var(--pure-foreground));
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 500;
-  line-height: 1.25rem;
+  line-height: 1.5rem;
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -210,6 +208,11 @@ onBeforeUnmount(() => {
   align-items: center;
   padding-inline: 0.5rem;
   font-size: 1.25rem;
+}
+
+.pure-nav-search > span {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 .pure-header-actions {
@@ -242,6 +245,11 @@ onBeforeUnmount(() => {
     background-color 0.2s ease,
     border-color 0.2s ease,
     border-radius 0.2s ease;
+}
+
+.pure-icon-btn > span {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 .pure-icon-btn:hover {

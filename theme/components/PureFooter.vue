@@ -20,10 +20,11 @@ const beian = computed(() => themeConfig.value.footer?.beian)
           &copy; {{ since }}-{{ year }} {{ siteConfig.author.name }}
         </div>
         <div v-if="themeConfig.footer?.powered" class="pure-footer-powered">
-          Powered by
+          基于
           <a href="https://valaxy.site" target="_blank" rel="noopener">Valaxy</a>
           &amp;
           <a href="https://github.com/byx2020/Valaxy-Theme-Pure" target="_blank" rel="noopener">Pure</a>
+          构建
         </div>
         <div v-if="beian?.enable && beian.icp" class="pure-footer-beian">
           <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{ beian.icp }}</a>
