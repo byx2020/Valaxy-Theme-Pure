@@ -74,11 +74,11 @@ defineProps<{
   opacity: 1;
 }
 
-:global(html.dark) .pure-project-image {
+html.dark .pure-project-image {
   opacity: 0.35;
 }
 
-:global(html.dark) .pure-project-card:hover .pure-project-image {
+html.dark .pure-project-card:hover .pure-project-image {
   opacity: 0.55;
 }
 

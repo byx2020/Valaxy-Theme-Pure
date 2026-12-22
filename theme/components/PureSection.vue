@@ -45,7 +45,6 @@ defineProps<{
 @media (min-width: 768px) {
   .pure-section {
     flex-direction: row;
-    column-gap: 1.5rem;
   }
 
   .pure-section-heading {

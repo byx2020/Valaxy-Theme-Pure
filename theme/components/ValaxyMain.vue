@@ -26,7 +26,7 @@ const backTo = computed(() => path.value.startsWith('/terms') ? '/terms' : '/')
   <main v-if="isArticle" class="pure-view pure-article-page">
     <div class="pure-back-row">
       <RouterLink class="pure-back-btn" to="/posts">
-        <span class="i-ri-arrow-left-line" aria-hidden="true" />
+        <PureButtonIcon direction="back" />
         返回
       </RouterLink>
     </div>
@@ -65,7 +65,7 @@ const backTo = computed(() => path.value.startsWith('/terms') ? '/terms' : '/')
   <main v-else class="pure-view">
     <div class="pure-back-row">
       <RouterLink class="pure-back-btn" :to="backTo">
-        <span class="i-ri-arrow-left-line" aria-hidden="true" />
+        <PureButtonIcon direction="back" />
         返回
       </RouterLink>
     </div>

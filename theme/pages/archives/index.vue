@@ -36,7 +36,7 @@ const groups = computed(() => {
   <main class="pure-view">
     <div class="pure-back-row">
       <RouterLink class="pure-back-btn" to="/">
-        <span class="i-ri-arrow-left-line" aria-hidden="true" />
+        <PureButtonIcon direction="back" />
         返回
       </RouterLink>
     </div>
@@ -82,7 +82,7 @@ const groups = computed(() => {
   user-select: none;
 }
 
-:global(html.dark) .pure-archive-year-num {
+html.dark .pure-archive-year-num {
   opacity: 0.25;
 }
 

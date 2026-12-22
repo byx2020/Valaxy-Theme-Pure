@@ -99,7 +99,7 @@ function formatExcerpt(text = '') {
   <main class="pure-view">
     <div class="pure-back-row">
       <RouterLink class="pure-back-btn" to="/">
-        <span class="i-ri-arrow-left-line" aria-hidden="true" />
+        <PureButtonIcon direction="back" />
         返回
       </RouterLink>
     </div>

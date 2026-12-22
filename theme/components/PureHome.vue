@@ -86,7 +86,7 @@ const projects = computed(() => home.value.projects?.items || [])
           :to="home.about.moreLink"
         >
           {{ home.about.moreText || '更多' }}
-          <span class="i-ri-arrow-right-line" aria-hidden="true" />
+          <PureButtonIcon direction="ahead" />
         </RouterLink>
       </PureSection>
 
@@ -113,7 +113,7 @@ const projects = computed(() => home.value.projects?.items || [])
           :to="home.posts?.moreLink || '/posts'"
         >
           {{ home.posts?.moreText || '更多我的文章' }}
-          <span class="i-ri-arrow-right-line" aria-hidden="true" />
+          <PureButtonIcon direction="ahead" />
         </RouterLink>
       </PureSection>
     </div>
@@ -183,7 +183,7 @@ const projects = computed(() => home.value.projects?.items || [])
   transition: opacity 0.2s ease;
 }
 
-:global(html.dark) .pure-home-social {
+html.dark .pure-home-social {
   color: var(--pure-social-dark-color);
 }
 

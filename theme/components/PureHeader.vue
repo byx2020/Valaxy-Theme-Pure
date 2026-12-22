@@ -142,7 +142,7 @@ onBeforeUnmount(() => {
     rgb(39 39 42 / 0.08) 0 4px 6px -4px;
 }
 
-:global(html.dark) .pure-header.is-not-top {
+html.dark .pure-header.is-not-top {
   background-color: hsl(var(--pure-muted));
 }
 

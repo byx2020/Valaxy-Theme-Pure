@@ -38,7 +38,7 @@ const list = computed(() => {
   <main class="pure-view">
     <div class="pure-back-row">
       <RouterLink class="pure-back-btn" to="/tags">
-        <span class="i-ri-arrow-left-line" aria-hidden="true" />
+        <PureButtonIcon direction="back" />
         返回
       </RouterLink>
     </div>
