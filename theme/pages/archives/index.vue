@@ -1,24 +1,19 @@
 <script lang="ts" setup>
 import type { PurePost } from '../../utils'
-import { formatDate, usePostList, useSiteConfig } from 'valaxy'
+import { usePostList, useSiteConfig } from 'valaxy'
 import { computed } from 'vue'
 import { usePageTitle } from '../../composables'
+import { formatPureDate } from '../../utils'
 
 usePageTitle('归档')
 
 const siteConfig = useSiteConfig()
 const posts = usePostList()
 
-function formatPureDate(date?: Date | number | string) {
-  if (!date)
-    return ''
-  return String(formatDate(date, { timezone: siteConfig.value.timezone || 'Asia/Shanghai' })).replace(/-/g, '/')
-}
-
 const groups = computed(() => {
   const map = new Map<string, PurePost[]>()
   for (const post of posts.value as PurePost[]) {
-    const text = formatPureDate(post.updated || post.date)
+    const text = formatPureDate(post.updated || post.date, siteConfig.value.timezone || 'Asia/Shanghai')
     const year = text.slice(0, 4)
     if (!year)
       continue

@@ -202,12 +202,22 @@ html.dark .pure-home-social {
   margin: 0;
   color: hsl(var(--pure-muted-foreground));
   font-size: 1rem;
-  line-height: 1.75;
+  line-height: 1.5;
 }
 
 .pure-home-more {
   align-self: flex-end;
-  margin-top: 0.25rem;
+}
+
+/* 首页文章列表沿用旧站更紧凑的间距（mobile 6px / sm 8px），与 /posts 的 16px 区分 */
+.pure-home :deep(.pure-post-list) {
+  gap: 0.375rem;
+}
+
+@media (min-width: 640px) {
+  .pure-home :deep(.pure-post-list) {
+    gap: 0.5rem;
+  }
 }
 
 .pure-home-projects {

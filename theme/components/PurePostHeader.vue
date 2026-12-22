@@ -5,7 +5,7 @@ import { useLocaleTitle, useSiteConfig } from 'valaxy'
 import { computed, toRef } from 'vue'
 import { useRoute } from 'vue-router'
 import { getTagUrl, readingMinutes, resolveHeroImage, toText } from '../utils'
-import { formatPureDateCN } from '../utils/date'
+import { formatPureDate } from '../utils/date'
 
 const props = defineProps<{
   frontmatter: PurePost
@@ -16,8 +16,8 @@ const siteConfig = useSiteConfig()
 const title = useLocaleTitle(toRef(props, 'frontmatter'))
 const cover = computed(() => resolveHeroImage({ ...props.frontmatter, path: route.path }))
 const timezone = computed(() => siteConfig.value.timezone || 'Asia/Shanghai')
-const dateText = computed(() => formatPureDateCN(props.frontmatter.date, timezone.value))
-const updatedText = computed(() => formatPureDateCN(props.frontmatter.updated, timezone.value))
+const dateText = computed(() => formatPureDate(props.frontmatter.date, timezone.value))
+const updatedText = computed(() => formatPureDate(props.frontmatter.updated, timezone.value))
 const showPageInfo = computed(() => {
   const draft = (props.frontmatter as { draft?: boolean }).draft
   return Boolean(siteConfig.value.comment?.enable) && props.frontmatter.comment !== false && !draft
@@ -53,11 +53,13 @@ const tags = computed(() => {
     <div class="pure-post-meta">
       <span class="pure-post-meta-item">
         <span class="i-ri-calendar-line" aria-hidden="true" />
+        <span>发布于</span>
         <time :datetime="String(frontmatter.date || '')">{{ dateText }}</time>
       </span>
       <span v-if="updatedText" class="pure-post-meta-item">
-        <span>/</span>
-        <span>更新日期 {{ updatedText }}</span>
+        <span aria-hidden="true">/</span>
+        <span>更新于</span>
+        <time :datetime="String(frontmatter.updated || '')">{{ updatedText }}</time>
       </span>
       <span v-if="minutes" class="pure-post-meta-item">
         <span class="i-ri-time-line" aria-hidden="true" />

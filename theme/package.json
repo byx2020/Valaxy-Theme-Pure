@@ -1,7 +1,7 @@
 {
   "name": "valaxy-theme-pure",
   "type": "module",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "packageManager": "pnpm@10.34.4",
   "description": "A Pure-style theme for Valaxy",
   "author": {

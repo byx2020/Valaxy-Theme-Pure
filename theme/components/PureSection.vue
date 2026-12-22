@@ -49,7 +49,8 @@ defineProps<{
 
   .pure-section-heading {
     flex: none;
-    min-width: 9rem;
+    /* 旧站标题列宽 9rem（144px），按站点要求收紧到 100px */
+    min-width: 6.25rem;
   }
 }
 </style>
