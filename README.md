@@ -3,7 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/valaxy-theme-pure.svg)](https://www.npmjs.com/package/valaxy-theme-pure)
 [![license](https://img.shields.io/npm/l/valaxy-theme-pure.svg)](./LICENSE)
 
-面向 [Valaxy](https://valaxy.site) 的 Pure 风格主题，视觉与阅读体验参考 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure) 与旧站 [astro.byx2020.com](https://astro.byx2020.com/)：紫色主题色、系统字体栈、极简单栏 + 文章右侧目录、移动端目录抽屉，以及旧站风格的文章排版与阅读时长计算。
+面向 [Valaxy](https://valaxy.site) 的 Pure 风格主题，视觉与阅读体验参考上游模板 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure)：紫色主题色、系统字体栈、极简单栏 + 文章右侧目录、移动端目录抽屉，以及 Pure 风格的文章排版与阅读时长计算。
 
 当前线上示例：[www.byx2020.com](https://www.byx2020.com/)（基于本主题构建）。
 
@@ -69,7 +69,7 @@ export default defineValaxyConfig<ThemeConfig>({
 
 - **页面**：首页（`themeConfig.home` 配置驱动，支持自绘社交图标 `custom:*` 与视觉缩放 `scale`）、文章列表与分页、按年归档、标签云与标签文章、Fuse 全文搜索、404、关于/友链/条款页面模式
 - **文章**：`heroImage` 封面、日期与更新日期、阅读时长、语言与标签元信息、右侧粘性目录、移动端目录抽屉、版权框（复制链接/二维码/微博/X/Bluesky）、上下篇、Waline 评论
-- **Markdown**：Valaxy 原生 Shiki 双主题 / KaTeX / 代码复制 / medium-zoom / 交互式 Vue 演示容器（`demo` 代码块），叠加旧站风格引用块、2px 网格表格、行内代码换行、图片无阴影、外链 `↗`、长代码块折叠
+- **Markdown**：Valaxy 原生 Shiki 双主题 / KaTeX / 代码复制 / medium-zoom / 交互式 Vue 演示容器（`demo` 代码块），叠加 Pure 风格引用块、2px 网格表格、行内代码换行、图片无阴影、外链 `↗`、长代码块折叠
 - **视觉与交互**：首页与文章页按钮统一为可见边框与悬停反馈、首页社交图标视觉高度归一、日期统一为 `YYYY/MM/DD` 与「发布于 / 更新于」文案、亮/暗色与移动端适配
 - **国际化**：支持 CSS i18n（`::: zh-CN` / `::: en`），目录随当前语言过滤；文章标题、列表与分享文案使用 Valaxy `useLocaleTitle` 解析本地化标题
 - **SEO 与分享**：沿用 Valaxy 核心 title / description / canonical / Open Graph / Twitter Card，主题补充 `.vue` 页面标题、`heroImage` 分享图映射、`theme-color` 元数据

@@ -4,7 +4,7 @@ export interface PureSocialIconDef {
 }
 
 /**
- * 首页社交图标的内置自绘集合（对齐旧站 astro.byx2020.com / Astro-Theme-Pure）。
+ * 首页社交图标的内置自绘集合（对齐上游 astro-theme-pure 的 Pure 设计）。
  * 使用 `custom:<name>` 作为 `themeConfig.home.socials[].icon`，可配合 `scale` 统一视觉高度。
  */
 export const socialIcons: Record<string, PureSocialIconDef> = {

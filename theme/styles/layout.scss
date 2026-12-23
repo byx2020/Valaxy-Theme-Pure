@@ -1,4 +1,4 @@
-/* Pure theme shell: 与旧站 astro.byx2020.com 的 BaseLayout 对齐 */
+/* Pure theme shell: 与上游 astro-theme-pure 的 BaseLayout 对齐 */
 html {
   color-scheme: light;
 }
@@ -32,7 +32,7 @@ a {
   color: hsl(var(--pure-foreground));
 }
 
-/* 旧站 BaseLayout 的 #highlight-gradient（首页 #4B0082 / 文章页 primary） */
+/* Pure BaseLayout 的 #highlight-gradient（首页 #4B0082 / 文章页 primary） */
 .pure-highlight-gradient {
   position: absolute;
   top: 0;

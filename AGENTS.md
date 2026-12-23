@@ -10,14 +10,14 @@
 - 当前开发基线为 Valaxy 1.7.1：目录使用核心 `useOutline`（自动按 CSS i18n 语言过滤标题），本地化标题使用 `useLocaleTitle`，组件自动导入由内置 `valaxy:components` 插件处理。
 - 保持 `ValaxyMain` → `ValaxyMd` 渲染契约与 RouterView / slot 布局流；SSR 阶段不要直接引用 `window` / `document`（事件监听放在 `onMounted` 中，或使用 VueUse）。
 - 主题保持可复用：站点身份、导航、首页内容与自定义页面放在使用方站点仓库。
-- 图片暂不做响应式优化；视觉参考基准为旧站 `astro.byx2020.com`，线上示例为 `www.byx2020.com`。
+- 图片暂不做响应式优化；视觉风格参考上游模板 `astro-theme-pure`（https://github.com/cworld1/astro-theme-pure），线上示例为 `www.byx2020.com`。
 
 ## 结构
 
 - `theme/components/`：`Pure*` 组件（Header / Footer / Home / PostHeader / PostPreview / TOC / TOCDrawer / ValaxyMain 等）
 - `theme/composables/`：`useThemeConfig`、`usePageMeta`（`usePageTitle` / `usePostShareImage`）
 - `theme/node/`：默认主题配置、Vite 插件、`statistics` 阅读时长钩子
-- `theme/styles/`：设计变量、布局与 Markdown 覆盖（旧站风格）
+- `theme/styles/`：设计变量、布局与 Markdown 覆盖（Pure 风格）
 - `theme/layouts/` 与 `theme/pages/`：布局与页面路由
 - `theme/types/index.d.ts`：主题配置类型；`theme/README.md`：npm 包使用说明
 - `demo/`：本地开发预览站点（配置中的文档与友链均指向正式站点）

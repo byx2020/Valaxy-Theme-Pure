@@ -19,14 +19,14 @@ html.dark {
 }
 
 :root {
-  /* 旧站使用系统字体栈 */
+  /* Pure 风格使用系统字体栈 */
   --va-font-family-base:
     -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei',
     sans-serif;
 }
 
-/* ===== Pure 配色基线：与旧站 astro.byx2020.com 的 app.css 一致 =====
- * 通道值沿用旧站 HSL 写法，便于后续与旧站逐项对照。
+/* ===== Pure 配色基线：与上游 astro-theme-pure 的 app.css 一致 =====
+ * 通道值沿用上游 HSL 写法，便于后续逐项对照。
  * 选择器用 html:root / html.dark:root，特异性高于 Valaxy 的 :root 与 .dark。 */
 html:root {
   --pure-primary: 282 100% 41%;
