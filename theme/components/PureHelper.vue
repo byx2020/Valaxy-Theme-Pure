@@ -1,10 +1,31 @@
 <script lang="ts" setup>
 import { isClient, useWindowScroll } from '@vueuse/core'
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 const { y } = useWindowScroll()
 const showBackToTop = computed(() => y.value > 300)
 const hovered = ref(false)
+const progress = ref(0)
+
+function updateProgress() {
+  if (!isClient)
+    return
+  const max = document.documentElement.scrollHeight - window.innerHeight
+  progress.value = max > 0
+    ? Math.min(100, Math.max(0, Math.round((window.scrollY / max) * 100)))
+    : 100
+}
+
+watch(y, updateProgress)
+
+onMounted(() => {
+  updateProgress()
+  window.addEventListener('resize', updateProgress, { passive: true })
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', updateProgress)
+})
 
 function backToTop() {
   if (!isClient)
@@ -21,13 +42,16 @@ function backToTop() {
         v-if="showBackToTop"
         type="button"
         class="pure-back-top"
-        aria-label="返回顶部"
-        title="返回顶部"
+        :aria-label="`返回顶部，已阅读 ${progress}%`"
+        :title="`返回顶部，已阅读 ${progress}%`"
         @mouseenter="hovered = true"
         @mouseleave="hovered = false"
         @click="backToTop"
       >
-        <span class="i-ri-arrow-up-line" />
+        <span v-if="progress < 100 && !hovered" class="pure-back-top-percent">
+          {{ progress }}<span class="pure-back-top-unit">%</span>
+        </span>
+        <span v-else class="i-ri-arrow-up-line" aria-hidden="true" />
       </button>
     </Transition>
   </div>
@@ -67,6 +91,18 @@ function backToTop() {
   border-color: hsl(var(--pure-primary));
   color: hsl(var(--pure-primary));
   background-color: hsl(var(--pure-card));
+}
+
+.pure-back-top-percent {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.pure-back-top-unit {
+  margin-left: 1px;
+  font-size: 0.6875rem;
 }
 
 .pure-back-top:focus-visible {

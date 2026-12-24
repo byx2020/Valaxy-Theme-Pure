@@ -2,7 +2,7 @@
 import type { PurePost } from '../utils'
 
 import { useLocaleTitle, useSiteConfig } from 'valaxy'
-import { computed, toRef } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, toRef } from 'vue'
 import { useRoute } from 'vue-router'
 import { getTagUrl, readingMinutes, resolveHeroImage, toText } from '../utils'
 import { formatPureDate } from '../utils/date'
@@ -27,6 +27,31 @@ const tags = computed(() => {
   const value = props.frontmatter.tags
   return Array.isArray(value) ? value : value ? [value] : []
 })
+
+// 封面模糊背景随滚动渐隐：对齐旧站 Hero 的三段式透明度
+const blurOpacity = ref(0.6)
+
+function updateBlurOpacity() {
+  const viewportHeight = window.innerHeight
+  const scrollY = window.scrollY
+  if (scrollY >= (viewportHeight * 3) / 9)
+    blurOpacity.value = 0.15
+  else if (scrollY >= (viewportHeight * 2) / 9)
+    blurOpacity.value = 0.3
+  else if (scrollY >= viewportHeight / 9)
+    blurOpacity.value = 0.45
+  else
+    blurOpacity.value = 0.6
+}
+
+onMounted(() => {
+  updateBlurOpacity()
+  window.addEventListener('scroll', updateBlurOpacity, { passive: true })
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', updateBlurOpacity)
+})
 </script>
 
 <template>
@@ -47,6 +72,7 @@ const tags = computed(() => {
         aria-hidden="true"
         fetchpriority="high"
         loading="eager"
+        :style="{ opacity: blurOpacity }"
       >
     </div>
 

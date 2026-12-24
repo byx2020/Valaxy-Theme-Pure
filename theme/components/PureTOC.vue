@@ -18,6 +18,7 @@ const emit = defineEmits<{
 const { headers: outlineHeaders } = useOutline()
 const headers = computed(() => props.headers ?? outlineHeaders.value)
 const activeHash = ref('')
+const progressMap = ref<Record<string, number>>({})
 
 interface FlatHeader extends MenuItem {
   depth: number
@@ -40,27 +41,62 @@ function getHeading(link: string) {
   return document.getElementById(id)
 }
 
-function updateActive() {
+function clampProgress(value: number) {
+  return Math.min(1, Math.max(0, value))
+}
+
+function updateTocState() {
   const items = flatHeaders.value
   if (!items.length || typeof document === 'undefined') {
     activeHash.value = ''
+    progressMap.value = {}
     return
   }
-  let current = ''
-  for (const item of items) {
-    const el = getHeading(item.link)
-    if (!el)
-      continue
-    if (el.getBoundingClientRect().top <= 120)
-      current = item.link
-    else
-      break
+
+  const entries = items
+    .map(item => ({ item, el: getHeading(item.link) }))
+    .filter((entry): entry is { item: FlatHeader, el: HTMLElement } => Boolean(entry.el))
+  if (!entries.length) {
+    activeHash.value = ''
+    progressMap.value = {}
+    return
   }
-  activeHash.value = current || items[0].link
+
+  const readingLine = 120
+  const contentEl = document.querySelector<HTMLElement>('.markdown-body')
+  const contentBottom = contentEl ? contentEl.getBoundingClientRect().bottom : window.innerHeight
+  const tops = entries.map(entry => entry.el.getBoundingClientRect().top)
+
+  let current = ''
+  const nextProgress: Record<string, number> = {}
+  entries.forEach(({ item }, index) => {
+    const top = tops[index]!
+    if (top <= readingLine)
+      current = item.link
+
+    const nextTop = index < entries.length - 1 ? tops[index + 1]! : contentBottom
+    const sectionHeight = nextTop - top
+    nextProgress[item.link] = sectionHeight > 0
+      ? clampProgress((readingLine - top) / sectionHeight)
+      : (readingLine >= top ? 1 : 0)
+  })
+
+  activeHash.value = current || items[0]!.link
+  progressMap.value = nextProgress
 }
 
+let rafId = 0
 function onScroll() {
-  updateActive()
+  if (rafId)
+    return
+  rafId = requestAnimationFrame(() => {
+    rafId = 0
+    updateTocState()
+  })
+}
+
+function progressFor(link: string) {
+  return progressMap.value[link] ?? 0
 }
 
 function onClick(link: string) {
@@ -73,16 +109,18 @@ function onClick(link: string) {
 }
 
 watch(flatHeaders, () => {
-  nextTick(updateActive)
+  nextTick(updateTocState)
 })
 
 onMounted(() => {
-  updateActive()
+  updateTocState()
   window.addEventListener('scroll', onScroll, { passive: true })
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
+  if (rafId)
+    cancelAnimationFrame(rafId)
 })
 </script>
 
@@ -101,7 +139,10 @@ onBeforeUnmount(() => {
           :href="item.link"
           class="pure-toc-link"
           :class="{ 'is-active': activeHash === item.link }"
-          :style="{ paddingLeft: `${(item.level - minLevel) * 0.75 + 0.5}rem` }"
+          :style="{
+            'paddingLeft': `${(item.level - minLevel) * 0.75 + 0.5}rem`,
+            '--pure-toc-progress': String(progressFor(item.link)),
+          }"
           @click.prevent="onClick(item.link)"
         >
           {{ item.title }}
@@ -145,9 +186,22 @@ onBeforeUnmount(() => {
   text-decoration: none;
   transition:
     color 0.2s ease,
-    border-color 0.2s ease;
-  border-left: 2px solid transparent;
-  margin-left: -1px;
+    background-color 0.2s ease;
+}
+
+.pure-toc-link::before {
+  position: absolute;
+  top: 5%;
+  left: -1px;
+  width: 2px;
+  height: calc(var(--pure-toc-progress, 0) * 90%);
+  border-radius: 9999px;
+  background-color: hsl(var(--pure-muted-foreground) / 0.35);
+  content: '';
+  pointer-events: none;
+  transition:
+    height 0.15s linear,
+    background-color 0.2s ease;
 }
 
 .pure-toc-link:hover {
@@ -155,11 +209,14 @@ onBeforeUnmount(() => {
 }
 
 .pure-toc-link.is-active {
-  border-left-color: hsl(var(--pure-primary));
   border-radius: 0 0.5rem 0.5rem 0;
   background-color: hsl(var(--pure-primary) / 0.1);
   color: hsl(var(--pure-primary));
   font-weight: 500;
+}
+
+.pure-toc-link.is-active::before {
+  background-color: hsl(var(--pure-primary));
 }
 
 .pure-toc-link:focus-visible {

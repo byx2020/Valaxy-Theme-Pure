@@ -3,7 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/valaxy-theme-pure.svg)](https://www.npmjs.com/package/valaxy-theme-pure)
 [![license](https://img.shields.io/npm/l/valaxy-theme-pure.svg)](./LICENSE)
 
-面向 [Valaxy](https://valaxy.site) 的 Pure 风格主题，视觉与阅读体验参考上游模板 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure)：紫色主题色、系统字体栈、极简单栏 + 文章右侧目录、移动端目录抽屉，以及 Pure 风格的文章排版与阅读时长计算。
+面向 [Valaxy](https://valaxy.site) 的 Pure 风格主题，视觉与阅读体验参考上游模板 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure)：紫色主题色、系统字体栈、极简单栏 + 文章右侧目录、移动端目录抽屉，以及 Pure 风格的文章排版与阅读时长展示。
 
 当前线上示例：[www.byx2020.com](https://www.byx2020.com/)（基于本主题构建）。
 
