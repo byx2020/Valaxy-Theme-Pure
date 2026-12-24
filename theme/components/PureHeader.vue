@@ -160,7 +160,7 @@ html.dark .pure-header.is-not-top {
   z-index: 30;
   color: hsl(var(--pure-foreground));
   font-size: 1.25rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.75rem;
   text-decoration: none;
   transition: margin-inline 0.3s;

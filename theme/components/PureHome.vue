@@ -160,7 +160,7 @@ const projects = computed(() => home.value.projects?.items || [])
   margin: 0;
   color: hsl(var(--pure-foreground));
   font-size: 1.875rem;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 2.25rem;
 }
 

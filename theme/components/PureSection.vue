@@ -25,7 +25,7 @@ defineProps<{
 .pure-section-heading {
   color: hsl(var(--pure-foreground));
   font-size: 1.25rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.75rem;
 }
 
