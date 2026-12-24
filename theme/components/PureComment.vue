@@ -42,7 +42,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="hostRef" class="pure-comment">
+  <div id="waline" ref="hostRef" class="pure-comment">
     <AsyncWalineClient v-if="activated && options" :options="options" />
     <button
       v-else-if="!activated && options"

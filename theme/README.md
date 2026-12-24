@@ -1,6 +1,6 @@
 # Valaxy Theme Pure
 
-面向 [Valaxy](https://valaxy.site) 的 Pure 风格主题，视觉与阅读体验参考上游模板 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure)：紫色主题色、系统字体栈、极简单栏 + 文章右侧目录与移动端目录抽屉，并支持目录分段阅读进度、封面模糊背景滚动渐隐与返回顶部阅读百分比。
+面向 [Valaxy](https://valaxy.site) 的 Pure 风格主题，视觉与阅读体验参考上游模板 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure)：紫色主题色、系统字体栈、极简单栏 + 文章右侧目录与移动端目录抽屉，并支持目录分段阅读进度、页面浏览/评论信息栏、封面模糊背景滚动渐隐与返回顶部阅读百分比。
 
 - **完整文档**：<https://docs.byx2020.com/pure/>
 - **源码仓库**：<https://github.com/byx2020/Valaxy-Theme-Pure>
