@@ -33,4 +33,4 @@ pnpm --dir demo exec valaxy build --ssg --output dist-verify-<n>
 pnpm pack:theme   # artifacts/valaxy-theme-pure-<version>.tgz
 ```
 
-发布前先更新 `theme/package.json` 版本、README 与类型说明，再打包并用本地 tarball 在站点验证；发布后站点升级依赖并推送触发部署。文档更新请提交到 [EdgeDocs](https://github.com/byx2020/EdgeDocs) 仓库并在 `docs.byx2020.com/pure/` 发布。
+发布前先更新 `theme/package.json` 版本、README 与类型说明；发布通过 GitHub Actions 的 Release 工作流完成（npm Trusted Publishing / OIDC：`release.yml` 需要 `id-token: write`，工作流内将 npm CLI 升级到满足 ≥11.5.1 的版本，发布无需 `NPM_TOKEN` 或 2FA 动态码），推送 `v*` 标签或手动触发 `workflow_dispatch` 均可；`changelogithub` 仅在推送标签时执行。本地 tarball 仅用于发版前验证，发布后站点升级依赖并推送触发部署。文档更新请提交到 [EdgeDocs](https://github.com/byx2020/EdgeDocs) 仓库并在 `docs.byx2020.com/pure/` 发布。

@@ -67,8 +67,8 @@ export default defineValaxyConfig<ThemeConfig>({
 
 ## 主要特性
 
-- **页面**：首页（`themeConfig.home` 配置驱动，支持自绘社交图标 `custom:*` 与视觉缩放 `scale`）、文章列表与分页、按年归档、标签云与标签文章、Fuse 全文搜索、404、关于/友链/条款页面模式
-- **文章**：`heroImage` 封面、日期与更新日期、阅读时长、语言与标签元信息、右侧粘性目录、移动端目录抽屉、版权框（复制链接/二维码/微博/X/Bluesky）、上下篇、Waline 评论
+- **页面**：首页（`themeConfig.home` 配置驱动，支持自绘社交图标 `custom:*` 与视觉缩放 `scale`）、文章列表与分页、按年归档、标签云与标签文章、Fuse 全文搜索、404；关于/友链/条款等自定义页面放在站点仓库，复用主题外壳、页面标题与移动端目录抽屉
+- **文章**：`heroImage` 封面（模糊背景随滚动分三段渐隐）、日期与更新日期、阅读时长、语言与标签元信息、右侧粘性目录（含分段阅读进度）、移动端目录抽屉、版权框（复制链接/二维码/微博/X/Bluesky）、上下篇、Waline 评论；页面滚动后返回顶部按钮显示阅读百分比
 - **Markdown**：Valaxy 原生 Shiki 双主题 / KaTeX / 代码复制 / medium-zoom / 交互式 Vue 演示容器（`demo` 代码块），叠加 Pure 风格引用块、2px 网格表格、行内代码换行、图片无阴影、外链 `↗`、长代码块折叠
 - **视觉与交互**：首页与文章页按钮统一为可见边框与悬停反馈、首页社交图标视觉高度归一、日期统一为 `YYYY/MM/DD` 与「发布于 / 更新于」文案、亮/暗色与移动端适配
 - **国际化**：支持 CSS i18n（`::: zh-CN` / `::: en`），目录随当前语言过滤；文章标题、列表与分享文案使用 Valaxy `useLocaleTitle` 解析本地化标题
@@ -109,19 +109,28 @@ pnpm --dir demo exec valaxy build --ssg --output dist-verify-<n>
 
 ## 发布流程
 
+主题 npm 包通过 **npm Trusted Publishing（受信任的发布者 / OIDC）** 发布：npm 包设置已绑定 GitHub 仓库 `byx2020/Valaxy-Theme-Pure` 与工作流 `release.yml`，发布不需要 npm token 或 2FA 动态码。
+
 1. 更新 `theme/package.json` 的版本号。
 2. 运行 `pnpm lint && pnpm test && pnpm typecheck && pnpm build`。
-3. 执行 `pnpm pack:theme` 生成 `artifacts/valaxy-theme-pure-<version>.tgz`。
-4. 使用简体中文提交信息提交并推送仓库。
-5. 发布到 npm：
+3. 使用简体中文提交信息提交并推送仓库。
+4. 触发 Release 工作流：推送版本标签（`git tag v<version> && git push origin v<version>`），或在 GitHub Actions 的 **Release** 工作流中点击 **Run workflow**。
+5. 工作流会安装依赖、执行 `pnpm check`、升级 npm CLI（满足 npm ≥ 11.5.1），再以 OIDC 身份执行 `pnpm publish` 并自动生成 provenance 证明；推送标签时还会运行 `changelogithub` 创建 GitHub Release（手动 `workflow_dispatch` 触发时跳过）。
+6. 等待几十秒后在 npm 确认新版本，使用方站点升级 `valaxy-theme-pure` 依赖并重新构建验证。
 
-   ```bash
-   npm publish ./artifacts/valaxy-theme-pure-<version>.tgz \
-     --registry=https://registry.npmjs.org \
-     --access public
-   ```
+说明：
 
-6. 使用方站点升级 `valaxy-theme-pure` 依赖并重新构建验证。
+- `release.yml` 需保留 `permissions.id-token: write`；工作区依赖使用 `catalog:`，因此发布继续通过 `pnpm publish`（由 pnpm 打包并改写依赖版本，再调用 npm CLI 走 OIDC）。
+- 如需在发版前验证源码包，可执行 `pnpm pack:theme` 并在站点临时安装 `artifacts/valaxy-theme-pure-<version>.tgz`。
+- 本地手工发布仅作为兜底，需要维护者账号的 2FA 动态码；包设置已限制绕过 2FA 的长期 token 发布：
+
+  ```bash
+  pnpm pack:theme
+  npm publish ./artifacts/valaxy-theme-pure-<version>.tgz \
+    --registry=https://registry.npmjs.org \
+    --access public \
+    --otp=<6位动态码>
+  ```
 
 ## 许可与致谢
 

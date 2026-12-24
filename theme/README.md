@@ -1,6 +1,6 @@
 # Valaxy Theme Pure
 
-面向 [Valaxy](https://valaxy.site) 的 Pure 风格主题，视觉与阅读体验参考上游模板 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure)：紫色主题色、系统字体栈、极简单栏 + 文章右侧目录与移动端目录抽屉。
+面向 [Valaxy](https://valaxy.site) 的 Pure 风格主题，视觉与阅读体验参考上游模板 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure)：紫色主题色、系统字体栈、极简单栏 + 文章右侧目录与移动端目录抽屉，并支持目录分段阅读进度、封面模糊背景滚动渐隐与返回顶部阅读百分比。
 
 - **完整文档**：<https://docs.byx2020.com/pure/>
 - **源码仓库**：<https://github.com/byx2020/Valaxy-Theme-Pure>
@@ -65,7 +65,7 @@ pnpm build           # 构建 demo（SSG）
 pnpm pack:theme      # 输出 artifacts/valaxy-theme-pure-<version>.tgz
 ```
 
-发布流程：更新 `theme/package.json` 版本 → 运行 `pnpm lint && pnpm test && pnpm typecheck && pnpm build` → `pnpm pack:theme` → 提交推送（简体中文提交信息）→ 使用 `npm publish ./artifacts/valaxy-theme-pure-<version>.tgz --registry=https://registry.npmjs.org` 发布 → 使用方站点升级验证。
+发布流程：更新 `theme/package.json` 版本 → 运行 `pnpm lint && pnpm test && pnpm typecheck && pnpm build` → 以简体中文提交信息提交推送 → 推送 `v<version>` 标签或在 GitHub Actions 手动触发 Release 工作流（npm Trusted Publishing / OIDC 自动发布并生成 provenance，无需 token 或 2FA 动态码）→ 使用方站点升级验证。本地手工发布仅作兜底：执行 `pnpm pack:theme` 后使用 `npm publish ./artifacts/valaxy-theme-pure-<version>.tgz --registry=https://registry.npmjs.org --access public --otp=<6位动态码>`。
 
 ## 许可
 
