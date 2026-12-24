@@ -26,6 +26,8 @@ jobs:
           npm --version
       - run: pnpm publish --access public --no-git-checks --registry=https://registry.npmjs.org/
         working-directory: theme
-      - run: pnpm dlx changelogithub@15
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        run: pnpm dlx changelogithub@15
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
