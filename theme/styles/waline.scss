@@ -1,0 +1,162 @@
+/* Waline 评论区：对齐上游 astro-theme-pure Comment.astro 的 #waline 主题与互动样式。
+ * 颜色映射到 Pure 语义变量（--pure-*），亮/暗色随 html.dark 自动切换。 */
+#waline {
+  /* 字体大小 */
+  --waline-font-size: 16px;
+  /* 基础颜色 */
+  --waline-white: hsl(var(--pure-background));
+  --waline-light-grey: #999;
+  --waline-dark-grey: #666;
+  /* 主题颜色 */
+  --waline-theme-color: hsl(var(--pure-foreground));
+  --waline-active-color: hsl(var(--pure-primary));
+  /* 布局 */
+  --waline-color: hsl(var(--pure-muted-foreground));
+  --waline-bg-color: hsl(var(--pure-muted));
+  --waline-bg-color-light: hsl(var(--pure-input));
+  --waline-bg-color-hover: #f0f0f0;
+  --waline-border-color: hsl(var(--pure-border));
+  --waline-disable-bg-color: #f8f8f8;
+  --waline-disable-color: #bbb;
+  --waline-code-bg-color: #282c34;
+  /* 特殊元素 */
+  --waline-bq-color: #f0f0f0;
+  /* 头像 */
+  --waline-avatar-size: 3.25rem;
+  --waline-m-avatar-size: calc(var(--waline-avatar-size) * 9 / 13);
+  /* 徽章 */
+  --waline-badge-color: hsl(var(--pure-border));
+  --waline-badge-font-size: 0.775em;
+  /* 信息区 */
+  --waline-info-bg-color: var(--waline-bg-color-light);
+  --waline-info-color: var(--waline-color);
+  --waline-info-font-size: 0.625em;
+  /* 渲染样式 */
+  --waline-border: 1px solid var(--waline-border-color);
+  --waline-avatar-radius: 50%;
+  --waline-box-shadow: none;
+
+  color: var(--waline-color);
+  font-family: var(--va-font-family-base);
+
+  /* 评论区即使位于 .markdown-body 内，也不继承正文的段落/图片排版 */
+  .wl-content p,
+  .wl-content .wl-reply-to {
+    margin: 0;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  /* 新版 Waline 将回复对象渲染为左浮动 .wl-reply-to；旧站（3.7.x）为独立段落，
+   * 这里取消浮动以保持与旧站一致的“回复对象单独一行”布局 */
+  .wl-content .wl-reply-to {
+    float: none;
+    margin-right: 0;
+  }
+
+  .wl-user-avatar {
+    margin: 0;
+  }
+
+  /* 修复长文本和链接溢出问题 */
+  .wl-content,
+  .wl-text,
+  .wl-comment-text,
+  .wl-item,
+  .wl-card-item,
+  a {
+    max-width: 100%;
+  }
+
+  /* 长文本与链接溢出修复；评论者 UA 标签（.wl-meta 下的 .wl-addr / .wl-browser / .wl-os）
+   * 由 Waline 根据服务端返回的 addr / browser / os 渲染，沿用 Waline 默认浅底徽章样式，
+   * 这里只做换行兜底，不要隐藏 .wl-meta */
+  .wl-meta,
+  .wl-content,
+  .wl-text,
+  .wl-comment-text {
+    word-wrap: break-word;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  a {
+    display: inline-block;
+  }
+
+  /* Valaxy 全局 reset 给链接设置了 500 字重；旧站评论区内普通链接为 400（昵称 .wl-nick 等仍保留自身字重） */
+  a:not([class]) {
+    font-weight: 400;
+  }
+
+  .wl-item,
+  .wl-card-item {
+    overflow: hidden;
+  }
+
+  /* 互动按钮（点赞）：隐藏标题与文字标签，心形图标 + 数量 + “赞” 横向排列 */
+  .wl-reaction-title,
+  .wl-reaction-text {
+    display: none;
+  }
+
+  .wl-reaction {
+    overflow: visible;
+    margin-bottom: 0.5em;
+  }
+
+  .wl-reaction-img {
+    display: flex;
+    width: auto;
+    height: 35px;
+    align-items: center;
+    column-gap: 0.4rem;
+  }
+
+  .wl-reaction-img img {
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .wl-reaction-votes {
+    position: inherit;
+    top: inherit;
+    min-width: inherit;
+    inset-inline-end: inherit;
+    display: flex;
+    padding: 0.2rem 0.4rem;
+    border: none;
+    border-radius: 6px;
+    background: none;
+    color: inherit;
+    font-weight: normal;
+  }
+
+  .wl-reaction-loading {
+    position: inherit;
+    top: inherit;
+    min-width: inherit;
+  }
+
+  .wl-reaction-item.active .wl-reaction-votes {
+    background: var(--waline-theme-color);
+    color: var(--waline-bg-color);
+  }
+
+  .wl-reaction-votes::after {
+    display: inline-block;
+    clear: both;
+    margin-left: 0.25em;
+    border: 0;
+    content: '赞';
+  }
+
+  .wl-reaction img {
+    filter: invert(25%);
+  }
+}
+
+html.dark #waline .wl-reaction img {
+  filter: invert(75%);
+}
