@@ -20,7 +20,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      - run: pnpm --dir theme publish --access public --no-git-checks
+      - run: pnpm publish --access public --no-git-checks --registry=https://registry.npmjs.org/
+        working-directory: theme
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - run: pnpm dlx changelogithub@15
