@@ -2,15 +2,26 @@
 import { useSiteConfig, withBase } from 'valaxy'
 import valaxyPkg from 'valaxy/package.json' with { type: 'json' }
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useThemeConfig } from '../composables'
 import themePkg from '../package.json' with { type: 'json' }
 
 const siteConfig = useSiteConfig()
 const themeConfig = useThemeConfig()
+const { t } = useI18n()
 
 const year = new Date().getFullYear()
 const since = computed(() => themeConfig.value.footer?.since ?? year)
-const socials = computed(() => themeConfig.value.footer?.social || [])
+const socials = computed(() => {
+  const configured = themeConfig.value.footer?.social
+  if (configured?.length)
+    return configured
+  return (siteConfig.value.social || []).map(item => ({
+    name: item.name,
+    link: item.link,
+    icon: item.icon,
+  }))
+})
 const beian = computed(() => themeConfig.value.footer?.beian)
 // 版权行复用站点 favicon 作为微型品牌标识（对应上游页脚作者名前的小图标）
 const brandIcon = computed(() => siteConfig.value.favicon ? withBase(siteConfig.value.favicon) : '')
@@ -37,21 +48,32 @@ const themeVersion = themePkg.version
         </div>
         <div v-if="themeConfig.footer?.powered" class="pure-footer-powered">
           <span class="pure-footer-powered-group">
-            <span>由</span>
+            <span>{{ t('pure.footer.by') }}</span>
             <a href="https://valaxy.site" target="_blank" rel="noopener">Valaxy</a>
             <span class="pure-footer-version">v{{ valaxyVersion }}</span>
-            <span>驱动</span>
+            <span v-if="t('pure.footer.poweredSuffix')">{{ t('pure.footer.poweredSuffix') }}</span>
           </span>
           <span class="pure-footer-sep" aria-hidden="true">|</span>
           <span class="pure-footer-powered-group">
-            <span>主题</span>
+            <span>{{ t('pure.footer.theme') }}</span>
             <span>-</span>
             <a href="https://docs.byx2020.com/pure/" target="_blank" rel="noopener">Pure</a>
             <span class="pure-footer-version">v{{ themeVersion }}</span>
           </span>
         </div>
-        <div v-if="beian?.enable && beian.icp" class="pure-footer-beian">
-          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{ beian.icp }}</a>
+        <div v-if="beian?.enable && (beian.icp || beian.police)" class="pure-footer-beian">
+          <a
+            v-if="beian.icp"
+            :href="beian.icpLink || 'https://beian.miit.gov.cn/'"
+            target="_blank"
+            rel="noopener"
+          >{{ beian.icp }}</a>
+          <a
+            v-if="beian.police"
+            :href="beian.policeLink || 'https://beian.mps.gov.cn/'"
+            target="_blank"
+            rel="noopener"
+          >{{ beian.police }}</a>
         </div>
       </div>
 

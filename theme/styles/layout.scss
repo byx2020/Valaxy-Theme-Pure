@@ -23,6 +23,9 @@ a {
 }
 
 .pure-app {
+  /* 主题色由 themeConfig.colors 通过内联样式注入（layout.vue），按亮/暗模式映射 */
+  --pure-primary: var(--pure-primary-light, 282 100% 41%);
+  --pure-primary-foreground: var(--pure-primary-foreground-light, 0 0% 92.5%);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -30,6 +33,11 @@ a {
   width: 100%;
   background-color: hsl(var(--pure-background));
   color: hsl(var(--pure-foreground));
+}
+
+html.dark .pure-app {
+  --pure-primary: var(--pure-primary-dark, 260 60% 65%);
+  --pure-primary-foreground: var(--pure-primary-foreground-dark, 240 3.7% 15.9%);
 }
 
 /* Pure BaseLayout 的 #highlight-gradient（首页 #4B0082 / 文章页 primary） */

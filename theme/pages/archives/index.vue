@@ -2,13 +2,15 @@
 import type { PurePost } from '../../utils'
 import { usePostList, useSiteConfig } from 'valaxy'
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { usePageTitle } from '../../composables'
 import { formatPureDate } from '../../utils'
 
-usePageTitle('归档')
-
 const siteConfig = useSiteConfig()
 const posts = usePostList()
+const { t } = useI18n()
+
+usePageTitle(() => t('pure.pages.archives'))
 
 const groups = computed(() => {
   const map = new Map<string, PurePost[]>()
@@ -32,21 +34,21 @@ const groups = computed(() => {
     <div class="pure-back-row">
       <RouterLink class="pure-back-btn" to="/">
         <PureButtonIcon direction="back" />
-        返回
+        {{ t('pure.common.back') }}
       </RouterLink>
     </div>
 
     <h1 class="pure-page-title">
-      归档
+      {{ t('pure.pages.archives') }}
     </h1>
 
-    <section class="pure-archive" aria-label="文章列表">
+    <section class="pure-archive" :aria-label="t('pure.posts.listAria')">
       <div v-for="group in groups" :key="group.year" class="pure-archive-year">
         <h2 class="pure-archive-year-num" aria-hidden="true">
           {{ group.year }}
         </h2>
         <p class="pure-archive-count">
-          {{ group.items.length }} 篇
+          {{ t('pure.archive.count', { count: group.items.length }) }}
         </p>
         <PurePostList :posts="group.items" />
       </div>

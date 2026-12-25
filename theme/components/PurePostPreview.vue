@@ -3,6 +3,7 @@ import type { PurePost } from '../utils'
 
 import { useLocaleTitle } from 'valaxy'
 import { computed, toRef } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { getTagUrl, readingMinutes, resolveHeroImage, resolvePostUrl } from '../utils'
 import { usePureDate } from '../utils/date'
 
@@ -13,6 +14,7 @@ const props = withDefaults(defineProps<{
   detailed: false,
 })
 
+const { t } = useI18n()
 const title = useLocaleTitle(toRef(props, 'post'))
 
 const dateText = usePureDate(props.post.updated || props.post.date)
@@ -55,7 +57,7 @@ const cardStyle = computed(() => {
       <div class="pure-preview-body">
         <div class="pure-preview-heading">
           <h2 class="pure-preview-title">
-            <span v-if="post.top" class="pure-preview-pin">置顶</span>
+            <span v-if="post.top" class="pure-preview-pin">{{ t('pure.posts.pinned') }}</span>
             <RouterLink
               class="pure-preview-link"
               :to="to"
@@ -96,7 +98,7 @@ const cardStyle = computed(() => {
               {{ post.language }}
             </span>
           </div>
-          <ul v-if="tags.length" class="pure-preview-tags" aria-label="标签">
+          <ul v-if="tags.length" class="pure-preview-tags" :aria-label="t('pure.posts.tags')">
             <li v-for="tag in tags" :key="tag">
               <RouterLink class="pure-preview-tag" :to="getTagUrl(tag)">
                 {{ tag }}

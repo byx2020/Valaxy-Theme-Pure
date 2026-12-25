@@ -3,6 +3,7 @@ import type { PurePost } from '../utils'
 
 import { useLocaleTitle, useSiteConfig } from 'valaxy'
 import { computed, onBeforeUnmount, onMounted, ref, toRef } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { getTagUrl, readingMinutes, resolveHeroImage, toText } from '../utils'
 import { formatPureDate } from '../utils/date'
@@ -13,6 +14,7 @@ const props = defineProps<{
 
 const route = useRoute()
 const siteConfig = useSiteConfig()
+const { t } = useI18n()
 const title = useLocaleTitle(toRef(props, 'frontmatter'))
 const cover = computed(() => resolveHeroImage({ ...props.frontmatter, path: route.path }))
 const timezone = computed(() => siteConfig.value.timezone || 'Asia/Shanghai')
@@ -79,12 +81,12 @@ onBeforeUnmount(() => {
     <div class="pure-post-meta">
       <span class="pure-post-meta-item">
         <span class="i-ri-calendar-line" aria-hidden="true" />
-        <span>发布于</span>
+        <span>{{ t('pure.posts.published') }}</span>
         <time :datetime="String(frontmatter.date || '')">{{ dateText }}</time>
       </span>
       <span v-if="updatedText" class="pure-post-meta-item">
         <span aria-hidden="true">/</span>
-        <span>更新于</span>
+        <span>{{ t('pure.posts.updated') }}</span>
         <time :datetime="String(frontmatter.updated || '')">{{ updatedText }}</time>
       </span>
       <span v-if="minutes" class="pure-post-meta-item">

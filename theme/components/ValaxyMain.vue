@@ -3,7 +3,9 @@ import type { PageData, Post } from 'valaxy'
 import type { PurePost } from '../utils'
 import { useSiteConfig } from 'valaxy'
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
+import { useThemeConfig } from '../composables'
 
 const props = defineProps<{
   frontmatter: Post
@@ -12,6 +14,8 @@ const props = defineProps<{
 
 const route = useRoute()
 const siteConfig = useSiteConfig()
+const themeConfig = useThemeConfig()
+const { t } = useI18n()
 
 const path = computed(() => (route.path || '/').replace(/\/+$/, '') || '/')
 const isArticle = computed(() => /^\/posts\/[^/]+$/.test(path.value) && !/^\/posts\/\d+$/.test(path.value))
@@ -19,15 +23,23 @@ const post = computed(() => props.frontmatter as PurePost)
 const commentEnabled = computed(() => {
   return Boolean(siteConfig.value.comment?.enable) && props.frontmatter.comment !== false
 })
-const backTo = computed(() => path.value.startsWith('/terms') ? '/terms' : '/')
+const backTo = computed(() => {
+  const custom = (props.frontmatter as PurePost).back
+  if (typeof custom === 'string' && custom)
+    return custom
+  if (isArticle.value)
+    return themeConfig.value.post?.backTo || '/posts'
+  return path.value.startsWith('/terms') ? '/terms' : '/'
+})
+const showToc = computed(() => themeConfig.value.toc?.enable !== false && props.frontmatter.toc !== false)
 </script>
 
 <template>
   <main v-if="isArticle" class="pure-view pure-article-page">
     <div class="pure-back-row">
-      <RouterLink class="pure-back-btn" to="/posts">
+      <RouterLink class="pure-back-btn" :to="backTo">
         <PureButtonIcon direction="back" />
-        返回
+        {{ t('pure.common.back') }}
       </RouterLink>
     </div>
 
@@ -52,13 +64,13 @@ const backTo = computed(() => path.value.startsWith('/terms') ? '/terms' : '/')
         <section
           v-if="commentEnabled && frontmatter.comment !== false"
           class="pure-comment-section"
-          aria-label="评论区"
+          :aria-label="t('pure.comments.region')"
         >
           <PureComment />
         </section>
       </article>
 
-      <aside class="pure-article-aside" aria-label="文章目录">
+      <aside v-if="showToc" class="pure-article-aside" :aria-label="t('pure.toc.ariaLabel')">
         <div class="pure-aside-sticky">
           <PureTOC />
         </div>
@@ -70,7 +82,7 @@ const backTo = computed(() => path.value.startsWith('/terms') ? '/terms' : '/')
     <div class="pure-back-row">
       <RouterLink class="pure-back-btn" :to="backTo">
         <PureButtonIcon direction="back" />
-        返回
+        {{ t('pure.common.back') }}
       </RouterLink>
     </div>
 
@@ -88,13 +100,13 @@ const backTo = computed(() => path.value.startsWith('/terms') ? '/terms' : '/')
     <section
       v-if="commentEnabled && frontmatter.comment !== false"
       class="pure-comment-section"
-      aria-label="评论区"
+      :aria-label="t('pure.comments.region')"
     >
       <PureComment />
     </section>
   </main>
 
-  <PureTOCDrawer :enabled="isArticle">
+  <PureTOCDrawer :enabled="isArticle && showToc">
     <template #default="{ close, headers }">
       <PureTOC :headers="headers" :show-title="false" @select="close" />
     </template>

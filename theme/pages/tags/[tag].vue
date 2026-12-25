@@ -2,11 +2,13 @@
 import type { PurePost } from '../../utils'
 import { usePostList } from 'valaxy'
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { usePageTitle } from '../../composables'
 
 const route = useRoute()
 const posts = usePostList()
+const { t } = useI18n()
 
 const tag = computed(() => {
   const params = route.params as { tag?: string | string[] }
@@ -20,7 +22,7 @@ const tag = computed(() => {
   }
 })
 
-usePageTitle(computed(() => tag.value ? `标签：${tag.value}` : '标签'))
+usePageTitle(() => tag.value ? t('pure.posts.tagPageTitle', { tag: tag.value }) : t('pure.pages.tags'))
 
 const list = computed(() => {
   return (posts.value as PurePost[]).filter((post) => {
@@ -39,7 +41,7 @@ const list = computed(() => {
     <div class="pure-back-row">
       <RouterLink class="pure-back-btn" to="/tags">
         <PureButtonIcon direction="back" />
-        返回
+        {{ t('pure.common.back') }}
       </RouterLink>
     </div>
 
@@ -48,7 +50,7 @@ const list = computed(() => {
     </h1>
 
     <p class="pure-tag-summary">
-      共 {{ list.length }} 篇文章
+      {{ t('pure.tags.summary', { count: list.length }) }}
     </p>
 
     <PurePostList :posts="list" detailed />

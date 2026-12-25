@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { useSiteConfig } from 'valaxy'
 import { computed, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 
 const props = withDefaults(defineProps<{
@@ -17,9 +18,10 @@ const props = withDefaults(defineProps<{
 
 const siteConfig = useSiteConfig()
 const route = useRoute()
+const { t } = useI18n()
 
 const dataUrl = ref('')
-const error = ref('')
+const errorKey = ref<'empty' | 'failed' | ''>('')
 let requestId = 0
 
 const target = computed(() => {
@@ -32,14 +34,14 @@ const target = computed(() => {
   return base ? `${base}${path.startsWith('/') ? path : `/${path}`}` : ''
 })
 
-const alt = computed(() => target.value ? `二维码：${target.value}` : '二维码')
+const alt = computed(() => target.value ? t('pure.qrcode.alt', { content: target.value }) : t('pure.qrcode.fallbackAlt'))
 
 async function generate() {
   const value = props.content || (typeof window !== 'undefined' ? window.location.href : '')
   const current = ++requestId
   if (!value) {
     dataUrl.value = ''
-    error.value = '无法获取二维码内容'
+    errorKey.value = 'empty'
     return
   }
   try {
@@ -54,13 +56,13 @@ async function generate() {
     if (current !== requestId)
       return
     dataUrl.value = result
-    error.value = ''
+    errorKey.value = ''
   }
   catch {
     if (current !== requestId)
       return
     dataUrl.value = ''
-    error.value = '二维码生成失败'
+    errorKey.value = 'failed'
   }
 }
 
@@ -78,8 +80,8 @@ watch(() => [props.content, props.width, props.margin], generate)
       :height="width"
       :alt="alt"
     >
-    <div v-else-if="error" class="pure-qrcode-error" role="status">
-      {{ error }}
+    <div v-else-if="errorKey" class="pure-qrcode-error" role="status">
+      {{ t(`pure.qrcode.${errorKey}`) }}
     </div>
     <div
       v-else

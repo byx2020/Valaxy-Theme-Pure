@@ -1,16 +1,34 @@
 <script lang="ts" setup>
+import type { NavItem } from '../types'
 import { useAppStore, useSiteConfig } from 'valaxy'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { useThemeConfig } from '../composables'
+import { isExternalLink } from '../utils'
 
 const route = useRoute()
 const appStore = useAppStore()
 const siteConfig = useSiteConfig()
 const themeConfig = useThemeConfig()
+const { t } = useI18n()
 
 const nav = computed(() => themeConfig.value.nav || [])
 const isDark = computed(() => appStore.isDark)
+const showSearch = computed(() => {
+  const option = themeConfig.value.header?.search
+  if (typeof option === 'boolean')
+    return option
+  return Boolean(siteConfig.value.search?.enable)
+})
+
+function linkTarget(item: NavItem) {
+  return item.target || (isExternalLink(item.link) ? '_blank' : undefined)
+}
+
+function linkRel(item: NavItem) {
+  return isExternalLink(item.link) || item.target === '_blank' ? 'noopener noreferrer' : undefined
+}
 
 const notTop = ref(false)
 const hidden = ref(false)
@@ -64,21 +82,35 @@ onBeforeUnmount(() => {
     </RouterLink>
 
     <div class="pure-header-right">
-      <nav class="pure-nav" aria-label="主导航">
+      <nav class="pure-nav" :aria-label="t('pure.header.mainNav')">
+        <template v-for="item in nav" :key="item.link">
+          <a
+            v-if="isExternalLink(item.link)"
+            :href="item.link"
+            class="pure-nav-link"
+            :target="linkTarget(item)"
+            :rel="linkRel(item)"
+            @click="expanded = false"
+          >
+            <span v-if="item.icon" :class="item.icon" class="pure-nav-icon" aria-hidden="true" />
+            {{ item.text }}
+          </a>
+          <RouterLink
+            v-else
+            :to="item.link"
+            class="pure-nav-link"
+            @click="expanded = false"
+          >
+            <span v-if="item.icon" :class="item.icon" class="pure-nav-icon" aria-hidden="true" />
+            {{ item.text }}
+          </RouterLink>
+        </template>
         <RouterLink
-          v-for="item in nav"
-          :key="item.link"
-          :to="item.link"
-          class="pure-nav-link"
-          @click="expanded = false"
-        >
-          {{ item.text }}
-        </RouterLink>
-        <RouterLink
+          v-if="showSearch"
           to="/search"
           class="pure-nav-link pure-nav-search"
-          title="搜索"
-          aria-label="搜索"
+          :title="t('pure.header.search')"
+          :aria-label="t('pure.header.search')"
           @click="expanded = false"
         >
           <span class="i-ri-search-line" />
@@ -89,8 +121,8 @@ onBeforeUnmount(() => {
         <button
           type="button"
           class="pure-icon-btn"
-          :title="isDark ? '切换为浅色模式' : '切换为深色模式'"
-          :aria-label="isDark ? '切换为浅色模式' : '切换为深色模式'"
+          :title="isDark ? t('pure.header.toLight') : t('pure.header.toDark')"
+          :aria-label="isDark ? t('pure.header.toLight') : t('pure.header.toDark')"
           @click="toggleDark"
         >
           <span v-if="isDark" class="i-ri-moon-line" />
@@ -99,7 +131,7 @@ onBeforeUnmount(() => {
         <button
           type="button"
           class="pure-icon-btn pure-menu-btn"
-          aria-label="菜单"
+          :aria-label="t('pure.header.menu')"
           :aria-expanded="expanded"
           @click="expanded = !expanded"
         >
@@ -188,7 +220,10 @@ html.dark .pure-header.is-not-top {
 }
 
 .pure-nav-link {
+  display: inline-flex;
   flex: none;
+  align-items: center;
+  gap: 0.25rem;
   padding: 0.5rem 0.75rem;
   color: hsl(var(--pure-foreground));
   font-size: 1rem;
@@ -196,6 +231,11 @@ html.dark .pure-header.is-not-top {
   line-height: 1.5rem;
   text-decoration: none;
   transition: color 0.2s ease;
+}
+
+.pure-nav-icon {
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
 .pure-nav-link:hover,
@@ -301,6 +341,7 @@ html.dark .pure-header.is-not-top {
   }
 
   .pure-nav-link {
+    justify-content: flex-end;
     width: 100%;
     padding: 0.5rem 0;
     text-align: right;

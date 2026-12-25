@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 const props = withDefaults(defineProps<{
   page?: number
@@ -8,6 +9,8 @@ const props = withDefaults(defineProps<{
 }>(), {
   page: 1,
 })
+
+const { t } = useI18n()
 
 const current = computed(() => props.page ?? 1)
 const totalPages = computed(() => Math.max(1, Math.ceil(props.total / props.pageSize)))
@@ -20,12 +23,12 @@ function to(page: number) {
 </script>
 
 <template>
-  <nav v-if="show" class="pure-pagination" aria-label="分页导航">
+  <nav v-if="show" class="pure-pagination" :aria-label="t('pure.pages.posts')">
     <RouterLink
       v-if="current > 1"
       class="pure-page-btn"
       :to="to(current - 1)"
-      aria-label="上一页"
+      :aria-label="t('pure.pagination.prev')"
     >
       <span class="i-ri-arrow-left-s-line" />
     </RouterLink>
@@ -45,7 +48,7 @@ function to(page: number) {
       v-if="current < totalPages"
       class="pure-page-btn"
       :to="to(current + 1)"
-      aria-label="下一页"
+      :aria-label="t('pure.pagination.next')"
     >
       <span class="i-ri-arrow-right-s-line" />
     </RouterLink>

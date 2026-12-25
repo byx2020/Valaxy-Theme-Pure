@@ -2,54 +2,8 @@ import type { ResolvedValaxyOptions } from 'valaxy'
 import type { Plugin } from 'vite'
 import type { ThemeConfig } from '../types'
 
-/**
- * Default Config
- */
-export const defaultThemeConfig: ThemeConfig = {
-  valaxyDarkOptions: {
-    circleTransition: true,
-  },
-
-  colors: {
-    primary: '#9200D1',
-  },
-
-  home: {
-    socials: [],
-    quote: {
-      enable: true,
-      server: '/quotes.json',
-      fallback: ['众星罗列夜明深，岩点孤灯月未沉'],
-    },
-    projects: {
-      title: '主要',
-      items: [],
-    },
-    posts: {
-      title: '文章',
-      limit: 9,
-      moreText: '更多我的文章',
-      moreLink: '/posts',
-    },
-  },
-
-  footer: {
-    since: 2020,
-    powered: true,
-    social: [],
-    beian: {
-      enable: false,
-      icp: '',
-    },
-  },
-
-  nav: [
-    { text: '文章', link: '/posts' },
-    { text: '归档', link: '/archives' },
-    { text: '标签', link: '/tags' },
-    { text: '关于', link: '/about' },
-  ],
-}
+export * from './config'
+export * from './ssg'
 
 // write a vite plugin
 // https://vitejs.dev/guide/api-plugin.html
@@ -83,13 +37,15 @@ function addIcon(safelist: string[], icon?: string) {
 /**
  * generateSafelist by config
  * @param themeConfig
+ * @param extraIcons 站点级图标（如 `siteConfig.social` 回退渲染）
  */
-export function generateSafelist(themeConfig: ThemeConfig) {
+export function generateSafelist(themeConfig: ThemeConfig, extraIcons: Array<string | undefined> = []) {
   const safelist: string[] = []
 
   ;(themeConfig.nav || []).forEach(item => addIcon(safelist, item.icon))
   ;(themeConfig.footer?.social || []).forEach(item => addIcon(safelist, item.icon))
   ;(themeConfig.home?.socials || []).forEach(item => addIcon(safelist, item.icon))
+  extraIcons.forEach(icon => addIcon(safelist, icon))
 
   return safelist
 }

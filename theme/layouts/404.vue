@@ -1,3 +1,9 @@
+<script lang="ts" setup>
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+</script>
+
 <template>
   <Layout>
     <div class="pure-notfound">
@@ -5,13 +11,13 @@
         404
       </div>
       <h1 class="pure-notfound-title">
-        页面走丢了
+        {{ t('pure.notFound.title') }}
       </h1>
       <p class="pure-notfound-desc">
-        你访问的页面不存在，或者已经被移动到了新的位置。
+        {{ t('pure.notFound.desc') }}
       </p>
       <RouterLink class="pure-outline-btn" to="/">
-        返回首页
+        {{ t('pure.notFound.home') }}
       </RouterLink>
     </div>
   </Layout>

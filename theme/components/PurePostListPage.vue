@@ -3,6 +3,7 @@ import type { PurePost } from '../utils'
 
 import { usePostList, useSiteConfig, useTags } from 'valaxy'
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { getTagUrl } from '../utils'
 
 const props = withDefaults(defineProps<{
@@ -14,6 +15,7 @@ const props = withDefaults(defineProps<{
 const siteConfig = useSiteConfig()
 const routes = usePostList()
 const tags = useTags()
+const { t } = useI18n()
 
 const allPosts = computed(() => routes.value as PurePost[])
 const pageSize = computed(() => siteConfig.value.pageSize || 10)
@@ -38,20 +40,20 @@ const sidebarTags = computed(() => {
     <div class="pure-back-row">
       <RouterLink class="pure-back-btn" to="/">
         <PureButtonIcon direction="back" />
-        返回
+        {{ t('pure.common.back') }}
       </RouterLink>
     </div>
 
     <h1 class="pure-page-title">
-      文章
+      {{ t('pure.pages.posts') }}
     </h1>
 
     <div class="pure-list-layout">
-      <section class="pure-list-main" aria-label="文章列表">
+      <section class="pure-list-main" :aria-label="t('pure.posts.listAria')">
         <div class="pure-list-toolbar">
-          <span>第 {{ currentPage }} 页 · 显示 {{ displayed.length }} / {{ allPosts.length }} 篇</span>
+          <span>{{ t('pure.posts.pageSummary', { page: currentPage, shown: displayed.length, total: allPosts.length }) }}</span>
           <RouterLink class="pure-link-text" to="/archives">
-            按年份查看全部文章 →
+            {{ t('pure.posts.viewByYear') }}
           </RouterLink>
         </div>
 
@@ -64,10 +66,10 @@ const sidebarTags = computed(() => {
         />
       </section>
 
-      <aside v-if="sidebarTags.length" class="pure-list-aside" aria-label="标签">
+      <aside v-if="sidebarTags.length" class="pure-list-aside" :aria-label="t('pure.posts.tags')">
         <h2 class="pure-aside-title">
           <span class="i-ri-price-tag-3-line" aria-hidden="true" />
-          标签
+          {{ t('pure.posts.tags') }}
         </h2>
         <ul class="pure-aside-tags">
           <li v-for="item in sidebarTags" :key="item.name">
@@ -78,7 +80,7 @@ const sidebarTags = computed(() => {
         </ul>
         <div class="pure-aside-more">
           <RouterLink class="pure-link-text" to="/tags">
-            查看全部 →
+            {{ t('pure.posts.viewAllTags') }}
           </RouterLink>
         </div>
       </aside>

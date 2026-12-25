@@ -1,0 +1,82 @@
+import type { ThemeConfig, ThemeUserConfig } from '../types'
+
+/**
+ * Default Config
+ */
+export const defaultThemeConfig: ThemeConfig = {
+  valaxyDarkOptions: {
+    circleTransition: true,
+  },
+
+  colors: {
+    primary: '#9200D1',
+  },
+
+  header: {
+    search: 'auto',
+  },
+
+  nav: [
+    { text: '文章', link: '/posts' },
+    { text: '归档', link: '/archives' },
+    { text: '标签', link: '/tags' },
+    { text: '关于', link: '/about' },
+  ],
+
+  home: {
+    quote: {
+      enable: true,
+      server: '/quotes.json',
+      fallback: ['众星罗列夜明深，岩点孤灯月未沉'],
+    },
+    projects: {
+      items: [],
+    },
+    posts: {
+      limit: 9,
+      moreLink: '/posts',
+    },
+  },
+
+  toc: {
+    enable: true,
+  },
+
+  post: {
+    backTo: '/posts',
+    copyright: true,
+    share: ['weibo', 'x', 'bluesky'],
+  },
+
+  features: {
+    pageInfo: true,
+    backToTop: true,
+    highlightGradient: true,
+  },
+
+  ssg: {
+    enable: true,
+    extraRoutes: [],
+  },
+
+  footer: {
+    since: 2020,
+    powered: true,
+    social: [],
+    beian: {
+      enable: false,
+      icp: '',
+      icpLink: 'https://beian.miit.gov.cn/',
+    },
+  },
+}
+
+/**
+ * valaxy-theme-pure
+ * 在站点根目录 `theme.config.ts` 中配合 `defineThemeConfig` 使用；
+ * 也可以直接写在 `valaxy.config.ts` 的 `themeConfig` 中。
+ * @see https://docs.byx2020.com/pure/guide/configuration
+ */
+export function defineThemeConfig(config: ThemeUserConfig) {
+  return config
+}

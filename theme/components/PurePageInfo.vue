@@ -2,10 +2,14 @@
 import { getAddonModule, isEmptyAddon, useRuntimeConfig, useSiteConfig } from 'valaxy'
 import * as addonWalineModule from 'valaxy-addon-waline'
 import { computed, getCurrentInstance, onBeforeUnmount, onMounted, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
+import { useThemeConfig } from '../composables'
 
 const route = useRoute()
 const siteConfig = useSiteConfig()
+const themeConfig = useThemeConfig()
+const { t } = useI18n()
 const runtimeConfig = useRuntimeConfig()
 const currentApp = getCurrentInstance()?.appContext.app
 
@@ -25,7 +29,11 @@ const serverURL = computed(() => {
   }
   return raw.trim().replace(/\/+$/u, '')
 })
-const showPageInfo = computed(() => siteConfig.value.comment?.enable !== false && Boolean(serverURL.value))
+const showPageInfo = computed(() => {
+  return themeConfig.value.features?.pageInfo !== false
+    && siteConfig.value.comment?.enable !== false
+    && Boolean(serverURL.value)
+})
 
 // Waline 的浏览与评论均按无尾斜杠 path 存储，与旧站 PageInfo / 评论组件保持一致
 const routeVisitPath = computed(() => route.path.replace(/\/+$/, '') || '/')
@@ -142,13 +150,13 @@ onBeforeUnmount(() => {
       :key="`pageview-${effectivePath}`"
       class="waline-pageview-count"
       :data-path="effectivePath"
-    /> 浏览
+    /> {{ t('pure.comments.views') }}
     <span aria-hidden="true"> | </span>
     <a href="#waline"><span
       :key="`comment-${effectivePath}`"
       class="waline-comment-count"
       :data-path="effectivePath"
-    /> 评论</a>
+    /> {{ t('pure.comments.comments') }}</a>
   </div>
 </template>
 

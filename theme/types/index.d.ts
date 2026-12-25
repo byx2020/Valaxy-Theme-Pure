@@ -31,19 +31,25 @@ export interface PureProjectItem {
 }
 
 export interface PureHomeConfig {
-  /** 首页头像（public 路径） */
+  /** 首页头像（public 路径），缺省回退 `siteConfig.author.avatar` */
   avatar?: string
-  /** 首页展示的作者名，缺省取 siteConfig.author.name */
+  /** 首页展示的作者名，缺省回退 `siteConfig.author.name` 或站点标题 */
   author?: string
+  /**
+   * 首页品牌色社交图标栏；留空时回退 `siteConfig.social`
+   * （如需 `scale` 视觉归一、`custom:*` 自绘图标或 `darkColor`，在此显式配置）
+   */
   socials?: PureHomeSocial[]
   quote?: {
     enable?: boolean
     /** 语录 JSON 地址，默认 `/quotes.json` */
     server?: string
+    /** 接口不可用或返回为空时的兜底语录 */
     fallback?: string[]
   }
   about?: {
     title?: string
+    /** 段落列表，支持简单 HTML（如 `<del>`、`<br>`、链接） */
     paragraphs?: string[]
     moreText?: string
     moreLink?: string
@@ -54,6 +60,7 @@ export interface PureHomeConfig {
   }
   posts?: {
     title?: string
+    /** 首页展示文章数量，默认 `9` */
     limit?: number
     moreText?: string
     moreLink?: string
@@ -85,17 +92,92 @@ export interface PureFooterSocial {
   icon: string
 }
 
+export interface PureColorConfig {
+  /**
+   * 主题主色（亮色模式），支持 `#hex`、`rgb()` 与 `hsl()` 颜色值
+   * @default '#9200D1'
+   */
+  primary: string
+  /**
+   * 暗色模式主色；缺省时若 `primary` 使用默认紫色则沿用内置暗色主色 `#9470DB`，
+   * 自定义其它主色时按该主色自动提亮生成暗色变体
+   */
+  darkPrimary?: string
+  /**
+   * 主色背景上的前景色（亮色模式，如时间轴/步骤圆点文字）
+   * @default '#ECECEE'
+   */
+  primaryForeground?: string
+  /**
+   * 主色背景上的前景色（暗色模式）
+   * @default '#27272A'
+   */
+  darkPrimaryForeground?: string
+}
+
+export interface PureHeaderConfig {
+  /**
+   * 是否显示顶栏搜索入口
+   * - 缺省（`auto`）：跟随 `siteConfig.search.enable`
+   * - `true` / `false`：强制显示 / 隐藏
+   */
+  search?: boolean | 'auto'
+}
+
+export interface PureTocConfig {
+  /** 是否启用文章目录与移动端目录抽屉，默认 `true`（单页仍可用 frontmatter `toc: false` 关闭） */
+  enable: boolean
+  /** 目录标题，默认读取主题语言包 `pure.toc.title`（中文为「目录」） */
+  title: string
+}
+
+export type PureSharePlatform = 'weibo' | 'x' | 'bluesky'
+
+export interface PurePostConfig {
+  /** 文章页顶部返回按钮指向，默认 `/posts` */
+  backTo: string
+  /** 是否显示文章底部版权框，默认 `true`；单篇仍可用 frontmatter `copyright: false` 关闭 */
+  copyright: boolean
+  /** 版权框分享平台列表，默认 `['weibo', 'x', 'bluesky']`；留空数组仅保留复制链接与二维码 */
+  share: PureSharePlatform[]
+}
+
+export interface PureFeaturesConfig {
+  /** 是否在文章头部自动显示浏览/评论信息栏，默认 `true` */
+  pageInfo: boolean
+  /** 是否显示页面滚动后的返回顶部按钮，默认 `true` */
+  backToTop: boolean
+  /** 是否显示首页与文章页顶部的渐变光晕，默认 `true` */
+  highlightGradient: boolean
+}
+
+export interface PureSsgConfig {
+  /**
+   * 是否由主题自动向 SSG 注入分页路由 `/posts/<page>` 与标签路由 `/tags/<tag>`
+   * @default true
+   */
+  enable: boolean
+  /** 额外注入 SSG 渲染的页面路由（如自定义动态路由） */
+  extraRoutes: string[]
+}
+
+export interface PureFooterBeian {
+  enable: boolean
+  icp: string
+  /** ICP 备案链接，默认 `https://beian.miit.gov.cn/` */
+  icpLink?: string
+  /** 公安备案号（可选） */
+  police?: string
+  /** 公安备案链接（可选） */
+  policeLink?: string
+}
+
 /**
  * Theme Config
  */
 export interface ThemeConfig extends DefaultTheme.Config {
-  colors: {
-    /**
-     * primary color
-     * @default '#9200D1'
-     */
-    primary: string
-  }
+  /** 主题配色（亮/暗主色与主色前景色） */
+  colors: PureColorConfig
 
   /**
    * 首页内容（站点专属内容放在站点配置，保持主题可复用）
@@ -103,11 +185,11 @@ export interface ThemeConfig extends DefaultTheme.Config {
   home?: PureHomeConfig
 
   /**
-   * footer
+   * 页脚配置
    */
   footer: Partial<{
     /**
-     * 建站于
+     * 建站年份（版权行起始年）
      */
     since: number
 
@@ -117,29 +199,38 @@ export interface ThemeConfig extends DefaultTheme.Config {
     powered: boolean
 
     /**
-     * 页脚社交链接
+     * 页脚社交链接；留空时回退 `siteConfig.social`
      */
     social: PureFooterSocial[]
 
     /**
      * 备案信息
      */
-    beian: {
-      enable: boolean
-      icp: string
-    }
+    beian: Partial<PureFooterBeian>
   }>
 
   /**
-   * navbar
+   * 顶栏与导航
    */
   nav: NavItem[]
+  header?: Partial<PureHeaderConfig>
+
+  /** 文章目录与移动端目录抽屉 */
+  toc?: Partial<PureTocConfig>
+  /** 文章页行为：返回按钮、版权框与分享平台 */
+  post?: Partial<PurePostConfig>
+  /** 界面模块开关：页面信息栏、返回顶部、渐变光晕 */
+  features?: Partial<PureFeaturesConfig>
+  /** SSG 动态路由自动注入 */
+  ssg?: Partial<PureSsgConfig>
 }
 
 export interface NavItem {
   text: string
   link: string
   icon?: string
+  /** 外链打开方式；缺省时站外链接默认新标签页打开，站内路由走 RouterLink */
+  target?: '_self' | '_blank'
 }
 
 export type ThemeUserConfig = Partial<ThemeConfig>

@@ -1,1 +1,99 @@
 valaxy_theme_pure: Valaxy Theme Pure
+
+pure:
+  toc:
+    title: Table of Contents
+    ariaLabel: Table of Contents
+    open: Open table of contents
+    close: Close table of contents
+  header:
+    mainNav: Main navigation
+    search: Search
+    toLight: Switch to light mode
+    toDark: Switch to dark mode
+    menu: Menu
+  common:
+    back: Back
+    more: More
+  pages:
+    home: Home
+    posts: Posts
+    archives: Archives
+    tags: Tags
+    search: Search
+  posts:
+    listAria: Post list
+    empty: No posts yet
+    pageSummary: 'Page {page} · Showing {shown} / {total}'
+    viewByYear: Browse all posts by year →
+    tags: Tags
+    viewAllTags: View all →
+    tagCount: '{count} posts in total'
+    tagPageTitle: 'Tag: {tag}'
+    postsPageTitle: 'Posts - Page {page}'
+    pinned: Pinned
+    published: Published
+    updated: Updated
+    previous: Previous
+    next: Next
+    navAria: Post navigation
+    copyright:
+      author: Author
+      published: Published
+      license: License
+      copyLink: Copy link
+      linkCopied: Link copied to clipboard
+      copyFailed: Copy failed, please copy the address bar link manually
+      showQr: Show QR code
+      hideQr: Hide QR code
+      qrTitle: QR code
+      qrLoading: Generating…
+      qrAlt: QR code for this page
+      qrFailed: Failed to generate QR code
+    share:
+      weibo: Share on Weibo
+      x: Share on X
+      bluesky: Share on Bluesky
+  comments:
+    load: Load comments
+    views: views
+    comments: comments
+    region: Comments
+  qrcode:
+    alt: 'QR code: {content}'
+    fallbackAlt: QR code
+    empty: Unable to get QR code content
+    failed: Failed to generate QR code
+  home:
+    about: About
+    projects: Projects
+    posts: Posts
+    more: More
+    morePosts: More posts
+    socials: Social links
+  footer:
+    by: Powered by
+    poweredSuffix: ''
+    theme: Theme
+  helper:
+    backToTop: 'Back to top, {progress}% read'
+  notFound:
+    title: Page not found
+    desc: The page you visited does not exist or has been moved.
+    home: Back to home
+  search:
+    ariaLabel: Search posts
+    placeholder: Search post titles, tags or content…
+    loading: Loading search index…
+    failed: Failed to load search index.
+    retry: Retry
+    noResults: 'No results found for "{query}"'
+    results: '{count} related posts found'
+    hint: Enter keywords to search post titles, tags or content.
+  archive:
+    count: '{count} posts'
+  tags:
+    summary: '{count} posts'
+  pagination:
+    prev: Previous page
+    next: Next page

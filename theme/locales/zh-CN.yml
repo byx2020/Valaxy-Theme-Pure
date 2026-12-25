@@ -1,1 +1,99 @@
 valaxy_theme_pure: Valaxy 主题 Pure
+
+pure:
+  toc:
+    title: 目录
+    ariaLabel: 文章目录
+    open: 打开文章目录
+    close: 关闭目录
+  header:
+    mainNav: 主导航
+    search: 搜索
+    toLight: 切换为浅色模式
+    toDark: 切换为深色模式
+    menu: 菜单
+  common:
+    back: 返回
+    more: 更多
+  pages:
+    home: 主页
+    posts: 文章
+    archives: 归档
+    tags: 标签
+    search: 搜索
+  posts:
+    listAria: 文章列表
+    empty: 暂无文章
+    pageSummary: 第 {page} 页 · 显示 {shown} / {total} 篇
+    viewByYear: 按年份查看全部文章 →
+    tags: 标签
+    viewAllTags: 查看全部 →
+    tagCount: 共 {count} 篇文章
+    tagPageTitle: 标签：{tag}
+    postsPageTitle: 文章 - 第 {page} 页
+    pinned: 置顶
+    published: 发布于
+    updated: 更新于
+    previous: 上一篇
+    next: 下一篇
+    navAria: 文章导航
+    copyright:
+      author: 作者
+      published: 发布于
+      license: 版权
+      copyLink: 复制链接
+      linkCopied: 链接已复制到剪贴板
+      copyFailed: 复制失败，请手动复制地址栏链接
+      showQr: 显示二维码
+      hideQr: 收起二维码
+      qrTitle: 二维码
+      qrLoading: 生成中…
+      qrAlt: 当前页面二维码
+      qrFailed: 二维码生成失败
+    share:
+      weibo: 分享到微博
+      x: 分享到 X
+      bluesky: 分享到 Bluesky
+  comments:
+    load: 加载评论
+    views: 浏览
+    comments: 评论
+    region: 评论区
+  qrcode:
+    alt: 二维码：{content}
+    fallbackAlt: 二维码
+    empty: 无法获取二维码内容
+    failed: 二维码生成失败
+  home:
+    about: 关于
+    projects: 主要
+    posts: 文章
+    more: 更多
+    morePosts: 更多我的文章
+    socials: 社交平台
+  footer:
+    by: 由
+    poweredSuffix: 驱动
+    theme: 主题
+  helper:
+    backToTop: 返回顶部，已阅读 {progress}%
+  notFound:
+    title: 页面走丢了
+    desc: 你访问的页面不存在，或者已经被移动到了新的位置。
+    home: 返回首页
+  search:
+    ariaLabel: 搜索文章
+    placeholder: 搜索文章标题、标签或正文…
+    loading: 正在加载搜索索引…
+    failed: 搜索索引加载失败。
+    retry: 重试
+    noResults: 没有找到与「{query}」相关的内容
+    results: 找到 {count} 篇相关文章
+    hint: 输入关键词搜索文章标题、标签或正文。
+  archive:
+    count: '{count} 篇'
+  tags:
+    summary: 共 {count} 篇文章
+  pagination:
+    prev: 上一页
+    next: 下一页

@@ -13,6 +13,8 @@ export interface PurePostExtra {
   wordCount?: string | number
   hide?: 'index' | boolean
   hideOnPageTypes?: PureHideOnPageTypes
+  /** 非文章页顶部返回按钮指向；文章页返回目标由 `themeConfig.post.backTo` 控制 */
+  back?: string
 }
 
 /**
@@ -99,6 +101,10 @@ export function toText(value: unknown): string {
       return toText(values[0])
   }
   return ''
+}
+
+export function isExternalLink(link: string) {
+  return /^(?:[a-z][a-z\d+.-]*:)?\/\//i.test(link) || link.startsWith('mailto:') || link.startsWith('tel:')
 }
 
 export function getTagUrl(tag: string) {

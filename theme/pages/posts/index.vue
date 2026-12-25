@@ -1,7 +1,10 @@
 <script lang="ts" setup>
+import { useI18n } from 'vue-i18n'
 import { usePageTitle } from '../../composables'
 
-usePageTitle('文章')
+const { t } = useI18n()
+
+usePageTitle(() => t('pure.pages.posts'))
 </script>
 
 <template>

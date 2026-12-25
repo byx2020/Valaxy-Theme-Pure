@@ -1,10 +1,13 @@
 <script lang="ts" setup>
 import { useTags } from 'valaxy'
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { usePageTitle } from '../../composables'
 import { getTagUrl } from '../../utils'
 
-usePageTitle('标签')
+const { t } = useI18n()
+
+usePageTitle(() => t('pure.pages.tags'))
 
 const tags = useTags()
 
@@ -20,12 +23,12 @@ const tagList = computed(() => {
     <div class="pure-back-row">
       <RouterLink class="pure-back-btn" to="/">
         <PureButtonIcon direction="back" />
-        Back
+        {{ t('pure.common.back') }}
       </RouterLink>
     </div>
 
     <h1 class="pure-page-title">
-      Tags
+      {{ t('pure.pages.tags') }}
     </h1>
 
     <ul class="pure-tag-cloud">

@@ -2,10 +2,13 @@
 import { useDebounce } from '@vueuse/core'
 import { useFuseSearch } from 'valaxy'
 import { computed, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { usePageTitle } from '../../composables'
 
-usePageTitle('搜索')
+const { t } = useI18n()
+
+usePageTitle(() => t('pure.pages.search'))
 
 const router = useRouter()
 const keyword = ref('')
@@ -100,12 +103,12 @@ function formatExcerpt(text = '') {
     <div class="pure-back-row">
       <RouterLink class="pure-back-btn" to="/">
         <PureButtonIcon direction="back" />
-        返回
+        {{ t('pure.common.back') }}
       </RouterLink>
     </div>
 
     <h1 class="pure-page-title">
-      搜索
+      {{ t('pure.pages.search') }}
     </h1>
 
     <div class="pure-search-box">
@@ -114,30 +117,30 @@ function formatExcerpt(text = '') {
         v-model="keyword"
         class="pure-search-input"
         type="search"
-        placeholder="搜索文章标题、标签或正文…"
-        aria-label="搜索文章"
+        :placeholder="t('pure.search.placeholder')"
+        :aria-label="t('pure.search.ariaLabel')"
         autocomplete="off"
         @keydown="onKeydown"
       >
     </div>
 
     <p v-if="loading" class="pure-search-hint" role="status" aria-live="polite">
-      正在加载搜索索引…
+      {{ t('pure.search.loading') }}
     </p>
     <p v-else-if="failed" class="pure-search-hint pure-search-error" role="alert">
-      搜索索引加载失败。
+      {{ t('pure.search.failed') }}
       <button type="button" class="pure-search-retry" @click="load">
-        重试
+        {{ t('pure.search.retry') }}
       </button>
     </p>
     <p v-else-if="query && !results.length" class="pure-search-hint" role="status" aria-live="polite">
-      没有找到与「{{ query }}」相关的内容
+      {{ t('pure.search.noResults', { query }) }}
     </p>
     <p v-else-if="query" class="pure-search-hint" role="status" aria-live="polite">
-      找到 {{ results.length }} 篇相关文章
+      {{ t('pure.search.results', { count: results.length }) }}
     </p>
     <p v-else class="pure-search-hint">
-      输入关键词搜索文章标题、标签或正文。
+      {{ t('pure.search.hint') }}
     </p>
 
     <ul v-if="showResults" class="pure-search-results">

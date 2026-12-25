@@ -1,7 +1,9 @@
 <script lang="ts" setup>
 import type { PureTocHeader } from '../types'
-import { useOutline } from 'valaxy'
+import { useFrontmatter, useOutline } from 'valaxy'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useThemeConfig } from '../composables'
 
 const props = withDefaults(defineProps<{
   showTitle?: boolean
@@ -16,7 +18,12 @@ const emit = defineEmits<{
 }>()
 
 const { headers: outlineHeaders } = useOutline()
+const fm = useFrontmatter()
+const themeConfig = useThemeConfig()
+const { t } = useI18n()
 const headers = computed<PureTocHeader[]>(() => props.headers ?? outlineHeaders.value)
+const tocEnabled = computed(() => themeConfig.value.toc?.enable !== false && fm.value?.toc !== false)
+const tocTitle = computed(() => themeConfig.value.toc?.title || t('pure.toc.title'))
 
 interface FlatHeader extends PureTocHeader {
   depth: number
@@ -178,9 +185,9 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <nav v-if="flatHeaders.length" class="pure-toc" aria-label="文章目录">
+  <nav v-if="flatHeaders.length && tocEnabled" class="pure-toc" :aria-label="t('pure.toc.ariaLabel')">
     <div v-if="props.showTitle" class="pure-toc-title">
-      目录
+      {{ tocTitle }}
     </div>
     <ul class="pure-toc-list">
       <li

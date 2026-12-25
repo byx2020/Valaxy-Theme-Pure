@@ -3,18 +3,137 @@
 [![npm version](https://img.shields.io/npm/v/valaxy-theme-pure.svg)](https://www.npmjs.com/package/valaxy-theme-pure)
 [![license](https://img.shields.io/npm/l/valaxy-theme-pure.svg)](./LICENSE)
 
-面向 [Valaxy](https://valaxy.site) 的 Pure 风格主题，视觉与阅读体验参考上游模板 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure)：紫色主题色、系统字体栈、极简单栏 + 文章右侧目录、移动端目录抽屉，以及 Pure 风格的文章排版与阅读时长展示。
-
-当前线上示例：[www.byx2020.com](https://www.byx2020.com/)（基于本主题构建）。
+一个面向 [Valaxy](https://valaxy.site) 的 Pure 风格博客主题：轻量简洁、配置优先、SSG 就绪。视觉与阅读体验参考上游 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure)，在 Valaxy 原生能力之上补全导航、首页、目录、版权、评论与 SEO。
 
 - **完整文档**：<https://docs.byx2020.com/pure/>
 - **主题仓库**：<https://github.com/byx2020/Valaxy-Theme-Pure>
 - **npm 包**：<https://www.npmjs.com/package/valaxy-theme-pure>
+- **线上示例**：<https://www.byx2020.com/>（基于本主题构建）
 - **问题反馈**：<https://github.com/byx2020/Valaxy-Theme-Pure/issues>
 
-## 文档
+## 特性
 
-主题的安装、配置、frontmatter、Markdown、搜索、评论、SEO 与发布说明统一维护在文档站：
+- [x] **配置优先**：站点设置写在 `site.config.ts`，主题专用项写在 `theme.config.ts`（`defineThemeConfig`），框架能力写在 `valaxy.config.ts`，`vite.config.ts` 通常留空即可；主题提供完整 TypeScript 类型与默认值（`theme/node/config.ts`），无需修改组件源码
+- [x] **页面齐全**：配置驱动的首页、文章列表与分页、按年归档、标签云与标签详情、Fuse 全文搜索、404；关于/友链等自定义页面可复用主题外壳、页面标题、目录与组件
+- [x] **SSG 就绪**：主题自动向 `ssgOptions.includedRoutes` 注入 `/posts/<page>` 与 `/tags/<tag>` 路由，支持 `ssg.extraRoutes` 追加自定义路由，站点无需手写路由注入代码
+- [x] **主题配色**：`colors.primary` 支持 `#hex` / `rgb()` / `hsl()`，暗色主色自动推导（或显式指定 `darkPrimary`），主色前景色可配置
+- [x] **首页可配置**：头像与作者回退、品牌色社交图标（内置 `custom:*` 自绘图标与 `scale` 视觉归一）、随机语录、关于区块、项目卡片、最新文章数量与更多链接
+- [x] **文章阅读**：`heroImage` 封面与模糊背景渐隐、日期/更新日期/阅读时长/语言/标签元信息、文章过期提示（`time_warning` 可配）、右侧粘性目录（章节进度条 + 圆角高亮）、移动端目录抽屉、版权与分享框（协议自动生成，分享平台可配）、上下篇、页面信息栏与 Waline 评论
+- [x] **国际化**：CSS i18n（`::: zh-CN` / `::: en`）、`useLocaleTitle` 本地化标题；内置中英文界面文案（`pure.*`），站点可在 `locales/` 中覆盖任意文案
+- [x] **内容组件**：`PureTimeline`、`PureCard`、`PureCollapse`、`PureTabs` / `PureTabItem`、`PureAside`、`PureSteps`、`PureCardList`、`PureButton`、`PureSpoiler`、`PureLabel`、`PureFormattedDate`、`PureQRCode`
+- [x] **Markdown 体验**：Valaxy 原生 Shiki 双主题、KaTeX、代码复制、medium-zoom、`demo` 交互式 Vue 演示容器，叠加 Pure 风格引用块、2px 网格表格、行内代码换行、图片无阴影、外链 `↗` 与长代码块折叠
+- [x] **页脚与备案**：年份区间版权行、Valaxy / Pure 版本署名、页脚社交链接（留空回退站点 `social`）、ICP 与公安备案信息
+- [x] **SEO 与分享**：沿用 Valaxy 核心 title / description / canonical / Open Graph / Twitter Card，补充 `.vue` 页面标题、`heroImage` 分享图映射与 `theme-color`
+- [x] **兼容基线**：Valaxy `1.7.1`（peer `>=1.0.0-rc.11 <2`）、Vue `^3.5.41`、Vue Router `^5.0.3`
+
+## 安装与启用
+
+```bash
+pnpm add valaxy-theme-pure valaxy
+```
+
+环境要求：Node.js `>= 22.12.0`、pnpm `10.x`。
+
+在站点 `valaxy.config.ts` 中启用 `pure` 主题：
+
+```ts
+// valaxy.config.ts
+import { defineValaxyConfig } from 'valaxy'
+
+export default defineValaxyConfig({
+  theme: 'pure',
+})
+```
+
+在站点根目录添加 `theme.config.ts` 定制主题（所有字段均可选，未填写项使用主题默认值）：
+
+```ts
+// theme.config.ts
+import { defineThemeConfig } from 'valaxy-theme-pure'
+
+export default defineThemeConfig({
+  colors: { primary: '#9200D1' },
+  nav: [
+    { text: '文章', link: '/posts', icon: 'i-ri-article-line' },
+    { text: '友链', link: '/links' },
+    { text: '关于', link: '/about' },
+  ],
+  post: {
+    backTo: '/posts',
+    copyright: true,
+    share: ['weibo', 'x', 'bluesky'],
+  },
+  footer: {
+    since: 2020,
+    powered: true,
+    social: [
+      { name: 'GitHub', link: 'https://github.com/byx2020', icon: 'i-ri-github-line' },
+      { name: 'RSS', link: '/atom.xml', icon: 'i-ri-rss-line' },
+    ],
+  },
+  home: {
+    avatar: '/images/avatar.webp',
+    author: '作者名',
+    about: {
+      title: '关于',
+      paragraphs: ['个人简介'],
+      moreText: '更多我的信息',
+      moreLink: '/about',
+    },
+    posts: {
+      title: '文章',
+      limit: 9,
+      moreText: '更多我的文章',
+      moreLink: '/posts',
+    },
+  },
+})
+```
+
+站点身份与通用设置写在 `site.config.ts`（Valaxy 原生 `defineSiteConfig`）：
+
+```ts
+// site.config.ts
+import { defineSiteConfig } from 'valaxy'
+
+export default defineSiteConfig({
+  lang: 'zh-CN',
+  title: '我的站点',
+  url: 'https://example.com/',
+  description: '站点描述',
+  timezone: 'Asia/Shanghai',
+  author: {
+    name: '作者名',
+    avatar: '/images/avatar.webp',
+  },
+  search: {
+    enable: true,
+    provider: 'fuse',
+  },
+})
+```
+
+`vite.config.ts` 可选，分页与标签路由已由主题自动注入，通常无需配置：
+
+```ts
+// vite.config.ts
+import { defineConfig } from 'vite'
+
+export default defineConfig({})
+```
+
+## 配置入口
+
+| 文件               | 负责内容                                                                             |
+| ------------------ | ------------------------------------------------------------------------------------ |
+| `site.config.ts`   | 站点标题、描述、URL、语言、时区、作者、社交、搜索、评论、统计、MediumZoom 等通用设置 |
+| `theme.config.ts`  | `defineThemeConfig`：主题色、导航、页脚、首页、目录、文章行为、界面开关、SSG 路由    |
+| `valaxy.config.ts` | `theme: 'pure'` 与框架配置：`features`、`markdown`、`addons`（也可写 `themeConfig`） |
+| `vite.config.ts`   | 可选：额外的 Vite 插件或构建参数                                                     |
+
+完整字段（主题色、导航外链、页脚备案、首页社交图标、目录、版权分享、SSG 路由等）见[主题配置](https://docs.byx2020.com/pure/guide/configuration)。
+
+## 文档
 
 | 文档                | 链接                                                  |
 | ------------------- | ----------------------------------------------------- |
@@ -31,68 +150,22 @@
 | 开发与发布          | <https://docs.byx2020.com/pure/guide/development>     |
 | 兼容性与常见问题    | <https://docs.byx2020.com/pure/guide/faq>             |
 
-## 安装与启用
+主题文档由 [EdgeDocs](https://github.com/byx2020/EdgeDocs) 仓库维护；本仓库不再内置文档站。
+
+## 从 0.1.x 升级
 
 ```bash
-pnpm add valaxy-theme-pure valaxy
+pnpm add valaxy-theme-pure@^0.2.0
 ```
 
-在站点 `valaxy.config.ts` 中启用 `pure` 主题：
-
-```ts
-import type { ThemeConfig } from 'valaxy-theme-pure'
-import { defineValaxyConfig } from 'valaxy'
-
-export default defineValaxyConfig<ThemeConfig>({
-  theme: 'pure',
-  themeConfig: {
-    colors: { primary: '#9200D1' },
-    nav: [
-      { text: '文章', link: '/posts' },
-      { text: '友链', link: '/links' },
-      { text: '关于', link: '/about' },
-    ],
-    footer: {
-      since: 2020,
-      powered: true,
-      social: [{ name: 'GitHub', link: 'https://github.com/byx2020', icon: 'i-ri-github-line' }],
-    },
-  },
-})
-```
-
-站点身份、导航、首页内容（`themeConfig.home`）、文章与自定义页面放在使用方站点仓库；主题保持可复用。
-
-更多配置（首页社交图标与 `scale`、`heroImage`、`hideOnPageTypes`、Fuse 搜索、Waline 评论、`demo` 代码块等）见[文档站](https://docs.byx2020.com/pure/)。
-
-## 主要特性
-
-- **页面**：首页（`themeConfig.home` 配置驱动，支持自绘社交图标 `custom:*` 与视觉缩放 `scale`）、文章列表与分页、按年归档、标签云与标签文章、Fuse 全文搜索、404；关于/友链/条款等自定义页面放在站点仓库，复用主题外壳、页面标题、移动端目录抽屉以及页面信息栏、评论区、时间轴（`PureTimeline`）与内容组件（`PureCard`、`PureCollapse`、`PureTabs` / `PureTabItem`、`PureAside`、`PureSteps`、`PureCardList`、`PureButton`、`PureSpoiler`、`PureLabel`、`PureFormattedDate`、`PureQRCode`）
-- **文章**：`heroImage` 封面（模糊背景随滚动分三段渐隐）、日期与更新日期、阅读时长、语言与标签元信息、文章过期提示（`PureMdTimeWarning`，基准取 `updated` 回退 `date`，阈值使用 Valaxy 原生 `siteConfig.frontmatter.time_warning` / 单篇 `time_warning`，Pure 风格琥珀提示条）、右侧粘性目录（`PureTOC`，对齐上游的章节进度条与当前章节圆角高亮）、移动端目录抽屉、版权框（复制链接/二维码/微博/X/Bluesky）、上下篇、页面信息栏（浏览量 / 评论数，单次访问仅自增一次）与 Waline 评论（内置对齐旧站的主题变量、紧凑点赞按钮与评论者 UA 标签）；页面滚动后返回顶部按钮显示阅读百分比
-- **Markdown**：Valaxy 原生 Shiki 双主题 / KaTeX / 代码复制 / medium-zoom / 交互式 Vue 演示容器（`demo` 代码块），叠加 Pure 风格引用块、2px 网格表格、行内代码换行、图片无阴影、外链 `↗`、长代码块折叠
-- **视觉与交互**：首页与文章页按钮统一为可见边框与悬停反馈、首页社交图标视觉高度归一、日期统一为 `YYYY/MM/DD` 与「发布于 / 更新于」文案、亮/暗色与移动端适配
-- **国际化**：支持 CSS i18n（`::: zh-CN` / `::: en`），目录随当前语言过滤；文章标题、列表与分享文案使用 Valaxy `useLocaleTitle` 解析本地化标题
-- **SEO 与分享**：沿用 Valaxy 核心 title / description / canonical / Open Graph / Twitter Card，主题补充 `.vue` 页面标题、`heroImage` 分享图映射、`theme-color` 元数据
-- **兼容基线**：Valaxy `1.7.1`（peer `>=1.0.0-rc.11 <2`）、Vue `^3.5.41`、Vue Router `^5.0.3`
-
-## 仓库结构
-
-```text
-theme/     可发布的主题包（npm: valaxy-theme-pure）
-demo/      本地开发预览站点（以 workspace 方式消费主题）
-scripts/   主题初始化脚本
-tests/     单元测试
-artifacts/ 历史版本打包产物（不随仓库发布）
-```
-
-主题文档已迁移至独立文档站 [docs.byx2020.com/pure/](https://docs.byx2020.com/pure/)，由 [EdgeDocs](https://github.com/byx2020/EdgeDocs) 仓库维护；本仓库不再内置文档站。
+0.2.0 保持对 `valaxy.config.ts` 中 `themeConfig` 的兼容，推荐把主题配置迁移到根目录的 `theme.config.ts` 并使用 `defineThemeConfig`。站点 `vite.config.ts` 中手写的分页与标签路由注入代码可以删除，由主题自动接管。新增配置字段与回退规则见[常见问题](https://docs.byx2020.com/pure/guide/faq)。
 
 ## 本地开发
 
 ```bash
 pnpm install
 pnpm dev             # 启动 demo 预览（http://localhost:4859）
-pnpm lint            # ESLint（含 Vue 与文档格式）
+pnpm lint            # ESLint（含 Vue、YAML 与 Markdown 格式）
 pnpm test            # 单元测试
 pnpm typecheck       # vue-tsc --noEmit --skipLibCheck
 pnpm build           # 构建 demo（SSG）
@@ -105,7 +178,19 @@ pnpm pack:theme      # 打包到 artifacts/valaxy-theme-pure-<version>.tgz
 pnpm --dir demo exec valaxy build --ssg --output dist-verify-<n>
 ```
 
-完整的开发规范、目录说明与检查流程见[开发与发布](https://docs.byx2020.com/pure/guide/development)。
+完整的开发规范、仓库结构与检查流程见[开发与发布](https://docs.byx2020.com/pure/guide/development)。
+
+## 仓库结构
+
+```text
+theme/     可发布的主题包（npm: valaxy-theme-pure）
+  node/    主题默认配置、SSG 自动路由、Vite 插件与 UnoCSS safelist
+  locales/ 中英文界面文案（pure.*）
+  types/   ThemeConfig 类型定义
+demo/      本地开发预览站点（以 workspace 方式消费主题，含四个配置示例）
+scripts/   主题初始化脚本
+tests/     单元测试
+```
 
 ## 发布流程
 
@@ -127,11 +212,18 @@ pnpm --dir demo exec valaxy build --ssg --output dist-verify-<n>
   ```bash
   pnpm pack:theme
   npm publish ./artifacts/valaxy-theme-pure-<version>.tgz \
-    --registry=https://registry.npmjs.org \
+    --registry=https://registry.npmjs.org/ \
     --access public \
     --otp=<6位动态码>
   ```
 
-## 许可与致谢
+## 鸣谢
 
-[MIT](./LICENSE)。视觉与交互参考 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure)；本仓库为独立维护的 Pure 主题，随 [Valaxy](https://valaxy.site) 版本更新适配，框架文档见 [Valaxy 文档](https://valaxy.site)。
+- [astro-theme-pure](https://github.com/cworld1/astro-theme-pure)：视觉、交互与组件设计的上游参考
+- [Valaxy](https://valaxy.site)：静态博客框架与原生能力（SSG、Fuse、Waline 集成、i18n、SEO）
+- [valaxy-theme-yun](https://github.com/YunYouJun/valaxy-theme-yun)：Valaxy 主题配置与文档风格的参考
+- [Waline](https://waline.js.org/)、[Fuse.js](https://www.fusejs.io/)、[UnoCSS](https://unocss.dev/) 等开源项目
+
+## 许可
+
+[MIT](./LICENSE)

@@ -1,9 +1,9 @@
 {
   "name": "valaxy-theme-pure",
   "type": "module",
-  "version": "0.1.15",
+  "version": "0.2.0",
   "packageManager": "pnpm@10.34.4",
-  "description": "A Pure-style theme for Valaxy",
+  "description": "A config-first, SSG-ready Pure-style blog theme for Valaxy.",
   "author": {
     "email": "byx2020@outlook.es",
     "name": "byx2020",
@@ -24,7 +24,10 @@
     "valaxy-theme",
     "pure",
     "blog",
-    "vue"
+    "vue",
+    "vue3",
+    "vite",
+    "ssg"
   ],
   "exports": {
     ".": "./index.ts",

@@ -3,7 +3,9 @@ import type { PurePost } from '../utils'
 
 import { useLocaleTitle, useSiteConfig } from 'valaxy'
 import { computed, onBeforeUnmount, ref, toRef } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
+import { useThemeConfig } from '../composables'
 import { resolveHeroImage } from '../utils'
 import { usePureDate } from '../utils/date'
 
@@ -12,7 +14,26 @@ const props = defineProps<{
 }>()
 
 const siteConfig = useSiteConfig()
+const themeConfig = useThemeConfig()
 const route = useRoute()
+const { t, locale } = useI18n()
+
+const showCopyright = computed(() => {
+  return themeConfig.value.post?.copyright !== false
+    && props.frontmatter.copyright !== false
+    && siteConfig.value.license?.enabled !== false
+})
+
+const licenseInfo = computed(() => {
+  const type = siteConfig.value.license?.type || 'by-nc-sa'
+  const version = type === 'zero' ? '1.0' : '4.0'
+  const prefix = type === 'zero' ? 'publicdomain' : 'licenses'
+  const language = siteConfig.value.license?.language || (locale.value === 'zh-CN' ? 'zh' : 'en')
+  return {
+    label: `CC ${type.toUpperCase()} ${version}`,
+    href: `https://creativecommons.org/${prefix}/${type}/${version}/deed.${language}`,
+  }
+})
 
 const dateText = usePureDate(props.frontmatter.date)
 const cover = computed(() => resolveHeroImage({ ...props.frontmatter, path: route.path }))
@@ -40,10 +61,10 @@ function showToast(message: string) {
 async function copyLink() {
   try {
     await navigator.clipboard.writeText(link.value)
-    showToast('链接已复制到剪贴板')
+    showToast(t('pure.posts.copyright.linkCopied'))
   }
   catch {
-    showToast('复制失败，请手动复制地址栏链接')
+    showToast(t('pure.posts.copyright.copyFailed'))
   }
 }
 
@@ -58,7 +79,7 @@ async function toggleQr() {
       qrData.value = await toDataURL(link.value, { width: 176, margin: 1 })
   }
   catch {
-    showToast('二维码生成失败')
+    showToast(t('pure.posts.copyright.qrFailed'))
   }
 }
 
@@ -67,26 +88,28 @@ const shareLinks = computed(() => {
   const text = encodeURIComponent(title.value)
   const pic = encodeURIComponent(cover.value)
   const via = encodeURIComponent(siteConfig.value.author?.name || '')
-  return [
-    {
-      key: 'weibo',
-      label: '分享到微博',
+  const available = {
+    weibo: {
       icon: 'i-ri-weibo-line',
       href: `http://service.weibo.com/share/share.php?url=${url}&title=${text}&pic=${pic}`,
     },
-    {
-      key: 'x',
-      label: '分享到 X',
+    x: {
       icon: 'i-simple-icons-x',
       href: `https://x.com/intent/tweet?text=${text}&url=${url}&via=${via}`,
     },
-    {
-      key: 'bluesky',
-      label: '分享到 Bluesky',
+    bluesky: {
       icon: 'i-simple-icons-bluesky',
       href: `https://bsky.app/intent/compose?text=${encodeURIComponent(`${title.value}\n${link.value}`)}`,
     },
-  ]
+  } as const
+  const platforms = themeConfig.value.post?.share ?? ['weibo', 'x', 'bluesky']
+  return platforms
+    .filter((key): key is keyof typeof available => key in available)
+    .map(key => ({
+      key,
+      label: t(`pure.posts.share.${key}`),
+      ...available[key],
+    }))
 })
 
 onBeforeUnmount(() => {
@@ -96,7 +119,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="pure-copyright">
+  <div v-if="showCopyright" class="pure-copyright">
     <span class="pure-copyright-watermark i-ri-copyright-line" aria-hidden="true" />
 
     <div class="pure-copyright-head">
@@ -110,21 +133,21 @@ onBeforeUnmount(() => {
 
     <div class="pure-copyright-info">
       <div class="pure-copyright-info-item">
-        <span class="pure-copyright-label">作者</span>
+        <span class="pure-copyright-label">{{ t('pure.posts.copyright.author') }}</span>
         <span class="pure-copyright-value">{{ siteConfig.author.name }}</span>
       </div>
       <div v-if="dateText" class="pure-copyright-info-item">
-        <span class="pure-copyright-label">发布于</span>
+        <span class="pure-copyright-label">{{ t('pure.posts.copyright.published') }}</span>
         <span class="pure-copyright-value">{{ dateText }}</span>
       </div>
       <div class="pure-copyright-info-item">
-        <span class="pure-copyright-label">版权</span>
+        <span class="pure-copyright-label">{{ t('pure.posts.copyright.license') }}</span>
         <a
           class="pure-copyright-value"
-          href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+          :href="licenseInfo.href"
           target="_blank"
           rel="noopener"
-        >CC BY-NC-SA 4.0</a>
+        >{{ licenseInfo.label }}</a>
       </div>
     </div>
 
@@ -132,8 +155,8 @@ onBeforeUnmount(() => {
       <button
         type="button"
         class="pure-copyright-btn"
-        aria-label="复制链接"
-        title="复制链接"
+        :aria-label="t('pure.posts.copyright.copyLink')"
+        :title="t('pure.posts.copyright.copyLink')"
         @click="copyLink"
       >
         <span class="i-ri-link" />
@@ -141,9 +164,9 @@ onBeforeUnmount(() => {
       <button
         type="button"
         class="pure-copyright-btn"
-        :aria-label="showQr ? '收起二维码' : '显示二维码'"
+        :aria-label="showQr ? t('pure.posts.copyright.hideQr') : t('pure.posts.copyright.showQr')"
         :aria-expanded="showQr"
-        title="二维码"
+        :title="t('pure.posts.copyright.qrTitle')"
         @click="toggleQr"
       >
         <span class="i-ri-qr-code-line" />
@@ -163,8 +186,8 @@ onBeforeUnmount(() => {
     </div>
 
     <div v-if="showQr" class="pure-copyright-qr">
-      <img v-if="qrData" :src="qrData" alt="当前页面二维码" width="176" height="176">
-      <span v-else class="pure-copyright-qr-loading">生成中…</span>
+      <img v-if="qrData" :src="qrData" :alt="t('pure.posts.copyright.qrAlt')" width="176" height="176">
+      <span v-else class="pure-copyright-qr-loading">{{ t('pure.posts.copyright.qrLoading') }}</span>
     </div>
 
     <Transition name="pure-toast">

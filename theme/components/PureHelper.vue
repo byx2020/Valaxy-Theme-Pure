@@ -1,9 +1,14 @@
 <script lang="ts" setup>
 import { isClient, useWindowScroll } from '@vueuse/core'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useThemeConfig } from '../composables'
 
 const { y } = useWindowScroll()
-const showBackToTop = computed(() => y.value > 300)
+const themeConfig = useThemeConfig()
+const { t } = useI18n()
+const enabled = computed(() => themeConfig.value.features?.backToTop !== false)
+const showBackToTop = computed(() => enabled.value && y.value > 300)
 const hovered = ref(false)
 const progress = ref(0)
 
@@ -42,8 +47,8 @@ function backToTop() {
         v-if="showBackToTop"
         type="button"
         class="pure-back-top"
-        :aria-label="`返回顶部，已阅读 ${progress}%`"
-        :title="`返回顶部，已阅读 ${progress}%`"
+        :aria-label="t('pure.helper.backToTop', { progress })"
+        :title="t('pure.helper.backToTop', { progress })"
         @mouseenter="hovered = true"
         @mouseleave="hovered = false"
         @click="backToTop"

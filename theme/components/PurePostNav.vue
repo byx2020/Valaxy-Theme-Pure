@@ -1,11 +1,13 @@
 <script lang="ts" setup>
 import { useLocaleTitle, usePostList } from 'valaxy'
 import { computed, onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { resolvePostUrl } from '../utils'
 
 const route = useRoute()
 const posts = usePostList()
+const { t } = useI18n()
 const index = computed(() => {
   const current = resolvePostUrl({ path: route.path })
   return posts.value.findIndex(post => resolvePostUrl(post) === current)
@@ -26,10 +28,10 @@ onMounted(() => {
 </script>
 
 <template>
-  <nav v-if="mounted && (prevPost || nextPost)" class="pure-post-nav" aria-label="文章导航">
+  <nav v-if="mounted && (prevPost || nextPost)" class="pure-post-nav" :aria-label="t('pure.posts.navAria')">
     <div class="pure-post-nav-item">
       <template v-if="nextPost">
-        <span class="pure-post-nav-label">上一篇</span>
+        <span class="pure-post-nav-label">{{ t('pure.posts.previous') }}</span>
         <RouterLink class="pure-post-nav-link" :to="nextPost.to">
           {{ nextPost.title }}
         </RouterLink>
@@ -37,7 +39,7 @@ onMounted(() => {
     </div>
     <div class="pure-post-nav-item pure-post-nav-item-next">
       <template v-if="prevPost">
-        <span class="pure-post-nav-label">下一篇</span>
+        <span class="pure-post-nav-label">{{ t('pure.posts.next') }}</span>
         <RouterLink class="pure-post-nav-link" :to="prevPost.to">
           {{ prevPost.title }}
         </RouterLink>

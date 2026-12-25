@@ -1,20 +1,32 @@
 <script lang="ts" setup>
+import type { PureHomeSocial } from '../types'
 import type { PurePost } from '../utils'
 
 import { usePostList, useSiteConfig } from 'valaxy'
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useThemeConfig } from '../composables'
-import { isPostHiddenOnPage } from '../utils'
+import { isExternalLink, isPostHiddenOnPage } from '../utils'
 import PureSocialIcon from './PureSocialIcon.vue'
 
 const siteConfig = useSiteConfig()
 const themeConfig = useThemeConfig()
 const posts = usePostList()
+const { t } = useI18n()
 
 const home = computed(() => themeConfig.value.home || {})
 const avatar = computed(() => home.value.avatar || siteConfig.value.author?.avatar || '')
 const authorName = computed(() => home.value.author || siteConfig.value.author?.name || siteConfig.value.title)
-const socials = computed(() => home.value.socials || [])
+const socials = computed<PureHomeSocial[]>(() => {
+  if (home.value.socials?.length)
+    return home.value.socials
+  return (siteConfig.value.social || []).map(item => ({
+    name: item.name,
+    link: item.link,
+    icon: item.icon,
+    color: item.color,
+  }))
+})
 const visiblePosts = computed(() => {
   const limit = home.value.posts?.limit ?? 9
   return posts.value
@@ -42,7 +54,7 @@ const projects = computed(() => home.value.projects?.items || [])
           {{ authorName }}
         </h1>
 
-        <div v-if="socials.length" class="pure-home-socials" aria-label="社交平台">
+        <div v-if="socials.length" class="pure-home-socials" :aria-label="t('pure.home.socials')">
           <a
             v-for="item in socials"
             :key="item.link"
@@ -72,7 +84,7 @@ const projects = computed(() => home.value.projects?.items || [])
     <div class="pure-home-content">
       <PureSection
         v-if="home.about?.paragraphs?.length"
-        :title="home.about.title || '关于'"
+        :title="home.about.title || t('pure.home.about')"
       >
         <p
           v-for="(paragraph, index) in home.about.paragraphs"
@@ -80,19 +92,29 @@ const projects = computed(() => home.value.projects?.items || [])
           class="pure-home-paragraph"
           v-html="paragraph"
         />
+        <a
+          v-if="home.about.moreLink && isExternalLink(home.about.moreLink)"
+          class="pure-outline-btn pure-home-more"
+          :href="home.about.moreLink"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ home.about.moreText || t('pure.common.more') }}
+          <PureButtonIcon direction="ahead" />
+        </a>
         <RouterLink
-          v-if="home.about.moreLink"
+          v-else-if="home.about.moreLink"
           class="pure-outline-btn pure-home-more"
           :to="home.about.moreLink"
         >
-          {{ home.about.moreText || '更多' }}
+          {{ home.about.moreText || t('pure.common.more') }}
           <PureButtonIcon direction="ahead" />
         </RouterLink>
       </PureSection>
 
       <PureSection
         v-if="projects.length"
-        :title="home.projects?.title || '主要'"
+        :title="home.projects?.title || t('pure.home.projects')"
       >
         <div class="pure-home-projects">
           <PureProjectCard
@@ -105,14 +127,25 @@ const projects = computed(() => home.value.projects?.items || [])
 
       <PureSection
         v-if="visiblePosts.length"
-        :title="home.posts?.title || '文章'"
+        :title="home.posts?.title || t('pure.home.posts')"
       >
         <PurePostList :posts="visiblePosts" />
+        <a
+          v-if="home.posts?.moreLink && isExternalLink(home.posts.moreLink)"
+          class="pure-outline-btn pure-home-more"
+          :href="home.posts.moreLink"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ home.posts?.moreText || t('pure.home.morePosts') }}
+          <PureButtonIcon direction="ahead" />
+        </a>
         <RouterLink
+          v-else
           class="pure-outline-btn pure-home-more"
           :to="home.posts?.moreLink || '/posts'"
         >
-          {{ home.posts?.moreText || '更多我的文章' }}
+          {{ home.posts?.moreText || t('pure.home.morePosts') }}
           <PureButtonIcon direction="ahead" />
         </RouterLink>
       </PureSection>

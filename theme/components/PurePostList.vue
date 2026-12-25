@@ -2,6 +2,7 @@
 import type { Post } from 'valaxy'
 import { usePostList } from 'valaxy'
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 const props = withDefaults(defineProps<{
   type?: string
@@ -17,6 +18,7 @@ const props = withDefaults(defineProps<{
 })
 
 const routes = usePostList({ type: props.type || '' })
+const { t } = useI18n()
 
 const posts = computed(() => {
   let list = props.posts || routes.value
@@ -40,7 +42,7 @@ const posts = computed(() => {
     </li>
   </ul>
   <p v-else class="pure-post-empty">
-    暂无文章
+    {{ t('pure.posts.empty') }}
   </p>
 </template>
 

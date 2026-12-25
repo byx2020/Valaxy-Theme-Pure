@@ -1,11 +1,13 @@
 <script lang="ts" setup>
 import { useRuntimeConfig, useSiteConfig } from 'valaxy'
 import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 const AsyncWalineClient = defineAsyncComponent(() => import('valaxy-addon-waline/components/WalineClient.vue'))
 
 const siteConfig = useSiteConfig()
 const runtimeConfig = useRuntimeConfig()
+const { t } = useI18n()
 const hostRef = ref<HTMLElement>()
 
 const options = computed(() => {
@@ -50,7 +52,7 @@ onBeforeUnmount(() => {
       class="pure-outline-btn pure-comment-load"
       @click="activate"
     >
-      加载评论
+      {{ t('pure.comments.load') }}
     </button>
   </div>
 </template>

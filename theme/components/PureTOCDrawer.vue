@@ -1,8 +1,10 @@
 <script lang="ts" setup>
 import { useWindowScroll } from '@vueuse/core'
-import { useOutline } from 'valaxy'
+import { useFrontmatter, useOutline } from 'valaxy'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
+import { useThemeConfig } from '../composables'
 
 const props = withDefaults(defineProps<{
   /** 显式控制是否启用目录按钮（文章页/关于/友链等） */
@@ -10,18 +12,21 @@ const props = withDefaults(defineProps<{
   title?: string
 }>(), {
   enabled: false,
-  title: '目录',
 })
 
 const route = useRoute()
 const { headers } = useOutline()
+const fm = useFrontmatter()
+const themeConfig = useThemeConfig()
+const { t } = useI18n()
 const tocHeaders = computed(() => headers.value || [])
+const resolvedTitle = computed(() => props.title || themeConfig.value.toc?.title || t('pure.toc.title'))
 const { y } = useWindowScroll()
 const open = ref(false)
 const triggerRef = ref<HTMLButtonElement>()
 const closeRef = ref<HTMLButtonElement>()
 
-const hasContent = computed(() => props.enabled)
+const hasContent = computed(() => props.enabled && themeConfig.value.toc?.enable !== false && fm.value?.toc !== false)
 const showTrigger = computed(() => hasContent.value && y.value > 300)
 
 let previousOverflow = ''
@@ -108,10 +113,10 @@ onBeforeUnmount(() => {
       ref="triggerRef"
       type="button"
       class="pure-toc-trigger"
-      aria-label="打开文章目录"
+      :aria-label="t('pure.toc.open')"
       aria-controls="pure-toc-drawer"
       :aria-expanded="open"
-      title="目录"
+      :title="resolvedTitle"
       @click="openDrawer"
     >
       <span class="i-ri-list-unordered" aria-hidden="true" />
@@ -133,15 +138,15 @@ onBeforeUnmount(() => {
         class="pure-toc-drawer"
         role="dialog"
         aria-modal="true"
-        :aria-label="title"
+        :aria-label="resolvedTitle"
       >
         <div class="pure-toc-drawer-head">
-          <span class="pure-toc-drawer-title">{{ title }}</span>
+          <span class="pure-toc-drawer-title">{{ resolvedTitle }}</span>
           <button
             ref="closeRef"
             type="button"
             class="pure-toc-close"
-            aria-label="关闭目录"
+            :aria-label="t('pure.toc.close')"
             @click="close"
           >
             <span class="i-ri-close-line" aria-hidden="true" />
