@@ -1,9 +1,13 @@
 <script lang="ts" setup>
 import type { PureProjectItem } from '../types'
 
-defineProps<{
+withDefaults(defineProps<{
   project: PureProjectItem
-}>()
+  /** 首屏项目卡片优先加载其图片（LCP 优化） */
+  priority?: boolean
+}>(), {
+  priority: false,
+})
 </script>
 
 <template>
@@ -18,7 +22,8 @@ defineProps<{
       class="pure-project-image"
       :src="project.image"
       :alt="project.title"
-      loading="lazy"
+      :loading="priority ? 'eager' : 'lazy'"
+      :fetchpriority="priority ? 'high' : undefined"
       decoding="async"
     >
     <div class="pure-project-fg">

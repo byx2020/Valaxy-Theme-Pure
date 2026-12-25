@@ -10,8 +10,11 @@ import { usePureDate } from '../utils/date'
 const props = withDefaults(defineProps<{
   post: PurePost
   detailed?: boolean
+  /** 列表首位卡片优先加载封面（LCP 优化） */
+  priority?: boolean
 }>(), {
   detailed: false,
+  priority: false,
 })
 
 const { t } = useI18n()
@@ -46,7 +49,8 @@ const cardStyle = computed(() => {
       class="pure-preview-cover"
       :src="cover"
       :alt="title"
-      loading="lazy"
+      :loading="priority ? 'eager' : 'lazy'"
+      :fetchpriority="priority ? 'high' : undefined"
       decoding="async"
     >
     <div class="pure-preview-inner">

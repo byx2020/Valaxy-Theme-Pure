@@ -37,8 +37,8 @@ const posts = computed(() => {
 
 <template>
   <ul v-if="posts.length" class="pure-post-list">
-    <li v-for="post in posts" :key="post.path">
-      <PurePostPreview :post="post" :detailed="detailed" />
+    <li v-for="(post, index) in posts" :key="post.path">
+      <PurePostPreview :post="post" :detailed="detailed" :priority="index === 0" />
     </li>
   </ul>
   <p v-else class="pure-post-empty">

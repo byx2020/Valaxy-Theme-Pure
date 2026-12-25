@@ -132,10 +132,10 @@ export default defineSiteConfig({
 ## 从 0.1.x 升级
 
 ```bash
-pnpm add valaxy-theme-pure@^0.2.1
+pnpm add valaxy-theme-pure@^0.2.2
 ```
 
-0.2.0 保持对 `valaxy.config.ts` 中 `themeConfig` 的兼容，推荐把主题配置迁移到根目录的 `theme.config.ts` 并使用 `defineThemeConfig`。站点 `vite.config.ts` 中手写的分页与标签路由注入代码可以删除，由主题默认接管；保留的自定义 `includedRoutes` 会覆盖主题默认值，不会被静默替换。0.2.1 修正了自定义主色在 `--va-c-*` / `--pure-c-*` 与正文链接上的生效范围、SSG 路由优先级、标签编码、社交空数组语义与版权分享去重。新增配置字段、升级行为与回退规则见[常见问题](https://docs.byx2020.com/pure/guide/faq)。
+0.2.0 保持对 `valaxy.config.ts` 中 `themeConfig` 的兼容，推荐把主题配置迁移到根目录的 `theme.config.ts` 并使用 `defineThemeConfig`。站点 `vite.config.ts` 中手写的分页与标签路由注入代码可以删除，由主题默认接管；保留的自定义 `includedRoutes` 会覆盖主题默认值，不会被静默替换。0.2.1 修正了自定义主色在 `--va-c-*` / `--pure-c-*` 与正文链接上的生效范围、SSG 路由优先级、标签编码、社交空数组语义与版权分享去重；0.2.2 为首页首个项目图与文章列表首张封面启用 `loading="eager"` 与 `fetchpriority="high"` 优先加载，其余图片保持懒加载。新增配置字段、升级行为与回退规则见[常见问题](https://docs.byx2020.com/pure/guide/faq)。
 
 ## 开发与发布
 

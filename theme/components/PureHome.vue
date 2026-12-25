@@ -118,9 +118,10 @@ const projects = computed(() => home.value.projects?.items || [])
       >
         <div class="pure-home-projects">
           <PureProjectCard
-            v-for="project in projects"
+            v-for="(project, index) in projects"
             :key="project.link"
             :project="project"
+            :priority="index === 0"
           />
         </div>
       </PureSection>
