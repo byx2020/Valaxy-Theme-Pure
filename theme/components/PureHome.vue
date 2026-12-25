@@ -18,7 +18,7 @@ const home = computed(() => themeConfig.value.home || {})
 const avatar = computed(() => home.value.avatar || siteConfig.value.author?.avatar || '')
 const authorName = computed(() => home.value.author || siteConfig.value.author?.name || siteConfig.value.title)
 const socials = computed<PureHomeSocial[]>(() => {
-  if (home.value.socials?.length)
+  if (Array.isArray(home.value.socials))
     return home.value.socials
   return (siteConfig.value.social || []).map(item => ({
     name: item.name,

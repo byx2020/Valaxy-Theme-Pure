@@ -11,14 +11,14 @@
 
 - **配置优先**：站点设置写在 `site.config.ts`，主题专用项写在 `theme.config.ts`（`defineThemeConfig`），框架能力写在 `valaxy.config.ts`，`vite.config.ts` 通常留空即可；主题提供完整 TypeScript 类型与默认值，无需修改组件源码
 - **页面**：配置驱动的首页、文章列表与分页、按年归档、标签云与标签详情、Fuse 全文搜索、404；关于/友链等自定义页面可复用主题外壳、页面标题、目录与组件
-- **SSG 就绪**：自动向 `ssgOptions.includedRoutes` 注入 `/posts/<page>` 与 `/tags/<tag>` 路由，支持 `ssg.extraRoutes` 追加自定义路由
-- **主题配色**：`colors.primary` 支持 `#hex` / `rgb()` / `hsl()`，自动推导暗色主色（或指定 `darkPrimary`），主色前景色可配置
+- **SSG 就绪**：主题默认通过主题根 `vite.config.ts` 提供 `ssgOptions.includedRoutes`，注入 `/posts/<page>` 与编码后的 `/tags/<tag>` 路由，支持 `ssg.extraRoutes` 追加自定义路由；站点自定义 `includedRoutes` 会覆盖主题默认值
+- **主题配色**：`colors.primary` 支持 `#hex` / `rgb()` / `hsl()`（可只配置部分字段），自动推导暗色主色（或指定 `darkPrimary`），主色前景色可配置；`--va-c-*`、`--pure-c-*` 与正文链接等派生变量随主色更新
 - **首页**：头像与作者回退、品牌色社交图标（内置 `custom:*` 自绘图标与 `scale` 视觉归一）、随机语录、关于区块、项目卡片、最新文章数量与更多链接
 - **文章**：`heroImage` 封面与模糊背景渐隐、日期/更新日期/阅读时长/语言/标签元信息、文章过期提示（`time_warning` 可配）、右侧粘性目录（章节进度条 + 圆角高亮）、移动端目录抽屉、版权与分享框（协议自动生成，分享平台可配）、上下篇、页面信息栏与 Waline 评论
-- **国际化**：CSS i18n（`::: zh-CN` / `::: en`）、`useLocaleTitle` 本地化标题；内置中英文界面文案（`pure.*`），站点可在 `locales/` 中覆盖任意文案
+- **国际化**：CSS i18n（`::: zh-CN` / `::: en`）、`useLocaleTitle` 本地化标题；内置 `zh-CN` / `en` 界面文案（`pure.*`），站点可在 `locales/` 中覆盖任意文案或补齐其他语言
 - **内容组件**：`PureTimeline`、`PureCard`、`PureCollapse`、`PureTabs` / `PureTabItem`、`PureAside`、`PureSteps`、`PureCardList`、`PureButton`、`PureSpoiler`、`PureLabel`、`PureFormattedDate`、`PureQRCode`
 - **Markdown**：Valaxy 原生 Shiki 双主题、KaTeX、代码复制、medium-zoom、`demo` 交互式 Vue 演示容器，叠加 Pure 风格引用块、2px 网格表格、行内代码换行、图片无阴影、外链 `↗` 与长代码块折叠
-- **页脚与 SEO**：年份区间版权行、Valaxy / Pure 版本署名、页脚社交链接（留空回退站点 `social`）、ICP 与公安备案信息；沿用 Valaxy 核心 SEO 并补充页面标题、`heroImage` 分享图与 `theme-color`
+- **页脚与 SEO**：年份区间版权行、Valaxy / Pure 版本署名、页脚社交链接（未配置回退站点 `social`，显式 `[]` 关闭）、ICP 与公安备案信息；沿用 Valaxy 核心 SEO 并补充页面标题、`heroImage` 分享图与 `theme-color`
 - **兼容基线**：Valaxy `1.7.1`（peer `>=1.0.0-rc.11 <2`）、Vue `^3.5.41`、Vue Router `^5.0.3`
 
 ## 安装
@@ -108,16 +108,16 @@ export default defineSiteConfig({
 })
 ```
 
-站点 `vite.config.ts` 可选，分页与标签路由已由主题自动注入，通常保持 `defineConfig({})` 即可。也兼容继续在 `valaxy.config.ts` 的 `themeConfig` 中编写主题配置（`defineValaxyConfig<ThemeConfig>`）；站点同时存在根目录 `theme.config.ts` 时以 `theme.config.ts` 为准。
+站点 `vite.config.ts` 可选，主题默认注入分页与标签路由，通常保持 `defineConfig({})` 即可；如在此声明 `ssgOptions.includedRoutes`，会覆盖主题默认值。也兼容继续在 `valaxy.config.ts` 的 `themeConfig` 中编写主题配置（`defineValaxyConfig<ThemeConfig>`）；站点同时存在根目录 `theme.config.ts` 时以 `theme.config.ts` 为准。
 
 ## 配置入口
 
-| 文件               | 负责内容                                                                             |
-| ------------------ | ------------------------------------------------------------------------------------ |
-| `site.config.ts`   | 站点标题、描述、URL、语言、时区、作者、社交、搜索、评论、统计、MediumZoom 等通用设置 |
-| `theme.config.ts`  | `defineThemeConfig`：主题色、导航、页脚、首页、目录、文章行为、界面开关、SSG 路由    |
-| `valaxy.config.ts` | `theme: 'pure'` 与框架配置：`features`、`markdown`、`addons`（也可写 `themeConfig`） |
-| `vite.config.ts`   | 可选：额外的 Vite 插件或构建参数                                                     |
+| 文件               | 负责内容                                                                                |
+| ------------------ | --------------------------------------------------------------------------------------- |
+| `site.config.ts`   | 站点标题、描述、URL、语言、时区、作者、社交、搜索、评论、统计、MediumZoom 等通用设置    |
+| `theme.config.ts`  | `defineThemeConfig`：主题色、导航、页脚、首页、目录、文章行为、界面开关、SSG 路由       |
+| `valaxy.config.ts` | `theme: 'pure'` 与框架配置：`features`、`markdown`、`addons`（也可写 `themeConfig`）    |
+| `vite.config.ts`   | 可选：额外的 Vite 插件或构建参数；自定义 `ssgOptions.includedRoutes` 会覆盖主题默认路由 |
 
 ## 文档
 
@@ -132,10 +132,10 @@ export default defineSiteConfig({
 ## 从 0.1.x 升级
 
 ```bash
-pnpm add valaxy-theme-pure@^0.2.0
+pnpm add valaxy-theme-pure@^0.2.1
 ```
 
-0.2.0 保持对 `valaxy.config.ts` 中 `themeConfig` 的兼容，推荐把主题配置迁移到根目录的 `theme.config.ts` 并使用 `defineThemeConfig`。站点 `vite.config.ts` 中手写的分页与标签路由注入代码可以删除，由主题自动接管。新增配置字段与回退规则见[常见问题](https://docs.byx2020.com/pure/guide/faq)。
+0.2.0 保持对 `valaxy.config.ts` 中 `themeConfig` 的兼容，推荐把主题配置迁移到根目录的 `theme.config.ts` 并使用 `defineThemeConfig`。站点 `vite.config.ts` 中手写的分页与标签路由注入代码可以删除，由主题默认接管；保留的自定义 `includedRoutes` 会覆盖主题默认值，不会被静默替换。0.2.1 修正了自定义主色在 `--va-c-*` / `--pure-c-*` 与正文链接上的生效范围、SSG 路由优先级、标签编码、社交空数组语义与版权分享去重。新增配置字段、升级行为与回退规则见[常见问题](https://docs.byx2020.com/pure/guide/faq)。
 
 ## 开发与发布
 

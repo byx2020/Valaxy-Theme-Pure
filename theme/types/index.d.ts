@@ -36,8 +36,8 @@ export interface PureHomeConfig {
   /** 首页展示的作者名，缺省回退 `siteConfig.author.name` 或站点标题 */
   author?: string
   /**
-   * 首页品牌色社交图标栏；留空时回退 `siteConfig.social`
-   * （如需 `scale` 视觉归一、`custom:*` 自绘图标或 `darkColor`，在此显式配置）
+   * 首页品牌色社交图标栏；未配置时回退 `siteConfig.social`，显式设为 `[]` 则不显示。
+   * （如需 `scale` 视觉归一、`custom:*` 自绘图标或 `darkColor`，请在此显式配置）
    */
   socials?: PureHomeSocial[]
   quote?: {
@@ -176,8 +176,8 @@ export interface PureFooterBeian {
  * Theme Config
  */
 export interface ThemeConfig extends DefaultTheme.Config {
-  /** 主题配色（亮/暗主色与主色前景色） */
-  colors: PureColorConfig
+  /** 主题配色（亮/暗主色与主色前景色）；字段均可省略，未配置项使用默认值 */
+  colors: Partial<PureColorConfig>
 
   /**
    * 首页内容（站点专属内容放在站点配置，保持主题可复用）
@@ -199,7 +199,7 @@ export interface ThemeConfig extends DefaultTheme.Config {
     powered: boolean
 
     /**
-     * 页脚社交链接；留空时回退 `siteConfig.social`
+     * 页脚社交链接；未配置时回退 `siteConfig.social`，显式设为 `[]` 则不显示
      */
     social: PureFooterSocial[]
 

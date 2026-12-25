@@ -3,9 +3,31 @@
   $namespace: 'pure'
 );
 
-:root {
+// 依赖 `--pure-primary` 的派生变量必须在声明 `--pure-primary` 的同一元素上求值，
+// 否则 CSS 变量会在 `:root` 上按静态主色提前固化，自定义 `colors.primary` 无法影响
+// `--va-c-*` / `--pure-c-*`。因此 `:root` 与 `.pure-app` 共用同一组声明。
+@mixin pure-primary-aliases($primary-light, $primary-lighter, $brand-soft) {
+  --pure-c-brand: hsl(var(--pure-primary));
+  --pure-c-link: var(--pure-c-brand);
+  --pure-c-text: hsl(var(--pure-foreground));
   --un-prose-links: var(--pure-c-link);
 
+  --va-c-primary: hsl(var(--pure-primary));
+  --va-c-primary-light: hsl(var(--pure-primary) / #{$primary-light});
+  --va-c-primary-lighter: hsl(var(--pure-primary) / #{$primary-lighter});
+  --va-c-brand: hsl(var(--pure-primary));
+  --va-c-brand-1: hsl(var(--pure-primary));
+  --va-c-brand-2: hsl(var(--pure-primary));
+  --va-c-brand-3: hsl(var(--pure-primary));
+  --va-c-brand-soft: hsl(var(--pure-primary) / #{$brand-soft});
+  --va-c-link: hsl(var(--pure-primary));
+  --va-c-tip-1: var(--va-c-brand-1);
+  --va-c-tip-2: var(--va-c-brand-2);
+  --va-c-tip-3: var(--va-c-brand-3);
+  --va-c-tip-soft: var(--va-c-brand-soft);
+}
+
+:root {
   @include set-css-var-from-map($common);
   @include set-css-var-from-map($z-index, 'z');
 }
@@ -41,12 +63,8 @@ html:root {
   --pure-ring: 240 5.9% 10%;
   --pure-radius: 0.5rem;
 
-  --va-c-primary: hsl(var(--pure-primary));
-  --va-c-primary-light: hsl(var(--pure-primary) / 0.16);
-  --va-c-primary-lighter: hsl(var(--pure-primary) / 0.28);
-  --va-c-brand: hsl(var(--pure-primary));
-  --va-c-brand-soft: hsl(var(--pure-primary) / 0.12);
-  --va-c-link: hsl(var(--pure-primary));
+  @include pure-primary-aliases(0.16, 0.28, 0.12);
+
   --va-c-text-1: hsl(var(--pure-foreground));
   --va-c-text-2: hsl(var(--pure-muted-foreground));
   --va-c-text-3: hsl(var(--pure-muted-foreground) / 0.8);
@@ -71,12 +89,8 @@ html.dark:root {
   --pure-input: 240 3.7% 15.9%;
   --pure-ring: 240 4.9% 83.9%;
 
-  --va-c-primary: hsl(var(--pure-primary));
-  --va-c-primary-light: hsl(var(--pure-primary) / 0.24);
-  --va-c-primary-lighter: hsl(var(--pure-primary) / 0.36);
-  --va-c-brand: hsl(var(--pure-primary));
-  --va-c-brand-soft: hsl(var(--pure-primary) / 0.18);
-  --va-c-link: hsl(var(--pure-primary));
+  @include pure-primary-aliases(0.24, 0.36, 0.18);
+
   --va-c-text-1: hsl(var(--pure-foreground));
   --va-c-text-2: hsl(var(--pure-muted-foreground));
   --va-c-text-3: hsl(var(--pure-muted-foreground) / 0.8);
@@ -87,4 +101,15 @@ html.dark:root {
   --va-c-bg-soft: hsl(var(--pure-muted));
   --va-c-bg-mute: hsl(var(--pure-muted));
   --va-c-divider: hsl(var(--pure-border));
+}
+
+/* 主题色由 layout.vue 在 `.pure-app` 上注入 `--pure-primary-light/dark`，
+ * 并由 layout.scss 按亮/暗模式映射为 `--pure-primary`；
+ * 在同一元素重复声明派生变量，使全部主色别名随配置变化。 */
+.pure-app {
+  @include pure-primary-aliases(0.16, 0.28, 0.12);
+}
+
+html.dark .pure-app {
+  @include pure-primary-aliases(0.24, 0.36, 0.18);
 }

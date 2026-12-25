@@ -18,7 +18,7 @@ const tags = useTags()
 const { t } = useI18n()
 
 const allPosts = computed(() => routes.value as PurePost[])
-const pageSize = computed(() => siteConfig.value.pageSize || 10)
+const pageSize = computed(() => siteConfig.value.pageSize || 7)
 const currentPage = computed(() => Math.max(1, props.page))
 
 const displayed = computed(() => {

@@ -62,7 +62,6 @@ export const defaultThemeConfig: ThemeConfig = {
   footer: {
     since: 2020,
     powered: true,
-    social: [],
     beian: {
       enable: false,
       icp: '',

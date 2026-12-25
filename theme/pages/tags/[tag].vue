@@ -13,13 +13,8 @@ const { t } = useI18n()
 const tag = computed(() => {
   const params = route.params as { tag?: string | string[] }
   const raw = Array.isArray(params.tag) ? params.tag[0] : params.tag
-  const value = String(raw || '')
-  try {
-    return decodeURIComponent(value)
-  }
-  catch {
-    return value
-  }
+  // vue-router 已将路径参数解码为原始标签文本，无需再次 decodeURIComponent
+  return String(raw || '')
 })
 
 usePageTitle(() => tag.value ? t('pure.posts.tagPageTitle', { tag: tag.value }) : t('pure.pages.tags'))

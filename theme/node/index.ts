@@ -1,6 +1,7 @@
 import type { ResolvedValaxyOptions } from 'valaxy'
 import type { Plugin } from 'vite'
 import type { ThemeConfig } from '../types'
+import { normalizeColorToHex } from '../utils/color'
 
 export * from './config'
 export * from './ssg'
@@ -18,7 +19,9 @@ export function themePlugin(options: ResolvedValaxyOptions<ThemeConfig>): Plugin
         css: {
           preprocessorOptions: {
             scss: {
-              additionalData: `$c-primary: ${themeConfig.colors?.primary || '#9200D1'} !default;`,
+              // 传给 Valaxy 核心 palette 的 `$c-primary` 必须是 Sass 可计算的十六进制颜色；
+              // 主题自身的亮/暗主色与派生变量在运行时由 `.pure-app` 注入。
+              additionalData: `$c-primary: ${normalizeColorToHex(themeConfig.colors?.primary)} !default;`,
             },
           },
         },

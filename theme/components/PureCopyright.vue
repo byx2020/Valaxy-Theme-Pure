@@ -102,8 +102,8 @@ const shareLinks = computed(() => {
       href: `https://bsky.app/intent/compose?text=${encodeURIComponent(`${title.value}\n${link.value}`)}`,
     },
   } as const
-  const platforms = themeConfig.value.post?.share ?? ['weibo', 'x', 'bluesky']
-  return platforms
+  const platforms = new Set(themeConfig.value.post?.share ?? ['weibo', 'x', 'bluesky'])
+  return [...platforms]
     .filter((key): key is keyof typeof available => key in available)
     .map(key => ({
       key,

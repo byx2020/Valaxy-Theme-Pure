@@ -14,7 +14,7 @@ const year = new Date().getFullYear()
 const since = computed(() => themeConfig.value.footer?.since ?? year)
 const socials = computed(() => {
   const configured = themeConfig.value.footer?.social
-  if (configured?.length)
+  if (Array.isArray(configured))
     return configured
   return (siteConfig.value.social || []).map(item => ({
     name: item.name,
