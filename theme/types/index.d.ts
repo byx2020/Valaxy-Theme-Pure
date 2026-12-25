@@ -72,6 +72,13 @@ export interface PureCardListItem {
   children?: PureCardListItem[]
 }
 
+export interface PureTocHeader {
+  title: string
+  link: string
+  level: number
+  children?: PureTocHeader[]
+}
+
 export interface PureFooterSocial {
   name: string
   link: string

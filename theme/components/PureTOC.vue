@@ -1,12 +1,12 @@
 <script lang="ts" setup>
-import type { MenuItem } from 'valaxy'
+import type { PureTocHeader } from '../types'
 import { useOutline } from 'valaxy'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 const props = withDefaults(defineProps<{
   showTitle?: boolean
   /** 可选：由父组件传入的目录项；未传时读取当前页面 outline */
-  headers?: MenuItem[]
+  headers?: PureTocHeader[]
 }>(), {
   showTitle: true,
 })
@@ -16,17 +16,21 @@ const emit = defineEmits<{
 }>()
 
 const { headers: outlineHeaders } = useOutline()
-const headers = computed(() => props.headers ?? outlineHeaders.value)
-const activeHash = ref('')
-const progressMap = ref<Record<string, number>>({})
+const headers = computed<PureTocHeader[]>(() => props.headers ?? outlineHeaders.value)
 
-interface FlatHeader extends MenuItem {
+interface FlatHeader extends PureTocHeader {
   depth: number
 }
 
-function flatten(items: MenuItem[], depth = 0, result: FlatHeader[] = []) {
+interface TocHeadingState {
+  inView: boolean
+  progress: number
+}
+
+function flatten(items: PureTocHeader[], depth = 0, result: FlatHeader[] = []) {
   for (const item of items) {
-    result.push({ ...item, depth })
+    const flatItem: FlatHeader = { ...item, depth }
+    result.push(flatItem)
     if (item.children?.length)
       flatten(item.children, depth + 1, result)
   }
@@ -35,6 +39,7 @@ function flatten(items: MenuItem[], depth = 0, result: FlatHeader[] = []) {
 
 const flatHeaders = computed(() => flatten(headers.value || []))
 const minLevel = computed(() => Math.min(...flatHeaders.value.map(item => item.level), 6))
+const headingStates = ref<Record<string, TocHeadingState>>({})
 
 function getHeading(link: string) {
   const id = decodeURIComponent(link.replace(/^#/, ''))
@@ -45,44 +50,94 @@ function clampProgress(value: number) {
   return Math.min(1, Math.max(0, value))
 }
 
+function stateFor(link: string): TocHeadingState {
+  return headingStates.value[link] ?? { inView: false, progress: 0 }
+}
+
+function progressFor(link: string) {
+  return stateFor(link).progress
+}
+
+function isInView(link: string) {
+  return stateFor(link).inView
+}
+
+function isRead(link: string) {
+  const state = stateFor(link)
+  return !state.inView && state.progress === 1
+}
+
+function isActiveStart(index: number) {
+  const item = flatHeaders.value[index]
+  if (!item || !isInView(item.link))
+    return false
+  if (index === 0)
+    return true
+  const previous = flatHeaders.value[index - 1]
+  return !previous || !isInView(previous.link)
+}
+
+function isActiveEnd(index: number) {
+  const item = flatHeaders.value[index]
+  if (!item || !isInView(item.link))
+    return false
+  const next = flatHeaders.value[index + 1]
+  return !next || !isInView(next.link)
+}
+
 function updateTocState() {
   const items = flatHeaders.value
   if (!items.length || typeof document === 'undefined') {
-    activeHash.value = ''
-    progressMap.value = {}
+    headingStates.value = {}
     return
   }
 
-  const entries = items
-    .map(item => ({ item, el: getHeading(item.link) }))
-    .filter((entry): entry is { item: FlatHeader, el: HTMLElement } => Boolean(entry.el))
-  if (!entries.length) {
-    activeHash.value = ''
-    progressMap.value = {}
+  const entries = items.map(item => ({ item, el: getHeading(item.link) }))
+  const firstEl = entries.find(entry => entry.el)?.el
+  if (!firstEl) {
+    headingStates.value = {}
     return
   }
 
-  const readingLine = 120
-  const contentEl = document.querySelector<HTMLElement>('.markdown-body')
-  const contentBottom = contentEl ? contentEl.getBoundingClientRect().bottom : window.innerHeight
-  const tops = entries.map(entry => entry.el.getBoundingClientRect().top)
+  // 与上游 TOC 保持一致：以章节标题到下一章节标题（末节到正文末尾 + 127px）为区间，
+  // 进度 = 当前视口已越过该区间的比例；区间与视口相交即视为当前可视章节。
+  const viewportHeight = window.innerHeight
+  const scrollY = window.scrollY
+  const contentEl = firstEl.closest<HTMLElement>('.markdown-body')
+    ?? document.querySelector<HTMLElement>('.markdown-body')
+  const contentBottom = contentEl
+    ? contentEl.getBoundingClientRect().top + scrollY + contentEl.offsetHeight + 127
+    : document.documentElement.scrollHeight
 
-  let current = ''
-  const nextProgress: Record<string, number> = {}
-  entries.forEach(({ item }, index) => {
-    const top = tops[index]!
-    if (top <= readingLine)
-      current = item.link
+  const nextStates: Record<string, TocHeadingState> = {}
+  entries.forEach(({ item, el }, index) => {
+    if (!el) {
+      nextStates[item.link] = { inView: false, progress: 0 }
+      return
+    }
 
-    const nextTop = index < entries.length - 1 ? tops[index + 1]! : contentBottom
-    const sectionHeight = nextTop - top
-    nextProgress[item.link] = sectionHeight > 0
-      ? clampProgress((readingLine - top) / sectionHeight)
-      : (readingLine >= top ? 1 : 0)
+    const rangeStart = el.getBoundingClientRect().top
+    let nextTop = contentBottom
+    for (let i = index + 1; i < entries.length; i++) {
+      const nextEl = entries[i]!.el
+      if (nextEl) {
+        nextTop = nextEl.getBoundingClientRect().top + scrollY
+        break
+      }
+    }
+    const rangeEnd = nextTop - scrollY - el.offsetHeight
+    const rangeHeight = rangeEnd - rangeStart
+    const progress = rangeHeight > 0
+      ? clampProgress((viewportHeight - rangeStart) / rangeHeight)
+      : (rangeStart <= viewportHeight ? 1 : 0)
+
+    nextStates[item.link] = {
+      inView: rangeStart < viewportHeight && rangeEnd > 0,
+      progress,
+    }
   })
 
-  activeHash.value = current || items[0]!.link
-  progressMap.value = nextProgress
+  headingStates.value = nextStates
 }
 
 let rafId = 0
@@ -93,10 +148,6 @@ function onScroll() {
     rafId = 0
     updateTocState()
   })
-}
-
-function progressFor(link: string) {
-  return progressMap.value[link] ?? 0
 }
 
 function onClick(link: string) {
@@ -115,10 +166,12 @@ watch(flatHeaders, () => {
 onMounted(() => {
   updateTocState()
   window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', onScroll)
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('resize', onScroll)
   if (rafId)
     cancelAnimationFrame(rafId)
 })
@@ -131,22 +184,34 @@ onBeforeUnmount(() => {
     </div>
     <ul class="pure-toc-list">
       <li
-        v-for="item in flatHeaders"
+        v-for="(item, index) in flatHeaders"
         :key="item.link"
         class="pure-toc-item"
       >
-        <a
-          :href="item.link"
-          class="pure-toc-link"
-          :class="{ 'is-active': activeHash === item.link }"
-          :style="{
-            'paddingLeft': `${(item.level - minLevel) * 0.75 + 0.5}rem`,
-            '--pure-toc-progress': String(progressFor(item.link)),
-          }"
-          @click.prevent="onClick(item.link)"
-        >
-          {{ item.title }}
-        </a>
+        <div class="pure-toc-item-inner">
+          <span
+            class="pure-toc-progress"
+            :class="{
+              'is-active': isInView(item.link),
+              'is-read': isRead(item.link),
+            }"
+            :style="{ height: `${progressFor(item.link) * 90}%` }"
+            aria-hidden="true"
+          />
+          <a
+            :href="item.link"
+            class="pure-toc-link"
+            :class="{
+              'is-active': isInView(item.link),
+              'is-active-start': isActiveStart(index),
+              'is-active-end': isActiveEnd(index),
+            }"
+            :style="{ paddingLeft: `${item.level > minLevel ? 1.75 : 0.75}rem` }"
+            @click.prevent="onClick(item.link)"
+          >
+            {{ item.title }}
+          </a>
+        </div>
       </li>
     </ul>
   </nav>
@@ -155,53 +220,70 @@ onBeforeUnmount(() => {
 <style scoped>
 .pure-toc {
   width: 100%;
-  font-size: 0.875rem;
-  line-height: 1.4;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 .pure-toc-title {
-  margin-bottom: 0.75rem;
+  margin-bottom: 1rem;
   color: hsl(var(--pure-foreground));
-  font-weight: 500;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5rem;
 }
 
 .pure-toc-list {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-left: 1px solid hsl(var(--pure-border));
 }
 
 .pure-toc-item {
   margin: 0;
 }
 
-.pure-toc-link {
-  display: block;
+.pure-toc-item-inner {
   position: relative;
-  padding-top: 0.25rem;
-  padding-bottom: 0.25rem;
-  padding-right: 0.25rem;
-  color: hsl(var(--pure-muted-foreground));
-  text-decoration: none;
-  transition:
-    color 0.2s ease,
-    background-color 0.2s ease;
+  display: flow-root;
 }
 
-.pure-toc-link::before {
+.pure-toc-progress {
   position: absolute;
   top: 5%;
-  left: -1px;
+  left: 0;
   width: 2px;
-  height: calc(var(--pure-toc-progress, 0) * 90%);
-  border-radius: 9999px;
-  background-color: hsl(var(--pure-muted-foreground) / 0.35);
-  content: '';
+  border-radius: 0.25rem;
+  background-color: transparent;
   pointer-events: none;
   transition:
     height 0.15s linear,
-    background-color 0.2s ease;
+    background-color 0.3s ease;
+}
+
+.pure-toc-progress.is-active {
+  background-color: hsl(var(--pure-primary));
+}
+
+.pure-toc-progress.is-read {
+  background-color: hsl(var(--pure-input));
+}
+
+.pure-toc-link {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-left: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  color: hsl(var(--pure-foreground) / 0.75);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5rem;
+  text-decoration: none;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    border-radius 0.15s ease;
 }
 
 .pure-toc-link:hover {
@@ -209,18 +291,30 @@ onBeforeUnmount(() => {
 }
 
 .pure-toc-link.is-active {
-  border-radius: 0 0.5rem 0.5rem 0;
-  background-color: hsl(var(--pure-primary) / 0.1);
+  background-color: hsl(var(--pure-muted));
   color: hsl(var(--pure-primary));
   font-weight: 500;
 }
 
-.pure-toc-link.is-active::before {
-  background-color: hsl(var(--pure-primary));
+.pure-toc-link.is-active-start {
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 1rem;
+}
+
+.pure-toc-link.is-active-end {
+  border-bottom-left-radius: 1rem;
+  border-bottom-right-radius: 1rem;
 }
 
 .pure-toc-link:focus-visible {
   outline: 2px solid hsl(var(--pure-primary));
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pure-toc-progress,
+  .pure-toc-link {
+    transition: none;
+  }
 }
 </style>

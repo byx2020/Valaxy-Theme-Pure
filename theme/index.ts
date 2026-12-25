@@ -5,6 +5,7 @@ export type {
   PureHomeSocial,
   PureProjectItem,
   PureTheme,
+  PureTocHeader,
   ThemeConfig,
   ThemeUserConfig,
 } from './types'
