@@ -85,6 +85,13 @@
     display: inline-block;
   }
 
+  /* 新版 Waline 的评论 RSS 订阅入口（.wl-rss）依赖 .wl-rss > a 的 flex 布局与横向展开，
+   * 上面的通用 a 规则特异性更高，会把订阅链接压成 16px 宽的竖排文本；这里恢复默认横向布局 */
+  .wl-rss > a {
+    display: flex;
+    max-width: none;
+  }
+
   /* Valaxy 全局 reset 给链接设置了 500 字重；旧站评论区内普通链接为 400（昵称 .wl-nick 等仍保留自身字重） */
   a:not([class]) {
     font-weight: 400;
