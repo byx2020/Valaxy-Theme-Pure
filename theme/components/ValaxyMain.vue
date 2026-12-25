@@ -35,6 +35,10 @@ const backTo = computed(() => path.value.startsWith('/terms') ? '/terms' : '/')
       <article class="pure-article">
         <PurePostHeader :frontmatter="post" />
 
+        <ClientOnly>
+          <PureMdTimeWarning />
+        </ClientOnly>
+
         <div class="markdown-body pure-markdown">
           <ValaxyMd :frontmatter="frontmatter">
             <slot name="main-content-md" />

@@ -1,6 +1,6 @@
 # Valaxy Theme Pure
 
-面向 [Valaxy](https://valaxy.site) 的 Pure 风格主题，视觉与阅读体验参考上游模板 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure)：紫色主题色、系统字体栈、极简单栏 + 文章右侧目录与移动端目录抽屉，并支持目录分段阅读进度、页面浏览/评论信息栏、时间轴（`PureTimeline`）、内容组件（`PureCard`、`PureCollapse`、`PureTabs` / `PureTabItem`、`PureAside`、`PureSteps`、`PureCardList`、`PureButton`、`PureSpoiler`、`PureLabel`、`PureFormattedDate`、`PureQRCode`）、封面模糊背景滚动渐隐、返回顶部阅读百分比，以及内置对齐上游的 Waline 评论区样式（紧凑点赞按钮、评论者 UA 标签）。
+面向 [Valaxy](https://valaxy.site) 的 Pure 风格主题，视觉与阅读体验参考上游模板 [astro-theme-pure](https://github.com/cworld1/astro-theme-pure)：紫色主题色、系统字体栈、极简单栏 + 文章右侧目录与移动端目录抽屉，并支持目录分段阅读进度、页面浏览/评论信息栏、时间轴（`PureTimeline`）、内容组件（`PureCard`、`PureCollapse`、`PureTabs` / `PureTabItem`、`PureAside`、`PureSteps`、`PureCardList`、`PureButton`、`PureSpoiler`、`PureLabel`、`PureFormattedDate`、`PureQRCode`）、封面模糊背景滚动渐隐、返回顶部阅读百分比、文章过期提示（`PureMdTimeWarning`，支持可配置 `time_warning` 阈值），以及内置对齐上游的 Waline 评论区样式（紧凑点赞按钮、评论者 UA 标签）。
 
 - **完整文档**：<https://docs.byx2020.com/pure/>
 - **源码仓库**：<https://github.com/byx2020/Valaxy-Theme-Pure>
