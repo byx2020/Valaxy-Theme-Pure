@@ -30,6 +30,7 @@ html.dark {
  * 选择器用 html:root / html.dark:root，特异性高于 Valaxy 的 :root 与 .dark。 */
 html:root {
   --pure-primary: 282 100% 41%;
+  --pure-primary-foreground: 0 0% 92.5%;
   --pure-foreground: 240 10% 3.9%;
   --pure-muted-foreground: 240 3.8% 28.1%;
   --pure-background: 240 67% 99%;
@@ -60,6 +61,7 @@ html:root {
 
 html.dark:root {
   --pure-primary: 260 60% 65%;
+  --pure-primary-foreground: 240 3.7% 15.9%;
   --pure-foreground: 0 0% 98%;
   --pure-muted-foreground: 240 5% 74.9%;
   --pure-background: 240 20.54% 5.2%;

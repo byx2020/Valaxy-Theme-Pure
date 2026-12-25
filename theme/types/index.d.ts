@@ -60,6 +60,18 @@ export interface PureHomeConfig {
   }
 }
 
+export interface PureTimelineEvent {
+  date: string
+  /** 时间轴内容，支持 HTML（如链接） */
+  content: string
+}
+
+export interface PureCardListItem {
+  title: string
+  link?: string
+  children?: PureCardListItem[]
+}
+
 export interface PureFooterSocial {
   name: string
   link: string
