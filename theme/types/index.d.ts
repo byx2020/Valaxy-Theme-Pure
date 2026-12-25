@@ -105,7 +105,7 @@ export interface ThemeConfig extends DefaultTheme.Config {
     since: number
 
     /**
-     * Powered by valaxy & valaxy-theme-pure
+     * 是否显示「由 Valaxy vX 驱动 | 主题 - Pure vY」版本署名
      */
     powered: boolean
 

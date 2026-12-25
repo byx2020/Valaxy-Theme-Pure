@@ -1,7 +1,9 @@
 <script lang="ts" setup>
-import { useSiteConfig } from 'valaxy'
+import { useSiteConfig, withBase } from 'valaxy'
+import valaxyPkg from 'valaxy/package.json' with { type: 'json' }
 import { computed } from 'vue'
 import { useThemeConfig } from '../composables'
+import themePkg from '../package.json' with { type: 'json' }
 
 const siteConfig = useSiteConfig()
 const themeConfig = useThemeConfig()
@@ -10,6 +12,10 @@ const year = new Date().getFullYear()
 const since = computed(() => themeConfig.value.footer?.since ?? year)
 const socials = computed(() => themeConfig.value.footer?.social || [])
 const beian = computed(() => themeConfig.value.footer?.beian)
+// 版权行复用站点 favicon 作为微型品牌标识（对应上游页脚作者名前的小图标）
+const brandIcon = computed(() => siteConfig.value.favicon ? withBase(siteConfig.value.favicon) : '')
+const valaxyVersion = valaxyPkg.version
+const themeVersion = themePkg.version
 </script>
 
 <template>
@@ -17,14 +23,32 @@ const beian = computed(() => themeConfig.value.footer?.beian)
     <div class="pure-footer-inner">
       <div class="pure-footer-info">
         <div class="pure-footer-copy">
-          &copy; {{ since }}-{{ year }} {{ siteConfig.author.name }}
+          <span>&copy; {{ since }} - {{ year }}</span>
+          <img
+            v-if="brandIcon"
+            class="pure-footer-brand"
+            :src="brandIcon"
+            alt=""
+            width="18"
+            height="18"
+            aria-hidden="true"
+          >
+          <span v-if="siteConfig.author.name">{{ siteConfig.author.name }}</span>
         </div>
         <div v-if="themeConfig.footer?.powered" class="pure-footer-powered">
-          基于
-          <a href="https://valaxy.site" target="_blank" rel="noopener">Valaxy</a>
-          &amp;
-          <a href="https://docs.byx2020.com/pure/" target="_blank" rel="noopener">Pure</a>
-          构建
+          <span class="pure-footer-powered-group">
+            <span>由</span>
+            <a href="https://valaxy.site" target="_blank" rel="noopener">Valaxy</a>
+            <span class="pure-footer-version">v{{ valaxyVersion }}</span>
+            <span>驱动</span>
+          </span>
+          <span class="pure-footer-sep" aria-hidden="true">|</span>
+          <span class="pure-footer-powered-group">
+            <span>主题</span>
+            <span>-</span>
+            <a href="https://docs.byx2020.com/pure/" target="_blank" rel="noopener">Pure</a>
+            <span class="pure-footer-version">v{{ themeVersion }}</span>
+          </span>
         </div>
         <div v-if="beian?.enable && beian.icp" class="pure-footer-beian">
           <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{ beian.icp }}</a>
@@ -70,25 +94,66 @@ const beian = computed(() => themeConfig.value.footer?.beian)
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1rem;
+  gap: 0.5rem 1.25rem;
+  min-width: 0;
   color: hsl(var(--pure-muted-foreground));
   font-size: 0.875rem;
-  line-height: 1.4;
+  line-height: 1.5;
+}
+
+.pure-footer-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.pure-footer-brand {
+  display: block;
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.pure-footer-powered {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.45rem;
+}
+
+.pure-footer-powered-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+}
+
+.pure-footer-sep {
+  opacity: 0.5;
+}
+
+.pure-footer-version {
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
 }
 
 .pure-footer-info a {
-  color: hsl(var(--pure-foreground));
+  color: hsl(var(--pure-primary));
   font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.pure-footer-info a:hover {
+  opacity: 0.8;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
-.pure-footer-info a:hover {
-  color: hsl(var(--pure-primary));
-}
-
 .pure-footer-socials {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 1rem;
 }
