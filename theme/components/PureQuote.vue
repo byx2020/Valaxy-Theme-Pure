@@ -1,36 +1,104 @@
-<script lang="ts" setup>
+<script lang="ts">
+import type { PureHomeQuoteRefreshConfig } from '../types'
 import { computed, onMounted, ref } from 'vue'
+import { normalizeQuoteList, pickQuote, shouldRotateOnRevisit } from '../utils/quote'
 
+const DEFAULT_QUOTE = '众星罗列夜明深，岩点孤灯月未沉'
+
+/**
+ * 开启“重访刷新”时使用的模块级缓存（会话内有效）：
+ * - quoteListCache：按 server 地址缓存去重后的语录列表，返回首页时不再重复请求 quotes.json；
+ * - quoteRequestCache：复用进行中的请求，避免快速往返时重复发起；
+ * - quoteLastShown：记录每个 server 上次显示的句子，下次进入首页时排除它，尽量换一条。
+ */
+const quoteListCache = new Map<string, string[]>()
+const quoteRequestCache = new Map<string, Promise<string[]>>()
+const quoteLastShown = new Map<string, string>()
+
+async function fetchQuoteList(server: string): Promise<string[]> {
+  const cached = quoteListCache.get(server)
+  if (cached?.length)
+    return cached
+  const pending = quoteRequestCache.get(server)
+  if (pending)
+    return pending
+
+  const request = (async () => {
+    try {
+      const response = await fetch(server)
+      if (!response.ok)
+        return []
+      const list = normalizeQuoteList(await response.json())
+      if (list.length)
+        quoteListCache.set(server, list)
+      return list
+    }
+    catch {
+      return []
+    }
+    finally {
+      quoteRequestCache.delete(server)
+    }
+  })()
+  quoteRequestCache.set(server, request)
+  return request
+}
+
+/** 未开启重访刷新时保持原有行为：每次挂载都请求并随机选一条，不做缓存与去重 */
+async function loadLegacyQuote(server: string): Promise<string> {
+  try {
+    const response = await fetch(server)
+    if (!response.ok)
+      return ''
+    const data = await response.json()
+    if (!Array.isArray(data))
+      return ''
+    const list = data.filter((item): item is string => typeof item === 'string' && item.length > 0)
+    if (!list.length)
+      return ''
+    return list[Math.floor(Math.random() * list.length)] ?? ''
+  }
+  catch {
+    return ''
+  }
+}
+</script>
+
+<script lang="ts" setup>
 const props = withDefaults(defineProps<{
   server?: string
   fallback?: string[]
+  refresh?: boolean | PureHomeQuoteRefreshConfig
 }>(), {
   server: '/quotes.json',
-  fallback: () => ['众星罗列夜明深，岩点孤灯月未沉'],
+  fallback: () => [DEFAULT_QUOTE],
+  refresh: false,
 })
 
-const sentence = ref(props.fallback?.[0] || '众星罗列夜明深，岩点孤灯月未沉')
-
-function pick(list: unknown) {
-  if (!Array.isArray(list) || !list.length)
-    return ''
-  const index = Math.floor(Math.random() * list.length)
-  return typeof list[index] === 'string' ? list[index] : ''
-}
+// SSR 与客户端初始渲染都使用兜底句，避免水合不一致；随机与刷新只在客户端挂载后执行
+const sentence = ref(props.fallback?.[0] || DEFAULT_QUOTE)
 
 onMounted(async () => {
-  try {
-    const response = await fetch(props.server)
-    if (!response.ok)
-      return
-    const data = await response.json()
-    const picked = pick(data)
-    if (picked)
-      sentence.value = picked
+  if (!shouldRotateOnRevisit(props.refresh)) {
+    // 开关关闭：保持原有行为，每次进入首页都会重新请求并随机选一条（可能重复）
+    const legacy = await loadLegacyQuote(props.server)
+    if (legacy)
+      sentence.value = legacy
+    return
   }
-  catch {
-    // 保留兜底语录
-  }
+
+  // 开关开启：首次进入随机选一条；再次返回首页时排除上次句子，尽量保证换成另一条
+  const fetchedList = await fetchQuoteList(props.server)
+  const activeList = fetchedList.length ? fetchedList : normalizeQuoteList(props.fallback)
+  if (!activeList.length)
+    return
+
+  const previous = quoteLastShown.get(props.server)
+  const next = pickQuote(activeList, previous)
+  if (!next)
+    return
+  sentence.value = next
+  quoteLastShown.set(props.server, next)
 })
 
 const fallbackSentence = computed(() => sentence.value)
@@ -53,12 +121,16 @@ const fallbackSentence = computed(() => sentence.value)
 <style scoped>
 .pure-quote {
   display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .pure-quote-inner {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  max-width: 100%;
+  min-width: 0;
   padding: 0.5rem 1rem;
   border: 1px solid hsl(var(--pure-border));
   border-radius: 9999px;
@@ -94,11 +166,16 @@ const fallbackSentence = computed(() => sentence.value)
 }
 
 .pure-quote-text {
+  min-width: 0;
   margin: 0;
+  overflow: hidden;
   color: hsl(var(--pure-muted-foreground));
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.25rem;
+  /* 语录保持单行省略，避免切换较长句子时在移动端换行导致页面高度跳动 */
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 @keyframes pure-ping {

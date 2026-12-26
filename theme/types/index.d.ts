@@ -30,6 +30,28 @@ export interface PureProjectItem {
   image?: string
 }
 
+export interface PureHomeQuoteRefreshConfig {
+  /** 重访刷新总开关；默认 false，关闭时语录行为与旧版本完全一致 */
+  enable?: boolean
+  /** 重新进入/返回首页时换一条不同于上次的语录；仅在 enable 为 true 时生效，默认 true */
+  onRevisit?: boolean
+}
+
+export interface PureHomeQuoteConfig {
+  enable?: boolean
+  /** 语录 JSON 地址，默认 `/quotes.json` */
+  server?: string
+  /** 接口不可用或返回为空时的兜底语录 */
+  fallback?: string[]
+  /**
+   * 重新进入首页时的刷新策略（可选）。
+   * 缺省或 false 时保持原有逻辑：每次挂载首页都请求语录并随机选一条；
+   * 开启后会在会话内缓存已加载的语录列表（不再重复请求），并在返回首页时排除上次显示的句子，尽量保证换一条。
+   * 仅实现“返回/重新进入首页刷新”，不监听滚动，也不监听浏览器标签页切换。
+   */
+  refresh?: boolean | PureHomeQuoteRefreshConfig
+}
+
 export interface PureHomeConfig {
   /** 首页头像（public 路径），缺省回退 `siteConfig.author.avatar` */
   avatar?: string
@@ -46,13 +68,7 @@ export interface PureHomeConfig {
    * （如需 `scale` 视觉归一、`custom:*` 自绘图标或 `darkColor`，请在此显式配置）
    */
   socials?: PureHomeSocial[]
-  quote?: {
-    enable?: boolean
-    /** 语录 JSON 地址，默认 `/quotes.json` */
-    server?: string
-    /** 接口不可用或返回为空时的兜底语录 */
-    fallback?: string[]
-  }
+  quote?: PureHomeQuoteConfig
   about?: {
     title?: string
     /** 段落列表，支持简单 HTML（如 `<del>`、`<br>`、链接） */

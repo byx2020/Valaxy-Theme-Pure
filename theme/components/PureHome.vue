@@ -74,6 +74,7 @@ const projects = computed(() => home.value.projects?.items || [])
           v-if="home.quote?.enable !== false"
           :server="home.quote?.server || '/quotes.json'"
           :fallback="home.quote?.fallback"
+          :refresh="home.quote?.refresh"
         />
       </div>
     </section>

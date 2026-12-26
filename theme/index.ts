@@ -7,6 +7,8 @@ export type {
   PureFooterSocial,
   PureHeaderConfig,
   PureHomeConfig,
+  PureHomeQuoteConfig,
+  PureHomeQuoteRefreshConfig,
   PureHomeSocial,
   PurePostConfig,
   PureProjectItem,
