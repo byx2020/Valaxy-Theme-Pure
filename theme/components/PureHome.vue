@@ -7,6 +7,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useThemeConfig } from '../composables'
 import { isExternalLink, isPostHiddenOnPage } from '../utils'
+import PureHomeAvatar from './PureHomeAvatar.vue'
 import PureSocialIcon from './PureSocialIcon.vue'
 
 const siteConfig = useSiteConfig()
@@ -39,16 +40,12 @@ const projects = computed(() => home.value.projects?.items || [])
 <template>
   <main class="pure-home">
     <section class="pure-home-header">
-      <img
+      <PureHomeAvatar
         v-if="avatar"
-        class="pure-home-avatar"
         :src="avatar"
+        :animated-src="home.avatarAnimated"
         :alt="authorName"
-        width="112"
-        height="112"
-        loading="eager"
-        fetchpriority="high"
-      >
+      />
       <div class="pure-home-intro">
         <h1 class="pure-home-name">
           {{ authorName }}
@@ -171,16 +168,6 @@ const projects = computed(() => home.value.projects?.items || [])
   gap: 1.75rem;
   width: 100%;
   margin-bottom: 2.5rem;
-}
-
-.pure-home-avatar {
-  width: 7rem;
-  height: 7rem;
-  padding: 0.25rem;
-  border: 1px solid hsl(var(--pure-border));
-  border-radius: 9999px;
-  object-fit: cover;
-  background-color: transparent;
 }
 
 .pure-home-intro {

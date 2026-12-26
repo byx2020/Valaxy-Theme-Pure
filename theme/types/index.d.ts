@@ -33,6 +33,12 @@ export interface PureProjectItem {
 export interface PureHomeConfig {
   /** 首页头像（public 路径），缺省回退 `siteConfig.author.avatar` */
   avatar?: string
+  /**
+   * 首页动态头像地址（可选）。配置后 `avatar` 作为首帧海报立即显示，
+   * 动画文件在页面加载完成后的空闲时段低优先级加载，解码完成后淡入并循环播放；
+   * 弱网、减少动态效果、加载失败时保持静态首帧。缺省时不加载动画，保持单图行为。
+   */
+  avatarAnimated?: string
   /** 首页展示的作者名，缺省回退 `siteConfig.author.name` 或站点标题 */
   author?: string
   /**
