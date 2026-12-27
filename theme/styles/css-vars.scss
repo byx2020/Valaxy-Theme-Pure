@@ -41,10 +41,16 @@ html.dark {
 }
 
 :root {
-  /* Pure 风格使用系统字体栈 */
+  /* Pure 风格使用系统字体栈，全站标题、正文、组件与评论区共用同一字体来源。
+   * 注意：此前标题使用本变量（含 Roboto / Helvetica Neue / Arial），而正文由 Valaxy
+   * 核心排版通过 `--va-font-sans` 继承（含 DM Sans / Inter 且中文字体在 Roboto 之前），
+   * 两套栈在桌面端回退结果相同，但在手机端可能解析到不同字体（表现为标题楷体、正文黑体）。
+   * 因此中文字体统一排在 Roboto 等拉丁字体之前，并显式让 `--va-font-sans` 指向本变量。 */
   --va-font-family-base:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei',
-    sans-serif;
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    'Noto Sans CJK SC', 'Noto Sans SC', 'Source Han Sans SC', Roboto, 'Helvetica Neue', sans-serif;
+  /* 让 Valaxy 核心 Markdown 排版、标题锚点、font-sans 工具类与第三方组件（如 Waline）保持同一字体 */
+  --va-font-sans: var(--va-font-family-base);
 }
 
 /* ===== Pure 配色基线：与上游 astro-theme-pure 的 app.css 一致 =====

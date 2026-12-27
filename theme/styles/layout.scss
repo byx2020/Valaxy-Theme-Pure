@@ -14,6 +14,12 @@ body {
   font-family: var(--va-font-family-base);
 }
 
+/* 标题统一继承主题字体变量；显式声明可避免部分手机浏览器用系统默认标题字体（楷体）覆盖继承，
+ * 覆盖文章标题、列表/归档/关于等页面标题以及 Markdown 正文标题。 */
+.pure-app :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--va-font-family-base);
+}
+
 a {
   transition: color 0.2s ease;
 }

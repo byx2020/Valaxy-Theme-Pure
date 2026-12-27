@@ -197,6 +197,8 @@ onBeforeUnmount(() => {
 .pure-post-title {
   margin: 1.5rem 0 0.5rem;
   color: hsl(var(--pure-foreground));
+  /* 文章标题位于 .markdown-body 之外，显式声明与正文一致的字体，避免移动端浏览器用默认标题字体覆盖继承 */
+  font-family: var(--va-font-family-base);
   font-size: 1.5rem;
   font-weight: 500;
   line-height: 2rem;
