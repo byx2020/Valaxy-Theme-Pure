@@ -6,7 +6,7 @@ import { computed, onBeforeUnmount, onMounted, ref, toRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { usePurePostLanguage, useThemeConfig } from '../composables'
-import { getTagUrl, readingMinutes, resolveHeroImage, toText } from '../utils'
+import { formatPureReadingTime, formatPureWordCount, getTagUrl, readingMinutes, resolveHeroImage, toText } from '../utils'
 import { formatPureDate, resolvePurePostDateMeta, resolvePureUpdatedDateText } from '../utils/date'
 
 const props = defineProps<{
@@ -43,6 +43,8 @@ const showPageInfo = computed(() => {
   return Boolean(siteConfig.value.comment?.enable) && props.frontmatter.comment !== false && !draft
 })
 const minutes = computed(() => readingMinutes(props.frontmatter))
+const readingTimeText = computed(() => formatPureReadingTime(minutes.value))
+const wordCountText = computed(() => formatPureWordCount(props.frontmatter.wordCount))
 const { languageText, showLanguage } = usePurePostLanguage(computed(() => props.frontmatter.language))
 const tags = computed(() => {
   const value = props.frontmatter.tags
@@ -99,7 +101,7 @@ onBeforeUnmount(() => {
 
     <div class="pure-post-meta">
       <span class="pure-post-meta-item">
-        <span class="i-ri-calendar-line" aria-hidden="true" />
+        <span :class="dateMeta.kind === 'edited' ? 'i-ri-edit-line' : 'i-ri-calendar-line'" aria-hidden="true" />
         <button
           v-if="dateMeta.togglable"
           type="button"
@@ -116,9 +118,13 @@ onBeforeUnmount(() => {
           <time :datetime="dateDatetime">{{ dateMeta.text }}</time>
         </template>
       </span>
-      <span v-if="minutes" class="pure-post-meta-item">
+      <span v-if="wordCountText" class="pure-post-meta-item">
+        <span class="i-ri-file-word-line" aria-hidden="true" />
+        {{ wordCountText }}
+      </span>
+      <span v-if="readingTimeText" class="pure-post-meta-item">
         <span class="i-ri-time-line" aria-hidden="true" />
-        {{ minutes }} min
+        {{ readingTimeText }}
       </span>
       <span v-if="showLanguage" class="pure-post-meta-item">
         <span class="i-ri-earth-line" aria-hidden="true" />

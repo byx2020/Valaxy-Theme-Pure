@@ -5,7 +5,7 @@ import { useLocaleTitle } from 'valaxy'
 import { computed, toRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { usePurePostLanguage } from '../composables'
-import { getTagUrl, readingMinutes, resolveHeroImage, resolvePostUrl } from '../utils'
+import { formatPureReadingTime, formatPureWordCount, getTagUrl, readingMinutes, resolveHeroImage, resolvePostUrl } from '../utils'
 import { usePureDate } from '../utils/date'
 
 const props = withDefaults(defineProps<{
@@ -25,6 +25,8 @@ const dateText = usePureDate(props.post.updated || props.post.date)
 const to = computed(() => resolvePostUrl(props.post))
 const cover = computed(() => props.detailed ? resolveHeroImage(props.post) : '')
 const minutes = computed(() => readingMinutes(props.post))
+const readingTimeText = computed(() => formatPureReadingTime(minutes.value))
+const wordCountText = computed(() => formatPureWordCount(props.post.wordCount))
 const { languageText, showLanguage } = usePurePostLanguage(computed(() => props.post.language))
 const tags = computed(() => Array.isArray(props.post.tags) ? props.post.tags : props.post.tags ? [props.post.tags] : [])
 const cardStyle = computed(() => {
@@ -94,10 +96,14 @@ const cardStyle = computed(() => {
           <p v-if="post.description" class="pure-preview-desc">
             {{ post.description }}
           </p>
-          <div v-if="minutes || showLanguage" class="pure-preview-meta">
-            <span v-if="minutes" class="pure-preview-meta-item">
+          <div v-if="wordCountText || readingTimeText || showLanguage" class="pure-preview-meta">
+            <span v-if="wordCountText" class="pure-preview-meta-item">
+              <span class="i-ri-file-word-line" aria-hidden="true" />
+              {{ wordCountText }}
+            </span>
+            <span v-if="readingTimeText" class="pure-preview-meta-item">
               <span class="i-ri-time-line" aria-hidden="true" />
-              {{ minutes }} min
+              {{ readingTimeText }}
             </span>
             <span v-if="showLanguage" class="pure-preview-meta-item">
               <span class="i-ri-earth-line" aria-hidden="true" />
