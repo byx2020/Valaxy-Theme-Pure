@@ -157,10 +157,10 @@ export default defineConfig({})
 ## 从 0.1.x 升级
 
 ```bash
-pnpm add valaxy-theme-pure@^0.2.5
+pnpm add valaxy-theme-pure@^0.2.6
 ```
 
-0.2.0 保持对 `valaxy.config.ts` 中 `themeConfig` 的兼容，推荐把主题配置迁移到根目录的 `theme.config.ts` 并使用 `defineThemeConfig`。站点 `vite.config.ts` 中手写的分页与标签路由注入代码可以删除，由主题默认接管；保留的自定义 `includedRoutes` 会覆盖主题默认值，不会被静默替换。0.2.1 修正了自定义主色在 `--va-c-*` / `--pure-c-*` 与正文链接上的生效范围、SSG 路由优先级、标签编码、社交空数组语义与版权分享去重；0.2.2 为首页首个项目图与文章列表首张封面启用 `loading="eager"` 与 `fetchpriority="high"` 优先加载，其余图片保持懒加载；0.2.3 新增 `home.avatarAnimated` 可选动态头像：`avatar` 作为首帧海报随 HTML 立即显示，动态图在页面加载完成后的空闲时段低优先级加载，解码完成后淡入并循环播放，弱网、减少动态效果与加载失败时保持静态首帧；0.2.4 新增首页语录可选重访刷新（`home.quote.refresh`）：返回或重新进入首页时优先换一条不同于上次的语录，开启后会话内缓存语录列表不再重复请求，未开启时行为与之前一致；0.2.5 统一全站字体栈：标题与正文均使用 `--va-font-family-base`（中文字体前置于 Roboto 等拉丁字体），并让 `--va-font-sans` 指向同一栈，修复手机端文章页与关于页标题显示楷体、正文黑体的不一致；`PurePostTitle`、页面标题与 Markdown 标题显式声明该字体，避免被移动浏览器默认标题字体覆盖。新增配置字段、升级行为与回退规则见[常见问题](https://docs.byx2020.com/pure/guide/faq)。
+0.2.0 保持对 `valaxy.config.ts` 中 `themeConfig` 的兼容，推荐把主题配置迁移到根目录的 `theme.config.ts` 并使用 `defineThemeConfig`。站点 `vite.config.ts` 中手写的分页与标签路由注入代码可以删除，由主题默认接管；保留的自定义 `includedRoutes` 会覆盖主题默认值，不会被静默替换。0.2.1 修正了自定义主色在 `--va-c-*` / `--pure-c-*` 与正文链接上的生效范围、SSG 路由优先级、标签编码、社交空数组语义与版权分享去重；0.2.2 为首页首个项目图与文章列表首张封面启用 `loading="eager"` 与 `fetchpriority="high"` 优先加载，其余图片保持懒加载；0.2.3 新增 `home.avatarAnimated` 可选动态头像：`avatar` 作为首帧海报随 HTML 立即显示，动态图在页面加载完成后的空闲时段低优先级加载，解码完成后淡入并循环播放，弱网、减少动态效果与加载失败时保持静态首帧；0.2.4 新增首页语录可选重访刷新（`home.quote.refresh`）：返回或重新进入首页时优先换一条不同于上次的语录，开启后会话内缓存语录列表不再重复请求，未开启时行为与之前一致；0.2.6 调整默认字体策略为系统字体优先：`--va-font-family-base` 将 `-apple-system`、`BlinkMacSystemFont`、`Segoe UI`、`Roboto`、`Helvetica Neue`、`Arial` 等系统字体置于中文黑体托底之前，不再默认强制黑体；系统字体（如手机楷体）能显示的字优先使用系统字体，仅缺字时逐字回退到 `PingFang SC` / `Microsoft YaHei` / `Noto Sans CJK SC` 等黑体类字体，检测由浏览器按字符完成（无 Web Font、无 JS 探测）；如需强制字体可覆盖 `--va-font-family-base`。0.2.5 统一全站字体栈：标题与正文均使用 `--va-font-family-base`（中文字体前置于 Roboto 等拉丁字体），并让 `--va-font-sans` 指向同一栈，修复手机端文章页与关于页标题显示楷体、正文黑体的不一致；`PurePostTitle`、页面标题与 Markdown 标题显式声明该字体，避免被移动浏览器默认标题字体覆盖。新增配置字段、升级行为与回退规则见[常见问题](https://docs.byx2020.com/pure/guide/faq)。
 
 ## 本地开发
 
