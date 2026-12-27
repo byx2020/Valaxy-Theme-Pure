@@ -74,6 +74,8 @@ export default defineThemeConfig({
     backTo: '/posts',
     copyright: true,
     share: ['weibo', 'x', 'bluesky'],
+    // 全站文章正文首行缩进（默认关闭；单篇可用 frontmatter.firstLineIndent 覆盖）
+    // firstLineIndent: true,
   },
 
   features: {

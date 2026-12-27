@@ -162,6 +162,13 @@ export interface PurePostConfig {
   copyright: boolean
   /** 版权框分享平台列表，默认 `['weibo', 'x', 'bluesky']`；留空数组仅保留复制链接与二维码 */
   share: PureSharePlatform[]
+  /**
+   * 文章正文首行缩进总开关，默认 `false`（保持原有排版不变）。
+   * 开启后对每段正文与引用块段落缩进两个字符（`2em`），并移除段首已有的空格/制表符等空白；
+   * 单篇文章可用 frontmatter `firstLineIndent` 单独覆盖（`false` 关闭且不清理段首空格，`true` 在全站关闭时也强制开启）。
+   * 列表项、提示/自定义容器、脚注、表格内的段落与等宽代码区域不受影响。
+   */
+  firstLineIndent: boolean
 }
 
 export interface PureFeaturesConfig {

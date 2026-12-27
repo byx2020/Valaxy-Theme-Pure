@@ -6,6 +6,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { useThemeConfig } from '../composables'
+import { resolveFirstLineIndent } from '../utils'
 
 const props = defineProps<{
   frontmatter: Post
@@ -32,6 +33,8 @@ const backTo = computed(() => {
   return path.value.startsWith('/terms') ? '/terms' : '/'
 })
 const showToc = computed(() => themeConfig.value.toc?.enable !== false && props.frontmatter.toc !== false)
+// 单篇 frontmatter.firstLineIndent 优先于全站 themeConfig.post.firstLineIndent
+const firstLineIndent = computed(() => resolveFirstLineIndent(themeConfig.value.post?.firstLineIndent, post.value.firstLineIndent))
 </script>
 
 <template>
@@ -52,7 +55,7 @@ const showToc = computed(() => themeConfig.value.toc?.enable !== false && props.
         </ClientOnly>
 
         <div class="markdown-body pure-markdown">
-          <ValaxyMd :frontmatter="frontmatter">
+          <ValaxyMd :frontmatter="frontmatter" :class="{ 'pure-first-line-indent': firstLineIndent }">
             <slot name="main-content-md" />
             <slot />
           </ValaxyMd>
@@ -91,7 +94,7 @@ const showToc = computed(() => themeConfig.value.toc?.enable !== false && props.
     </h1>
 
     <div class="markdown-body pure-markdown">
-      <ValaxyMd :frontmatter="frontmatter">
+      <ValaxyMd :frontmatter="frontmatter" :class="{ 'pure-first-line-indent': firstLineIndent }">
         <slot name="main-content-md" />
         <slot />
       </ValaxyMd>

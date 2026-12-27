@@ -28,6 +28,17 @@ html.dark {
   }
 }
 
+/* 文章首行缩进（themeConfig.post.firstLineIndent 或单篇 frontmatter.firstLineIndent 控制）：
+ * 由 ValaxyMain 在有效开关为真时给正文根节点追加 `pure-first-line-indent` 类；
+ * 只缩进正文顶层段落与引用块内段落，与构建期清理段首空白的范围一致（列表项、提示容器、脚注、表格除外）；
+ * `2em` 等于当前字号下两个汉字宽度。 */
+.markdown-body.pure-first-line-indent {
+  > p,
+  > blockquote p {
+    text-indent: 2em;
+  }
+}
+
 .markdown-body {
   h1,
   h2,

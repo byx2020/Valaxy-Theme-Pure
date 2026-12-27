@@ -1,5 +1,6 @@
 export * from './color'
 export * from './date'
+export * from './firstLineIndent'
 export * from './font'
 export * from './post'
 export * from './quote'

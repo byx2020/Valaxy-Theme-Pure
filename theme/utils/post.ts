@@ -15,6 +15,11 @@ export interface PurePostExtra {
   hideOnPageTypes?: PureHideOnPageTypes
   /** 非文章页顶部返回按钮指向；文章页返回目标由 `themeConfig.post.backTo` 控制 */
   back?: string
+  /**
+   * 单篇文章首行缩进开关，优先级高于 `themeConfig.post.firstLineIndent`。
+   * 显式 false 时不做缩进也不清理段首空格；显式 true 时即使全站关闭也会启用。
+   */
+  firstLineIndent?: boolean
 }
 
 /**

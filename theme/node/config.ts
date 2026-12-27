@@ -46,6 +46,7 @@ export const defaultThemeConfig: ThemeConfig = {
     backTo: '/posts',
     copyright: true,
     share: ['weibo', 'x', 'bluesky'],
+    firstLineIndent: false,
   },
 
   features: {

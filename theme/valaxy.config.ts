@@ -1,6 +1,7 @@
 import type { ThemeConfig } from './types'
 import { defineTheme } from 'valaxy'
 import { createPureIncludedRoutes, defaultThemeConfig, generateSafelist, setPureSsgIncludedRoutes, themePlugin } from './node'
+import { pureFirstLineIndentPlugin } from './node/markdown'
 
 export default defineTheme<ThemeConfig>((options) => {
   const themeConfig = (options.config.themeConfig || defaultThemeConfig) as ThemeConfig
@@ -20,6 +21,13 @@ export default defineTheme<ThemeConfig>((options) => {
 
   return {
     themeConfig: defaultThemeConfig,
+    markdown: {
+      // 首行缩进在 Markdown 构建阶段按「全站默认 + 单篇 frontmatter」决定是否清理段首空白；
+      // 视觉缩进由 ValaxyMain 添加 `pure-first-line-indent` 类后交给 `styles/markdown.scss`。
+      markdownSetup(md) {
+        pureFirstLineIndentPlugin(md, { enabled: themeConfig.post?.firstLineIndent === true })
+      },
+    },
     vite: {
       plugins: [themePlugin(options)],
     },
