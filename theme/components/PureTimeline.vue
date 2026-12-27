@@ -1,9 +1,23 @@
 <script lang="ts" setup>
 import type { PureTimelineEvent } from '../types'
+import { useSiteConfig } from 'valaxy'
+import { useThemeConfig } from '../composables'
+import { formatPureDate } from '../utils/date'
 
 defineProps<{
   events: PureTimelineEvent[]
 }>()
+
+const siteConfig = useSiteConfig()
+const themeConfig = useThemeConfig()
+
+function formatEventDate(date: string) {
+  return formatPureDate(
+    date,
+    siteConfig.value.timezone || 'Asia/Shanghai',
+    themeConfig.value.dateFormat,
+  )
+}
 </script>
 
 <template>
@@ -21,7 +35,7 @@ defineProps<{
           aria-hidden="true"
         />
         <div class="pure-timeline-body">
-          <samp class="pure-timeline-date">{{ event.date }}</samp>
+          <samp class="pure-timeline-date">{{ formatEventDate(event.date) }}</samp>
           <div class="pure-timeline-content" v-html="event.content" />
         </div>
       </li>

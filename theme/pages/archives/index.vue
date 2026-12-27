@@ -15,8 +15,8 @@ usePageTitle(() => t('pure.pages.archives'))
 const groups = computed(() => {
   const map = new Map<string, PurePost[]>()
   for (const post of posts.value as PurePost[]) {
-    const text = formatPureDate(post.updated || post.date, siteConfig.value.timezone || 'Asia/Shanghai')
-    const year = text.slice(0, 4)
+    // 年份分组与展示格式解耦：即使用户把日期格式配成非“年在前”的写法，也始终按真实年份归档
+    const year = formatPureDate(post.updated || post.date, siteConfig.value.timezone || 'Asia/Shanghai', 'yyyy')
     if (!year)
       continue
     if (!map.has(year))

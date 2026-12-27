@@ -5,8 +5,9 @@ import { useLocaleTitle, useSiteConfig } from 'valaxy'
 import { computed, onBeforeUnmount, onMounted, ref, toRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
+import { useThemeConfig } from '../composables'
 import { getTagUrl, readingMinutes, resolveHeroImage, toText } from '../utils'
-import { formatPureDate } from '../utils/date'
+import { formatPureDate, resolvePureUpdatedDateText } from '../utils/date'
 
 const props = defineProps<{
   frontmatter: PurePost
@@ -18,8 +19,12 @@ const { t } = useI18n()
 const title = useLocaleTitle(toRef(props, 'frontmatter'))
 const cover = computed(() => resolveHeroImage({ ...props.frontmatter, path: route.path }))
 const timezone = computed(() => siteConfig.value.timezone || 'Asia/Shanghai')
-const dateText = computed(() => formatPureDate(props.frontmatter.date, timezone.value))
-const updatedText = computed(() => formatPureDate(props.frontmatter.updated, timezone.value))
+const themeConfig = useThemeConfig()
+const dateText = computed(() => formatPureDate(props.frontmatter.date, timezone.value, themeConfig.value.dateFormat))
+const updatedText = computed(() => resolvePureUpdatedDateText(
+  dateText.value,
+  formatPureDate(props.frontmatter.updated, timezone.value, themeConfig.value.dateFormat),
+))
 const showPageInfo = computed(() => {
   const draft = (props.frontmatter as { draft?: boolean }).draft
   return Boolean(siteConfig.value.comment?.enable) && props.frontmatter.comment !== false && !draft

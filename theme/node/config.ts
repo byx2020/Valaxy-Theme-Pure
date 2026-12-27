@@ -1,9 +1,13 @@
 import type { ThemeConfig, ThemeUserConfig } from '../types'
+import { PURE_DEFAULT_DATE_FORMAT } from '../utils/dateFormat'
 
 /**
  * Default Config
  */
 export const defaultThemeConfig: ThemeConfig = {
+  // 全站日期默认格式：yyyy年MM月dd日（可通过站点 theme.config.ts 的 dateFormat 覆盖）
+  dateFormat: PURE_DEFAULT_DATE_FORMAT,
+
   valaxyDarkOptions: {
     circleTransition: true,
   },

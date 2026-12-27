@@ -10,6 +10,9 @@ export default defineThemeConfig({
   // 留空或删除此项时回退内置「系统字体优先」栈，代码块等宽字体不受影响。
   // font: 'PingFang SC',
 
+  // 全站日期格式（默认 yyyy年MM月dd日；占位符：yyyy 年、MM 月、dd 日）
+  // dateFormat: 'yyyy/MM/dd',
+
   colors: {
     primary: '#9200D1',
   },

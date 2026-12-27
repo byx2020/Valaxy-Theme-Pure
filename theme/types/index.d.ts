@@ -224,6 +224,21 @@ export interface ThemeConfig extends DefaultTheme.Config {
    */
   font?: PureFontOption
 
+  /**
+   * 全站日期展示格式，支持以下占位符（区分大小写）：
+   * - `yyyy`：四位年份，如 `2026`
+   * - `MM`：两位月份，如 `05`
+   * - `dd`：两位日期，如 `03`
+   * 其余字符按原样保留；默认 `yyyy年MM月dd日`，可改为 `yyyy/MM/dd`、`yyyy-MM-dd` 等。
+   * 未配置、留空或格式中不含任何占位符时自动回退默认格式。
+   * 作用于文章列表、文章页发布/更新日期、版权框日期与时间线日期；
+   * 不影响正文里手写的日期、评论系统的相对/绝对时间以及过期提示的相对时间。
+   * @example 'yyyy年MM月dd日'
+   * @example 'yyyy/MM/dd'
+   * @example 'yyyy-MM-dd'
+   */
+  dateFormat?: string
+
   /** 主题配色（亮/暗主色与主色前景色）；字段均可省略，未配置项使用默认值 */
   colors: Partial<PureColorConfig>
 
