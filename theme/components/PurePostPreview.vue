@@ -6,7 +6,7 @@ import { computed, toRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { usePurePostLanguage } from '../composables'
 import { formatPureReadingTime, formatPureWordCount, getTagUrl, readingMinutes, resolveHeroImage, resolvePostUrl } from '../utils'
-import { usePureDate } from '../utils/date'
+import { resolvePurePostDateMeta, resolvePureUpdatedDateText, usePureDate } from '../utils/date'
 
 const props = withDefaults(defineProps<{
   post: PurePost
@@ -21,7 +21,16 @@ const props = withDefaults(defineProps<{
 const { t } = useI18n()
 const title = useLocaleTitle(toRef(props, 'post'))
 
+// 精简列表保持原有「更新日期优先」的日期展示；详细卡片将日期并入标题下方的元信息行
 const dateText = usePureDate(props.post.updated || props.post.date)
+const publishedDateText = usePureDate(props.post.date)
+const updatedDateText = usePureDate(props.post.updated)
+const dateMeta = computed(() => resolvePurePostDateMeta(
+  publishedDateText.value,
+  resolvePureUpdatedDateText(publishedDateText.value, updatedDateText.value),
+))
+const dateLabel = computed(() => dateMeta.value.kind === 'edited' ? t('pure.posts.updated') : t('pure.posts.published'))
+const dateDatetime = computed(() => String((dateMeta.value.kind === 'edited' ? props.post.updated : props.post.date) || ''))
 const to = computed(() => resolvePostUrl(props.post))
 const cover = computed(() => props.detailed ? resolveHeroImage(props.post) : '')
 const minutes = computed(() => readingMinutes(props.post))
@@ -58,7 +67,7 @@ const cardStyle = computed(() => {
       decoding="async"
     >
     <div class="pure-preview-inner">
-      <time class="pure-preview-date" :datetime="String(post.date || '')">
+      <time v-if="!detailed" class="pure-preview-date" :datetime="String(post.date || '')">
         {{ dateText }}
       </time>
 
@@ -96,7 +105,12 @@ const cardStyle = computed(() => {
           <p v-if="post.description" class="pure-preview-desc">
             {{ post.description }}
           </p>
-          <div v-if="wordCountText || readingTimeText || showLanguage" class="pure-preview-meta">
+          <div v-if="dateMeta.text || wordCountText || readingTimeText || showLanguage" class="pure-preview-meta">
+            <span v-if="dateMeta.text" class="pure-preview-meta-item">
+              <span :class="dateMeta.kind === 'edited' ? 'i-ri-calendar-2-line' : 'i-ri-calendar-line'" aria-hidden="true" />
+              <span>{{ dateLabel }}</span>
+              <time :datetime="dateDatetime">{{ dateMeta.text }}</time>
+            </span>
             <span v-if="wordCountText" class="pure-preview-meta-item">
               <span class="i-ri-file-word-line" aria-hidden="true" />
               {{ wordCountText }}
@@ -272,19 +286,24 @@ const cardStyle = computed(() => {
 
 .pure-preview-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.25rem 1rem;
   padding: 0.5rem 0;
   color: hsl(var(--pure-muted-foreground));
-  font-size: 0.875rem;
-  font-style: italic;
-  line-height: 1rem;
+  font-size: 0.75rem;
+  line-height: 1.5rem;
 }
 
 .pure-preview-meta-item {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
+  white-space: nowrap;
+}
+
+.pure-preview-meta-item > [class^='i-ri-'] {
+  font-size: 1.125rem;
 }
 
 .pure-preview-tags {

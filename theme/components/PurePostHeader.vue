@@ -25,10 +25,10 @@ const updatedText = computed(() => resolvePureUpdatedDateText(
   dateText.value,
   formatPureDate(props.frontmatter.updated, timezone.value, themeConfig.value.dateFormat),
 ))
-// 存在独立的编辑日期时默认展示编辑日期；点击日期可在编辑日期与发布日期之间来回切换
+// 存在独立的更新日期时默认展示更新日期；点击日期可在更新日期与发布日期之间来回切换
 const showPublishedDate = ref(false)
 const dateMeta = computed(() => resolvePurePostDateMeta(dateText.value, updatedText.value, showPublishedDate.value))
-const dateLabel = computed(() => dateMeta.value.kind === 'edited' ? t('pure.posts.edited') : t('pure.posts.published'))
+const dateLabel = computed(() => dateMeta.value.kind === 'edited' ? t('pure.posts.updated') : t('pure.posts.published'))
 const dateToggleHint = computed(() => dateMeta.value.kind === 'edited' ? t('pure.posts.showPublishedDate') : t('pure.posts.showEditedDate'))
 const dateDatetime = computed(() => {
   const raw = dateMeta.value.kind === 'edited' ? props.frontmatter.updated : props.frontmatter.date
@@ -101,7 +101,7 @@ onBeforeUnmount(() => {
 
     <div class="pure-post-meta">
       <span class="pure-post-meta-item">
-        <span :class="dateMeta.kind === 'edited' ? 'i-ri-edit-line' : 'i-ri-calendar-line'" aria-hidden="true" />
+        <span :class="dateMeta.kind === 'edited' ? 'i-ri-calendar-2-line' : 'i-ri-calendar-line'" aria-hidden="true" />
         <button
           v-if="dateMeta.togglable"
           type="button"
