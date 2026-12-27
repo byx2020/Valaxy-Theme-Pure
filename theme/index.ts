@@ -2,6 +2,7 @@ export { defineThemeConfig } from './node'
 export type {
   NavItem,
   PureColorConfig,
+  PureCommentsConfig,
   PureFeaturesConfig,
   PureFontOption,
   PureFooterBeian,

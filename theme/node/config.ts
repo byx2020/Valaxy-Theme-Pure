@@ -53,6 +53,11 @@ export const defaultThemeConfig: ThemeConfig = {
     firstLineIndent: false,
   },
 
+  comments: {
+    // Waline 评论时间默认跟随全站 dateFormat（仅处理 8 天以上的绝对日期，近 8 天保持相对时间）
+    walineDateFormat: 'theme',
+  },
+
   features: {
     pageInfo: true,
     backToTop: true,

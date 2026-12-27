@@ -73,3 +73,36 @@ export function resolvePurePostDateMeta(
     return { kind: 'published', text: dateText, togglable: true }
   return { kind: 'edited', text: updatedText, togglable: true }
 }
+
+/** Waline 在评论超过 8 天后输出的绝对日期格式：YYYY-MM-DD */
+const PURE_WALINE_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
+
+/**
+ * 解析 Waline 评论时间格式配置：
+ * - `false`：关闭格式化，保持 Waline 原生 `YYYY-MM-DD`
+ * - `'theme'` / 未配置 / 留空：跟随主题 `dateFormat`
+ * - 其他字符串：使用该自定义格式（非法格式回退主题默认日期格式）
+ */
+export function resolvePureWalineDateFormat(option: unknown, themeDateFormat?: unknown): string | false {
+  if (option === false)
+    return false
+  const value = typeof option === 'string' ? option.trim() : ''
+  if (!value || value === 'theme')
+    return resolvePureDateFormat(themeDateFormat)
+  return resolvePureDateFormat(value)
+}
+
+/**
+ * 将 Waline 评论时间文本转换为配置的日期格式。
+ * 仅处理 8 天以上的绝对日期（如 `2026-10-14`）；近 8 天的相对时间（如 `3 天`）与空值原样返回，
+ * 避免误改 Waline 自身动态更新的相对时间文案。
+ */
+export function formatPureWalineTimeText(text: string, option: unknown, themeDateFormat?: unknown): string {
+  const value = text.trim()
+  if (!PURE_WALINE_DATE_PATTERN.test(value))
+    return text
+  const format = resolvePureWalineDateFormat(option, themeDateFormat)
+  if (!format)
+    return text
+  return formatPureDateString(value, format)
+}

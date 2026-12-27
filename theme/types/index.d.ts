@@ -171,6 +171,17 @@ export interface PurePostConfig {
   firstLineIndent: boolean
 }
 
+export interface PureCommentsConfig {
+  /**
+   * Waline 评论时间显示格式（仅处理 Waline 渲染出的 `YYYY-MM-DD` 绝对日期，8 天内的相对时间仍由 Waline 控制）：
+   * - `'theme'`（默认）：跟随 `themeConfig.dateFormat`（如默认 `yyyy年MM月dd日`）
+   * - 自定义格式字符串（如 `'yyyy/MM/dd'`、`'yyyy-MM-dd'`）：按该格式显示评论日期
+   * - `false`：关闭处理，保持 Waline 原生 `YYYY-MM-DD`
+   * 未配置或留空时回退 `'theme'`；不影响评论提交、回复、点赞等其他功能。
+   */
+  walineDateFormat: 'theme' | false | (string & {})
+}
+
 export interface PureFeaturesConfig {
   /** 是否在文章头部自动显示浏览/评论信息栏，默认 `true` */
   pageInfo: boolean
@@ -232,7 +243,8 @@ export interface ThemeConfig extends DefaultTheme.Config {
    * 其余字符按原样保留；默认 `yyyy年MM月dd日`，可改为 `yyyy/MM/dd`、`yyyy-MM-dd` 等。
    * 未配置、留空或格式中不含任何占位符时自动回退默认格式。
    * 作用于文章列表、文章页发布/更新日期、版权框日期与时间线日期；
-   * 不影响正文里手写的日期、评论系统的相对/绝对时间以及过期提示的相对时间。
+   * 评论系统（Waline）的绝对日期格式另由 `comments.walineDateFormat` 控制，可设为 `'theme'` 跟随本项；
+   * 不影响正文里手写的日期、评论系统的相对时间以及过期提示的相对时间。
    * @example 'yyyy年MM月dd日'
    * @example 'yyyy/MM/dd'
    * @example 'yyyy-MM-dd'
@@ -282,6 +294,8 @@ export interface ThemeConfig extends DefaultTheme.Config {
   toc?: Partial<PureTocConfig>
   /** 文章页行为：返回按钮、版权框与分享平台 */
   post?: Partial<PurePostConfig>
+  /** 评论相关配置（Waline 评论时间格式等） */
+  comments?: Partial<PureCommentsConfig>
   /** 界面模块开关：页面信息栏、返回顶部、渐变光晕 */
   features?: Partial<PureFeaturesConfig>
   /** SSG 动态路由自动注入 */

@@ -81,6 +81,11 @@ export default defineThemeConfig({
     // firstLineIndent: true,
   },
 
+  // Waline 评论时间格式：默认 'theme' 跟随 dateFormat；可填 'yyyy/MM/dd' 等格式，false 关闭
+  // comments: {
+  //   walineDateFormat: 'theme',
+  // },
+
   features: {
     pageInfo: true,
     backToTop: true,
