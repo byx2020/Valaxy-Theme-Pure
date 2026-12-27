@@ -4,6 +4,7 @@ import type { PurePost } from '../utils'
 import { useLocaleTitle } from 'valaxy'
 import { computed, toRef } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { usePurePostLanguage } from '../composables'
 import { getTagUrl, readingMinutes, resolveHeroImage, resolvePostUrl } from '../utils'
 import { usePureDate } from '../utils/date'
 
@@ -24,6 +25,7 @@ const dateText = usePureDate(props.post.updated || props.post.date)
 const to = computed(() => resolvePostUrl(props.post))
 const cover = computed(() => props.detailed ? resolveHeroImage(props.post) : '')
 const minutes = computed(() => readingMinutes(props.post))
+const { languageText, showLanguage } = usePurePostLanguage(computed(() => props.post.language))
 const tags = computed(() => Array.isArray(props.post.tags) ? props.post.tags : props.post.tags ? [props.post.tags] : [])
 const cardStyle = computed(() => {
   if (!props.detailed || !props.post.heroImage?.color)
@@ -92,14 +94,14 @@ const cardStyle = computed(() => {
           <p v-if="post.description" class="pure-preview-desc">
             {{ post.description }}
           </p>
-          <div v-if="minutes || post.language" class="pure-preview-meta">
+          <div v-if="minutes || showLanguage" class="pure-preview-meta">
             <span v-if="minutes" class="pure-preview-meta-item">
               <span class="i-ri-time-line" aria-hidden="true" />
               {{ minutes }} min
             </span>
-            <span v-if="post.language" class="pure-preview-meta-item">
+            <span v-if="showLanguage" class="pure-preview-meta-item">
               <span class="i-ri-earth-line" aria-hidden="true" />
-              {{ post.language }}
+              {{ languageText }}
             </span>
           </div>
           <ul v-if="tags.length" class="pure-preview-tags" :aria-label="t('pure.posts.tags')">

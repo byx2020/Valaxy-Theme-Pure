@@ -5,7 +5,7 @@ import { useLocaleTitle, useSiteConfig } from 'valaxy'
 import { computed, onBeforeUnmount, onMounted, ref, toRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
-import { useThemeConfig } from '../composables'
+import { usePurePostLanguage, useThemeConfig } from '../composables'
 import { getTagUrl, readingMinutes, resolveHeroImage, toText } from '../utils'
 import { formatPureDate, resolvePurePostDateMeta, resolvePureUpdatedDateText } from '../utils/date'
 
@@ -43,6 +43,7 @@ const showPageInfo = computed(() => {
   return Boolean(siteConfig.value.comment?.enable) && props.frontmatter.comment !== false && !draft
 })
 const minutes = computed(() => readingMinutes(props.frontmatter))
+const { languageText, showLanguage } = usePurePostLanguage(computed(() => props.frontmatter.language))
 const tags = computed(() => {
   const value = props.frontmatter.tags
   return Array.isArray(value) ? value : value ? [value] : []
@@ -119,9 +120,9 @@ onBeforeUnmount(() => {
         <span class="i-ri-time-line" aria-hidden="true" />
         {{ minutes }} min
       </span>
-      <span v-if="frontmatter.language" class="pure-post-meta-item">
+      <span v-if="showLanguage" class="pure-post-meta-item">
         <span class="i-ri-earth-line" aria-hidden="true" />
-        {{ frontmatter.language }}
+        {{ languageText }}
       </span>
       <span v-if="tags.length" class="pure-post-meta-item pure-post-tags">
         <span class="i-ri-hashtag" aria-hidden="true" />
