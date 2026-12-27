@@ -33,7 +33,10 @@ pure:
     postsPageTitle: 文章 - 第 {page} 页
     pinned: 置顶
     published: 发布于
-    updated: 更新于
+    updated: 编辑于
+    edited: 编辑于
+    showPublishedDate: 点击切换为发布日期
+    showEditedDate: 点击切换为编辑日期
     previous: 上一篇
     next: 下一篇
     navAria: 文章导航

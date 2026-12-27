@@ -47,3 +47,29 @@ export function formatPureDateString(isoDate: string, format?: unknown): string 
 export function resolvePureUpdatedDateText(dateText: string, updatedText: string): string {
   return updatedText && updatedText !== dateText ? updatedText : ''
 }
+
+/**
+ * 文章页日期展示状态：
+ * - 文章没有独立的编辑日期（未设置 updated 或与发布日期同一天）时，固定展示发布日期且不可切换；
+ * - 存在编辑日期时默认展示编辑日期，点击后切换为发布日期（`showPublished = true`），再次点击切回。
+ */
+export interface PurePostDateMeta {
+  /** 当前展示的是发布日期还是编辑日期 */
+  kind: 'published' | 'edited'
+  /** 当前应展示的日期文案 */
+  text: string
+  /** 是否允许点击切换（存在有效编辑日期时为 true） */
+  togglable: boolean
+}
+
+export function resolvePurePostDateMeta(
+  dateText: string,
+  updatedText: string,
+  showPublished = false,
+): PurePostDateMeta {
+  if (!updatedText)
+    return { kind: 'published', text: dateText, togglable: false }
+  if (showPublished && dateText)
+    return { kind: 'published', text: dateText, togglable: true }
+  return { kind: 'edited', text: updatedText, togglable: true }
+}

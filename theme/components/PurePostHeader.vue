@@ -7,7 +7,7 @@ import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { useThemeConfig } from '../composables'
 import { getTagUrl, readingMinutes, resolveHeroImage, toText } from '../utils'
-import { formatPureDate, resolvePureUpdatedDateText } from '../utils/date'
+import { formatPureDate, resolvePurePostDateMeta, resolvePureUpdatedDateText } from '../utils/date'
 
 const props = defineProps<{
   frontmatter: PurePost
@@ -25,6 +25,19 @@ const updatedText = computed(() => resolvePureUpdatedDateText(
   dateText.value,
   formatPureDate(props.frontmatter.updated, timezone.value, themeConfig.value.dateFormat),
 ))
+// 存在独立的编辑日期时默认展示编辑日期；点击日期可在编辑日期与发布日期之间来回切换
+const showPublishedDate = ref(false)
+const dateMeta = computed(() => resolvePurePostDateMeta(dateText.value, updatedText.value, showPublishedDate.value))
+const dateLabel = computed(() => dateMeta.value.kind === 'edited' ? t('pure.posts.edited') : t('pure.posts.published'))
+const dateToggleHint = computed(() => dateMeta.value.kind === 'edited' ? t('pure.posts.showPublishedDate') : t('pure.posts.showEditedDate'))
+const dateDatetime = computed(() => {
+  const raw = dateMeta.value.kind === 'edited' ? props.frontmatter.updated : props.frontmatter.date
+  return String(raw || '')
+})
+function toggleDate() {
+  if (dateMeta.value.togglable)
+    showPublishedDate.value = !showPublishedDate.value
+}
 const showPageInfo = computed(() => {
   const draft = (props.frontmatter as { draft?: boolean }).draft
   return Boolean(siteConfig.value.comment?.enable) && props.frontmatter.comment !== false && !draft
@@ -86,13 +99,21 @@ onBeforeUnmount(() => {
     <div class="pure-post-meta">
       <span class="pure-post-meta-item">
         <span class="i-ri-calendar-line" aria-hidden="true" />
-        <span>{{ t('pure.posts.published') }}</span>
-        <time :datetime="String(frontmatter.date || '')">{{ dateText }}</time>
-      </span>
-      <span v-if="updatedText" class="pure-post-meta-item">
-        <span aria-hidden="true">/</span>
-        <span>{{ t('pure.posts.updated') }}</span>
-        <time :datetime="String(frontmatter.updated || '')">{{ updatedText }}</time>
+        <button
+          v-if="dateMeta.togglable"
+          type="button"
+          class="pure-post-date-toggle"
+          :title="dateToggleHint"
+          :aria-label="`${dateLabel} ${dateMeta.text}，${dateToggleHint}`"
+          @click="toggleDate"
+        >
+          <span>{{ dateLabel }}</span>
+          <time :datetime="dateDatetime">{{ dateMeta.text }}</time>
+        </button>
+        <template v-else>
+          <span>{{ dateLabel }}</span>
+          <time :datetime="dateDatetime">{{ dateMeta.text }}</time>
+        </template>
       </span>
       <span v-if="minutes" class="pure-post-meta-item">
         <span class="i-ri-time-line" aria-hidden="true" />
@@ -182,6 +203,29 @@ onBeforeUnmount(() => {
 
 .pure-post-meta-item > [class^='i-ri-'] {
   font-size: 1.125rem;
+}
+
+.pure-post-date-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+.pure-post-date-toggle:hover {
+  color: hsl(var(--pure-primary));
+}
+
+.pure-post-date-toggle:focus-visible {
+  outline: 2px solid hsl(var(--pure-primary));
+  outline-offset: 2px;
 }
 
 .pure-post-tags {

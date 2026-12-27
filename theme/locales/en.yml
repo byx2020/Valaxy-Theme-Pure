@@ -33,7 +33,10 @@ pure:
     postsPageTitle: 'Posts - Page {page}'
     pinned: Pinned
     published: Published
-    updated: Updated
+    updated: Edited
+    edited: Edited
+    showPublishedDate: Click to show the published date
+    showEditedDate: Click to show the edited date
     previous: Previous
     next: Next
     navAria: Post navigation

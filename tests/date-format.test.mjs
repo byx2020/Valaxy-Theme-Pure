@@ -4,6 +4,7 @@ import {
   formatPureDateString,
   PURE_DEFAULT_DATE_FORMAT,
   resolvePureDateFormat,
+  resolvePurePostDateMeta,
   resolvePureUpdatedDateText,
 } from '../theme/utils/dateFormat.ts'
 
@@ -37,4 +38,23 @@ it('hides the updated date when it is the same day as the published date', () =>
   assert.equal(resolvePureUpdatedDateText('2026年05月01日', '2026年05月02日'), '2026年05月02日')
   assert.equal(resolvePureUpdatedDateText('2026年05月01日', ''), '')
   assert.equal(resolvePureUpdatedDateText('', '2026年05月02日'), '2026年05月02日')
+})
+
+it('shows the edited date first and toggles back to the published date', () => {
+  assert.deepEqual(
+    resolvePurePostDateMeta('2026年05月31日', ''),
+    { kind: 'published', text: '2026年05月31日', togglable: false },
+  )
+  assert.deepEqual(
+    resolvePurePostDateMeta('2026年05月31日', '2026年06月03日'),
+    { kind: 'edited', text: '2026年06月03日', togglable: true },
+  )
+  assert.deepEqual(
+    resolvePurePostDateMeta('2026年05月31日', '2026年06月03日', true),
+    { kind: 'published', text: '2026年05月31日', togglable: true },
+  )
+  assert.deepEqual(
+    resolvePurePostDateMeta('', '2026年06月03日', true),
+    { kind: 'edited', text: '2026年06月03日', togglable: true },
+  )
 })
