@@ -3,6 +3,7 @@ export type {
   NavItem,
   PureColorConfig,
   PureFeaturesConfig,
+  PureFontOption,
   PureFooterBeian,
   PureFooterSocial,
   PureHeaderConfig,

@@ -195,9 +195,28 @@ export interface PureFooterBeian {
 }
 
 /**
+ * 全站统一字体配置（主题配置 `font`）。
+ * - 字符串：单个字体名（`'PingFang SC'`）或完整 CSS 栈（`'"Noto Serif SC", serif'`）；
+ * - 字符串数组：按优先级排列的字体名列表（`['LXGW WenKai', 'PingFang SC']`）。
+ */
+export type PureFontOption = string | string[]
+
+/**
  * Theme Config
  */
 export interface ThemeConfig extends DefaultTheme.Config {
+  /**
+   * 全站统一字体（可选，在站点根目录 `theme.config.ts` 中配置）。
+   * 配置后全站标题、正文与界面文字（`--va-font-family-base` / `--va-font-sans`）统一优先使用该字体；
+   * 未配置、留空或值全部无效时自动回退主题内置的「系统字体优先」默认栈。
+   * 配置的字体未指定通用族时，默认系统字体栈会追加在其后作为缺字/缺字体兜底；
+   * 代码块、行内代码等等宽区域仍使用等宽字体，不受此项影响。
+   * @example 'PingFang SC'
+   * @example ['LXGW WenKai', 'PingFang SC']
+   * @example '"Noto Serif SC", serif'
+   */
+  font?: PureFontOption
+
   /** 主题配色（亮/暗主色与主色前景色）；字段均可省略，未配置项使用默认值 */
   colors: Partial<PureColorConfig>
 

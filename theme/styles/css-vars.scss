@@ -1,7 +1,15 @@
 @use './vars' as *;
+@use 'sass:string' as string;
 @use 'valaxy/client/styles/mixins/index.scss' as * with (
   $namespace: 'pure'
 );
+
+/* 全站唯一字体栈的 Sass 默认值（兜底）：
+ * 未在站点根目录 `theme.config.ts` 配置 `font` 时使用下面的默认值；配置了 `font` 时，
+ * 主题构建插件会在 `additionalData` 中提前注入 `$pure-font-family-base: "..." !default;`（完整 CSS 字体栈字符串），
+ * 由于 `!default` 只在该变量尚未定义时生效，此处默认值会被忽略，最终字体栈以配置为准。
+ * 该默认值与 `theme/utils/font.ts` 的 `PURE_DEFAULT_FONT_FAMILY` 保持一致（有单测校验）。 */
+$pure-font-family-base: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", sans-serif' !default;
 
 // 依赖 `--pure-primary` 的派生变量必须在声明 `--pure-primary` 的同一元素上求值，
 // 否则 CSS 变量会在 `:root` 上按静态主色提前固化，自定义 `colors.primary` 无法影响
@@ -41,18 +49,20 @@ html.dark {
 }
 
 :root {
-  /* 全站唯一字体栈：默认不强制某款具体字体，优先使用用户设备当前正在使用的系统字体。
-   * 前半段为各平台系统字体（iOS/macOS 的 `-apple-system`、Windows 的 `Segoe UI`、Android 的
-   * `Roboto`；国产 Android ROM 中 `Roboto` / `Arial` 常被映射为用户当前选择的系统字体，如楷体），
-   * 必须排在所有中文具体字体之前，否则预装的思源/Noto 黑体会抢占系统字体。
-   * 后半段 `PingFang SC` / `Hiragino Sans GB` / `Microsoft YaHei` / `Noto Sans CJK SC` / `Noto Sans SC` /
-   * `Source Han Sans SC` 仅作为「黑体类托底」：由浏览器按字符检测系统字体是否缺字，只有缺字时才逐字回退，
-   * 系统字体能显示的字仍保持用户当前系统字体；最后的 `sans-serif` 交给系统无衬线通用回退。
-   * 如站点/主题需要强制统一字体，可在自己的样式中覆盖 `--va-font-family-base`（优先级更高）。 */
-  --va-font-family-base:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB',
-    'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'Source Han Sans SC', sans-serif;
-  /* 让 Valaxy 核心 Markdown 排版、标题锚点、font-sans 工具类与第三方组件（如 Waline）保持同一字体栈 */
+  /* 全站唯一字体栈：
+   * 1. 在站点根目录 `theme.config.ts` 设置 `font` 后，主题构建时将其解析为字体栈并注入
+   *    `$pure-font-family-base`，`string.unquote()` 仅去掉 Sass 字符串引号、原样输出 CSS 字体栈。
+   *    若配置未显式包含通用族（如 `sans-serif`），解析结果末尾会自动追加下面的默认系统字体栈作为兜底。
+   * 2. 未配置 `font`（或配置为空/无效）时，自动使用上面的默认「系统字体优先」栈：
+   *    前半段为各平台系统字体别名（iOS/macOS 的 `-apple-system`、Windows 的 `Segoe UI`、Android 的
+   *    `Roboto`；国产 Android ROM 中 `Roboto` / `Arial` 常被映射为用户当前选择的系统字体，如楷体），
+   *    必须排在所有中文具体字体之前，否则预装的思源/Noto 黑体会抢占系统字体；
+   *    后半段 `PingFang SC` / `Hiragino Sans GB` / `Microsoft YaHei` / `Noto Sans CJK SC` / `Noto Sans SC` /
+   *    `Source Han Sans SC` 仅作为「黑体类托底」：由浏览器按字符检测系统字体是否缺字，只有缺字时才逐字回退；
+   *    最后的 `sans-serif` 交给系统无衬线通用回退。
+   * `--va-font-sans` 指向同一栈，让 Valaxy 核心排版、标题锚点、font-sans 工具类与第三方组件（如 Waline）
+   * 与主题保持一致。如仍需完全自定义，可在站点样式中覆盖 `--va-font-family-base`（优先于这里）。 */
+  --va-font-family-base: #{string.unquote($pure-font-family-base)};
   --va-font-sans: var(--va-font-family-base);
 }
 
