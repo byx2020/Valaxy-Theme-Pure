@@ -302,6 +302,10 @@ html.dark .pure-header.is-not-top {
 }
 
 @media (max-width: 640px) {
+  .pure-header-actions {
+    column-gap: 0.5rem;
+  }
+
   .pure-menu-btn {
     display: inline-flex;
   }
@@ -318,7 +322,7 @@ html.dark .pure-header.is-not-top {
     padding: 0.5rem 1rem;
     border: 1px solid hsl(var(--pure-border));
     border-radius: 0.75rem;
-    background-color: hsl(var(--pure-background) / 0.82);
+    background-color: hsl(var(--pure-background) / 0.65);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     box-shadow:
