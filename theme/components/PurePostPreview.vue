@@ -206,13 +206,10 @@ const cardStyle = computed(() => {
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.5rem;
-  text-wrap: balance;
 }
 
 .is-detailed .pure-preview-title {
-  font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.75rem;
+  font-weight: 500;
 }
 
 .pure-preview-pin {
@@ -380,9 +377,9 @@ const cardStyle = computed(() => {
   }
 }
 
-/* 桌面端带封面的详细卡片：左侧 60% 为文字区，右侧 40% 留给封面与箭头 */
+/* 桌面端带封面的详细卡片：摘要、元信息与标签限制在左侧 60%，右侧 40% 留给封面与箭头；
+   标题不参与宽度限制，避免标题提前折行造成长短参差 */
 @media (min-width: 768px) {
-  .is-detailed.has-cover .pure-preview-title,
   .is-detailed.has-cover .pure-preview-desc,
   .is-detailed.has-cover .pure-preview-meta,
   .is-detailed.has-cover .pure-preview-tags {
