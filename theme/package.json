@@ -39,9 +39,11 @@
   "files": [
     "App.vue",
     "LICENSE",
+    "LICENSE.zh-CN",
     "NOTICE",
     "README.md",
     "THIRD-PARTY-NOTICES.md",
+    "THIRD-PARTY-NOTICES.zh-CN.md",
     "client",
     "components",
     "composables",
