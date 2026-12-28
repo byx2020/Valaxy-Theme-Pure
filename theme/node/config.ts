@@ -1,5 +1,6 @@
 import type { ThemeConfig, ThemeUserConfig } from '../types'
 import { PURE_DEFAULT_DATE_FORMAT } from '../utils/dateFormat'
+import { PURE_DEFAULT_HEADER_BACKGROUND_OPACITY } from '../utils/header'
 
 /**
  * Default Config
@@ -18,7 +19,7 @@ export const defaultThemeConfig: ThemeConfig = {
 
   header: {
     search: 'auto',
-    backgroundOpacity: 0.6,
+    backgroundOpacity: PURE_DEFAULT_HEADER_BACKGROUND_OPACITY,
   },
 
   nav: [

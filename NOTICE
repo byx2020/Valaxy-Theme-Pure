@@ -1,0 +1,49 @@
+Valaxy-Theme-Pure
+Copyright (c) 2026 byx2020 (https://github.com/byx2020)
+
+Valaxy-Theme-Pure is licensed under the Apache License, Version 2.0.
+A copy of the license is included in the LICENSE file.
+
+Upstream attribution
+--------------------
+This project is a Valaxy port and derivative of astro-theme-pure:
+
+  astro-theme-pure
+  Author: CWorld (https://github.com/cworld1)
+  Source: https://github.com/cworld1/astro-theme-pure
+  License: Apache License, Version 2.0
+
+Modifications
+-------------
+The files ported or adapted from astro-theme-pure have been modified for use
+with Valaxy. Astro components, layouts, styles, utilities, configuration and
+demo content were converted or reimplemented as Vue 3 components, Valaxy
+layouts, SCSS/CSS styles and Valaxy configuration. This project is an
+independent port and is not affiliated with or endorsed by the original author.
+
+Third-party notice retained from the original repository history
+----------------------------------------------------------------
+Portions of the project scaffolding originate from the Valaxy theme starter
+template, distributed under the MIT License:
+
+MIT License
+
+Copyright (c) 2022 云游君
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

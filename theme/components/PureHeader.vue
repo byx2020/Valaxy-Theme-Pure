@@ -188,13 +188,13 @@ onBeforeUnmount(() => {
 }
 
 .pure-header.is-not-top::before {
-  background-color: hsl(var(--pure-background) / var(--pure-header-bg-opacity, 0.6));
+  background-color: hsl(var(--pure-background) / var(--pure-header-bg-opacity, 0.5));
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
 
 html.dark .pure-header.is-not-top::before {
-  background-color: hsl(var(--pure-muted) / var(--pure-header-bg-opacity, 0.6));
+  background-color: hsl(var(--pure-muted) / var(--pure-header-bg-opacity, 0.5));
 }
 
 .pure-header.is-hidden {
@@ -342,7 +342,7 @@ html.dark .pure-header.is-not-top::before {
     padding: 0.5rem 1rem;
     border: 1px solid hsl(var(--pure-border));
     border-radius: 0.75rem;
-    background-color: hsl(var(--pure-background) / var(--pure-header-bg-opacity, 0.6));
+    background-color: hsl(var(--pure-background) / var(--pure-header-bg-opacity, 0.5));
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     box-shadow:
@@ -372,7 +372,7 @@ html.dark .pure-header.is-not-top::before {
   }
 
   html.dark .pure-nav {
-    background-color: hsl(var(--pure-muted) / var(--pure-header-bg-opacity, 0.6));
+    background-color: hsl(var(--pure-muted) / var(--pure-header-bg-opacity, 0.5));
   }
 }
 </style>

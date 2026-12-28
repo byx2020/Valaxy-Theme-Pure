@@ -9,7 +9,7 @@
     "name": "byx2020",
     "url": "https://www.byx2020.com"
   },
-  "license": "MIT",
+  "license": "Apache-2.0",
   "homepage": "https://docs.byx2020.com/pure/",
   "repository": {
     "type": "git",
@@ -39,6 +39,7 @@
   "files": [
     "App.vue",
     "LICENSE",
+    "NOTICE",
     "README.md",
     "client",
     "components",
