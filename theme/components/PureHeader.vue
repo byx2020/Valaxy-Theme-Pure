@@ -314,9 +314,11 @@ html.dark .pure-header.is-not-top {
     position: absolute;
     top: 3rem;
     right: 0;
-    left: 0;
+    left: auto;
     flex-direction: column;
-    align-items: stretch;
+    align-items: flex-end;
+    width: max-content;
+    max-width: 100%;
     padding: 0.5rem 1rem;
     border: 1px solid hsl(var(--pure-border));
     border-radius: 0.75rem;
@@ -342,7 +344,7 @@ html.dark .pure-header.is-not-top {
 
   .pure-nav-link {
     justify-content: flex-end;
-    width: 100%;
+    width: auto;
     padding: 0.5rem 0;
     text-align: right;
   }
