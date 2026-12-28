@@ -5,7 +5,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { useThemeConfig } from '../composables'
-import { isExternalLink } from '../utils'
+import { isExternalLink, resolvePureHeaderBackgroundOpacity } from '../utils'
 
 const route = useRoute()
 const appStore = useAppStore()
@@ -14,6 +14,7 @@ const themeConfig = useThemeConfig()
 const { t } = useI18n()
 
 const nav = computed(() => themeConfig.value.nav || [])
+const headerBackgroundOpacity = computed(() => resolvePureHeaderBackgroundOpacity(themeConfig.value.header?.backgroundOpacity))
 const isDark = computed(() => appStore.isDark)
 const showSearch = computed(() => {
   const option = themeConfig.value.header?.search
@@ -72,6 +73,7 @@ onBeforeUnmount(() => {
       'is-hidden': hidden && !expanded,
       'is-expanded': expanded,
     }"
+    :style="{ '--pure-header-bg-opacity': headerBackgroundOpacity }"
   >
     <RouterLink
       class="pure-brand"
@@ -158,17 +160,26 @@ onBeforeUnmount(() => {
     transform 0.3s,
     margin-inline 0.3s,
     border-color 0.15s,
-    background-color 0.15s,
     box-shadow 0.15s;
+}
+
+/* 背景与模糊放在伪元素上，避免父级 backdrop-filter 形成 Backdrop Root，
+ * 导致展开菜单的 backdrop-filter 失效、两者半透明观感不一致 */
+.pure-header::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: transparent;
+  content: '';
+  pointer-events: none;
+  transition: background-color 0.15s;
 }
 
 .pure-header.is-not-top {
   padding-left: 0.375rem;
   padding-right: 0.375rem;
   border-color: hsl(var(--pure-border));
-  background-color: hsl(var(--pure-background) / 0.5);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
   box-shadow:
     rgb(255 255 255) 0 0 0 0,
     rgb(24 24 27 / 0.08) 0 0 0 1px,
@@ -176,8 +187,14 @@ onBeforeUnmount(() => {
     rgb(39 39 42 / 0.08) 0 4px 6px -4px;
 }
 
-html.dark .pure-header.is-not-top {
-  background-color: hsl(var(--pure-muted) / 0.5);
+.pure-header.is-not-top::before {
+  background-color: hsl(var(--pure-background) / var(--pure-header-bg-opacity, 0.6));
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+html.dark .pure-header.is-not-top::before {
+  background-color: hsl(var(--pure-muted) / var(--pure-header-bg-opacity, 0.6));
 }
 
 .pure-header.is-hidden {
@@ -325,7 +342,7 @@ html.dark .pure-header.is-not-top {
     padding: 0.5rem 1rem;
     border: 1px solid hsl(var(--pure-border));
     border-radius: 0.75rem;
-    background-color: hsl(var(--pure-background) / 0.5);
+    background-color: hsl(var(--pure-background) / var(--pure-header-bg-opacity, 0.6));
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     box-shadow:
@@ -352,6 +369,10 @@ html.dark .pure-header.is-not-top {
     width: auto;
     padding: 0.5rem 0;
     text-align: right;
+  }
+
+  html.dark .pure-nav {
+    background-color: hsl(var(--pure-muted) / var(--pure-header-bg-opacity, 0.6));
   }
 }
 </style>

@@ -18,6 +18,7 @@ export const defaultThemeConfig: ThemeConfig = {
 
   header: {
     search: 'auto',
+    backgroundOpacity: 0.6,
   },
 
   nav: [

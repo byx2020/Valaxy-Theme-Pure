@@ -144,6 +144,13 @@ export interface PureHeaderConfig {
    * - `true` / `false`：强制显示 / 隐藏
    */
   search?: boolean | 'auto'
+
+  /**
+   * 顶栏吸顶背景与移动端展开菜单共用的半透明背景不透明度（0–1）。
+   * 同时控制两者的磨砂背景透底程度；未配置或超出 0–1 范围时回退默认值 `0.6`。
+   * @default 0.6
+   */
+  backgroundOpacity?: number
 }
 
 export interface PureTocConfig {
