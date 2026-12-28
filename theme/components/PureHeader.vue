@@ -166,7 +166,9 @@ onBeforeUnmount(() => {
   padding-left: 0.375rem;
   padding-right: 0.375rem;
   border-color: hsl(var(--pure-border));
-  background-color: hsl(var(--pure-background));
+  background-color: hsl(var(--pure-background) / 0.5);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   box-shadow:
     rgb(255 255 255) 0 0 0 0,
     rgb(24 24 27 / 0.08) 0 0 0 1px,
@@ -175,7 +177,7 @@ onBeforeUnmount(() => {
 }
 
 html.dark .pure-header.is-not-top {
-  background-color: hsl(var(--pure-muted));
+  background-color: hsl(var(--pure-muted) / 0.5);
 }
 
 .pure-header.is-hidden {
@@ -302,8 +304,9 @@ html.dark .pure-header.is-not-top {
 }
 
 @media (max-width: 640px) {
-  .pure-header-actions {
-    column-gap: 0.5rem;
+  .pure-header-actions,
+  .pure-header.is-not-top .pure-header-actions {
+    column-gap: 0.375rem;
   }
 
   .pure-menu-btn {
@@ -322,7 +325,7 @@ html.dark .pure-header.is-not-top {
     padding: 0.5rem 1rem;
     border: 1px solid hsl(var(--pure-border));
     border-radius: 0.75rem;
-    background-color: hsl(var(--pure-background) / 0.65);
+    background-color: hsl(var(--pure-background) / 0.5);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     box-shadow:
