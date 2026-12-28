@@ -208,8 +208,12 @@ const cardStyle = computed(() => {
   line-height: 1.5rem;
 }
 
+/* 仅详细文章列表卡片（/posts 分页与标签文章列表）放大加粗标题；
+ * 首页、归档等精简卡片保持 1rem / 400，不受影响 */
 .is-detailed .pure-preview-title {
-  font-weight: 500;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.75rem;
 }
 
 .pure-preview-pin {
@@ -377,9 +381,10 @@ const cardStyle = computed(() => {
   }
 }
 
-/* 桌面端带封面的详细卡片：摘要、元信息与标签限制在左侧 60%，右侧 40% 留给封面与箭头；
-   标题不参与宽度限制，避免标题提前折行造成长短参差 */
+/* 桌面端带封面的详细卡片：标题、摘要、元信息与标签限制在左侧 60%，右侧 40% 留给封面与箭头；
+ * 标题按正常规则自然换行，不使用 text-wrap: balance，避免两行标题被强行拉成相近字数 */
 @media (min-width: 768px) {
+  .is-detailed.has-cover .pure-preview-title,
   .is-detailed.has-cover .pure-preview-desc,
   .is-detailed.has-cover .pure-preview-meta,
   .is-detailed.has-cover .pure-preview-tags {
