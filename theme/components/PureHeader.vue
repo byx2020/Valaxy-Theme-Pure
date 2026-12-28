@@ -105,16 +105,6 @@ onBeforeUnmount(() => {
             {{ item.text }}
           </RouterLink>
         </template>
-        <RouterLink
-          v-if="showSearch"
-          to="/search"
-          class="pure-nav-link pure-nav-search"
-          :title="t('pure.header.search')"
-          :aria-label="t('pure.header.search')"
-          @click="expanded = false"
-        >
-          <span class="i-ri-search-line" />
-        </RouterLink>
       </nav>
 
       <div class="pure-header-actions">
@@ -128,6 +118,16 @@ onBeforeUnmount(() => {
           <span v-if="isDark" class="i-ri-moon-line" />
           <span v-else class="i-ri-sun-line" />
         </button>
+        <RouterLink
+          v-if="showSearch"
+          to="/search"
+          class="pure-icon-btn pure-search-btn"
+          :title="t('pure.header.search')"
+          :aria-label="t('pure.header.search')"
+          @click="expanded = false"
+        >
+          <span class="i-ri-search-line" />
+        </RouterLink>
         <button
           type="button"
           class="pure-icon-btn pure-menu-btn"
@@ -243,16 +243,12 @@ html.dark .pure-header.is-not-top {
   color: hsl(var(--pure-primary));
 }
 
-.pure-nav-search {
-  display: inline-flex;
-  align-items: center;
-  padding-inline: 0.5rem;
-  font-size: 1.25rem;
+.pure-search-btn {
+  text-decoration: none;
 }
 
-.pure-nav-search > span {
-  width: 1.25rem;
-  height: 1.25rem;
+.pure-search-btn.router-link-active {
+  color: hsl(var(--pure-primary));
 }
 
 .pure-header-actions {
@@ -322,7 +318,9 @@ html.dark .pure-header.is-not-top {
     padding: 0.5rem 1rem;
     border: 1px solid hsl(var(--pure-border));
     border-radius: 0.75rem;
-    background-color: hsl(var(--pure-background));
+    background-color: hsl(var(--pure-background) / 0.82);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
     box-shadow:
       rgb(24 24 27 / 0.08) 0 0 0 1px,
       rgb(39 39 42 / 0.08) 0 10px 15px -3px,
@@ -347,11 +345,6 @@ html.dark .pure-header.is-not-top {
     width: auto;
     padding: 0.5rem 0;
     text-align: right;
-  }
-
-  .pure-nav-search {
-    justify-content: flex-end;
-    padding-inline: 0;
   }
 }
 </style>
