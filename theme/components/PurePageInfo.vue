@@ -146,27 +146,54 @@ onBeforeUnmount(() => {
     id="pure-pageinfo"
     class="pure-post-info"
   >
-    <span
-      :key="`pageview-${effectivePath}`"
-      class="waline-pageview-count"
-      :data-path="effectivePath"
-    /> {{ t('pure.comments.views') }}
-    <span aria-hidden="true"> | </span>
-    <a href="#waline"><span
-      :key="`comment-${effectivePath}`"
-      class="waline-comment-count"
-      :data-path="effectivePath"
-    /> {{ t('pure.comments.comments') }}</a>
+    <span class="pure-post-info-item">
+      <span class="i-ri-eye-line" aria-hidden="true" />
+      <span
+        :key="`pageview-${effectivePath}`"
+        class="waline-pageview-count"
+        :data-path="effectivePath"
+      />
+      <span>{{ t('pure.comments.views') }}</span>
+    </span>
+    <span class="pure-post-info-sep" aria-hidden="true">|</span>
+    <a class="pure-post-info-item" href="#waline">
+      <span class="i-ri-chat-4-line" aria-hidden="true" />
+      <span
+        :key="`comment-${effectivePath}`"
+        class="waline-comment-count"
+        :data-path="effectivePath"
+      />
+      <span>{{ t('pure.comments.comments') }}</span>
+    </a>
   </div>
 </template>
 
 <style scoped>
 .pure-post-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
   margin-top: 0.25rem;
   color: hsl(var(--pure-muted-foreground));
   font-size: 0.875rem;
   font-style: italic;
   line-height: 1.25rem;
+}
+
+.pure-post-info-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pure-post-info-item > [class^='i-ri-'] {
+  flex: none;
+  font-size: 1rem;
+}
+
+.pure-post-info-sep {
+  opacity: 0.7;
 }
 
 .pure-post-info a {

@@ -107,15 +107,15 @@ onBeforeUnmount(() => {
           type="button"
           class="pure-post-date-toggle"
           :title="dateToggleHint"
-          :aria-label="`${dateLabel} ${dateMeta.text}，${dateToggleHint}`"
+          :aria-label="`${dateMeta.text} ${dateLabel}，${dateToggleHint}`"
           @click="toggleDate"
         >
-          <span>{{ dateLabel }}</span>
           <time :datetime="dateDatetime">{{ dateMeta.text }}</time>
+          <span>{{ dateLabel }}</span>
         </button>
         <template v-else>
-          <span>{{ dateLabel }}</span>
           <time :datetime="dateDatetime">{{ dateMeta.text }}</time>
+          <span>{{ dateLabel }}</span>
         </template>
       </span>
       <span v-if="wordCountText" class="pure-post-meta-item">

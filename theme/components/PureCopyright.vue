@@ -137,8 +137,7 @@ onBeforeUnmount(() => {
         <span class="pure-copyright-value">{{ siteConfig.author.name }}</span>
       </div>
       <div v-if="dateText" class="pure-copyright-info-item">
-        <span class="pure-copyright-label">{{ t('pure.posts.copyright.published') }}</span>
-        <span class="pure-copyright-value">{{ dateText }}</span>
+        <span class="pure-copyright-value">{{ dateText }} {{ t('pure.posts.copyright.published') }}</span>
       </div>
       <div class="pure-copyright-info-item">
         <span class="pure-copyright-label">{{ t('pure.posts.copyright.license') }}</span>

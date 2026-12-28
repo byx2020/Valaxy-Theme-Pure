@@ -32,9 +32,9 @@ pure:
     tagPageTitle: 标签：{tag}
     postsPageTitle: 文章 - 第 {page} 页
     pinned: 置顶
-    published: 发布于
-    updated: 更新于
-    edited: 更新于
+    published: 发布
+    updated: 更新
+    edited: 更新
     showPublishedDate: 点击切换为发布日期
     showEditedDate: 点击切换为更新日期
     previous: 上一篇
@@ -42,7 +42,7 @@ pure:
     navAria: 文章导航
     copyright:
       author: 作者
-      published: 发布于
+      published: 发布
       license: 版权
       copyLink: 复制链接
       linkCopied: 链接已复制到剪贴板

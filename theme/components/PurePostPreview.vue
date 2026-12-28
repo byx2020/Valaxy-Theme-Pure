@@ -108,8 +108,8 @@ const cardStyle = computed(() => {
           <div v-if="dateMeta.text || wordCountText || readingTimeText || showLanguage" class="pure-preview-meta">
             <span v-if="dateMeta.text" class="pure-preview-meta-item">
               <span :class="dateMeta.kind === 'edited' ? 'i-ri-calendar-2-line' : 'i-ri-calendar-line'" aria-hidden="true" />
-              <span>{{ dateLabel }}</span>
               <time :datetime="dateDatetime">{{ dateMeta.text }}</time>
+              <span>{{ dateLabel }}</span>
             </span>
             <span v-if="wordCountText" class="pure-preview-meta-item">
               <span class="i-ri-file-word-line" aria-hidden="true" />
@@ -206,10 +206,13 @@ const cardStyle = computed(() => {
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.5rem;
+  text-wrap: balance;
 }
 
 .is-detailed .pure-preview-title {
-  font-weight: 500;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.75rem;
 }
 
 .pure-preview-pin {
@@ -375,9 +378,15 @@ const cardStyle = computed(() => {
   .pure-preview-desc {
     -webkit-line-clamp: 3;
   }
+}
 
-  .has-cover .pure-preview-desc {
-    margin-right: 6rem;
+/* 桌面端带封面的详细卡片：左侧 60% 为文字区，右侧 40% 留给封面与箭头 */
+@media (min-width: 768px) {
+  .is-detailed.has-cover .pure-preview-title,
+  .is-detailed.has-cover .pure-preview-desc,
+  .is-detailed.has-cover .pure-preview-meta,
+  .is-detailed.has-cover .pure-preview-tags {
+    max-width: 60%;
   }
 }
 
