@@ -151,6 +151,14 @@ export interface PureHeaderConfig {
    * @default 0.5
    */
   backgroundOpacity?: number
+
+  /**
+   * 顶栏吸顶背景与移动端展开菜单共用的背景模糊半径（px，0–20）。
+   * 设为 `0` 时仅关闭模糊（输出 `none`），不改变背景不透明度，可读性由 `backgroundOpacity` 控制；
+   * 未配置或超出 0–20 范围时回退默认值 `6`。
+   * @default 6
+   */
+  backgroundBlur?: number
 }
 
 export interface PureTocConfig {

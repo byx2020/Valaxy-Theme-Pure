@@ -1,7 +1,7 @@
 {
   "name": "valaxy-theme-pure",
   "type": "module",
-  "version": "0.3.10",
+  "version": "0.4.0",
   "packageManager": "pnpm@10.34.4",
   "description": "A config-first, SSG-ready Pure-style blog theme for Valaxy.",
   "author": {

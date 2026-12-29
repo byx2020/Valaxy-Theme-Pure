@@ -15,7 +15,7 @@
 - **Pure 视觉与阅读**：紫色主题色、系统字体优先栈、极简单栏与文章右侧粘性目录、移动端目录抽屉、Pure 风格 Markdown 排版及 KaTeX 数学公式。
 - **页面齐全**：首页、文章列表与分页、按年归档、标签云与标签详情、Fuse 全文搜索、404，以及可复用主题外壳的自定义页面。
 - **SSG 就绪**：默认注入 `/posts/<page>` 与编码后的 `/tags/<tag>` 静态路由，支持 `ssg.extraRoutes` 追加路由；站点自定义 `includedRoutes` 可覆盖默认值。
-- **主题与界面可调**：主色支持 `#hex` / `rgb()` / `hsl()`，自动推导或显式指定暗色主色；支持全站字体 `font`、文章首行缩进 `post.firstLineIndent`、顶栏搜索入口与背景不透明度 `header.backgroundOpacity`。
+- **主题与界面可调**：主色支持 `#hex` / `rgb()` / `hsl()`，自动推导或显式指定暗色主色；支持全站字体 `font`、文章首行缩进 `post.firstLineIndent`、顶栏搜索入口、背景不透明度 `header.backgroundOpacity` 与背景模糊 `header.backgroundBlur`。
 - **中文阅读细节**：默认日期格式 `yyyy年MM月dd日`，支持自定义 `dateFormat`；存在独立更新日期时，文章页日期可在更新日期与发布日期之间切换；文章列表卡片将日期、字数与阅读时长合并展示；文章语言标识在浏览器语言与文章语言不一致时显示，一致时自动隐藏。
 - **Waline 评论与信息栏**：集成 Waline，评论时间可跟随全站日期格式或单独配置（`comments.walineDateFormat`）；浏览量、评论数及元信息使用统一图标。
 - **首页与个性化**：头像与作者回退、可选动态头像（`home.avatarAnimated`）、品牌色社交图标、随机语录与重访刷新（`home.quote.refresh`）、关于区块、项目卡片与最新文章列表。
@@ -26,7 +26,7 @@
 ## 相对上游的差异
 
 - **框架迁移**：由 Astro 改为 Valaxy（Vue 3 单文件组件，使用 Valaxy 原生布局、路由、SSG、i18n、Waline 与 SEO）。
-- **新增可配置项**：`font`、`dateFormat`、`comments.walineDateFormat`、`post.firstLineIndent`、`home.avatarAnimated`、`home.quote.refresh`、`header.backgroundOpacity` 等均带类型与默认值。
+- **新增可配置项**：`font`、`dateFormat`、`comments.walineDateFormat`、`post.firstLineIndent`、`home.avatarAnimated`、`home.quote.refresh`、`header.backgroundOpacity`、`header.backgroundBlur` 等均带类型与默认值。
 - **阅读体验**：更新/发布日期点击切换、列表元信息合并展示、字数与中文阅读时长、语言标识自动隐藏、浏览量/评论数图标。
 - **静态路由**：分页与标签路由由主题默认注入，减少站点 `vite.config.ts` 中的模板代码。
 - **搜索**：采用 Valaxy Fuse 本地搜索（在 `site.config.ts` 中启用 `search.enable`）。

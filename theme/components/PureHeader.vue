@@ -5,7 +5,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { useThemeConfig } from '../composables'
-import { isExternalLink, resolvePureHeaderBackgroundOpacity } from '../utils'
+import { isExternalLink, resolvePureHeaderBackgroundBlur, resolvePureHeaderBackgroundOpacity } from '../utils'
 
 const route = useRoute()
 const appStore = useAppStore()
@@ -15,6 +15,8 @@ const { t } = useI18n()
 
 const nav = computed(() => themeConfig.value.nav || [])
 const headerBackgroundOpacity = computed(() => resolvePureHeaderBackgroundOpacity(themeConfig.value.header?.backgroundOpacity))
+const headerBackgroundBlur = computed(() => resolvePureHeaderBackgroundBlur(themeConfig.value.header?.backgroundBlur))
+const headerBackdropFilter = computed(() => headerBackgroundBlur.value === 0 ? 'none' : `blur(${headerBackgroundBlur.value}px)`)
 const isDark = computed(() => appStore.isDark)
 const showSearch = computed(() => {
   const option = themeConfig.value.header?.search
@@ -73,7 +75,10 @@ onBeforeUnmount(() => {
       'is-hidden': hidden && !expanded,
       'is-expanded': expanded,
     }"
-    :style="{ '--pure-header-bg-opacity': headerBackgroundOpacity }"
+    :style="{
+      '--pure-header-bg-opacity': headerBackgroundOpacity,
+      '--pure-header-backdrop-filter': headerBackdropFilter,
+    }"
   >
     <RouterLink
       class="pure-brand"
@@ -189,8 +194,8 @@ onBeforeUnmount(() => {
 
 .pure-header.is-not-top::before {
   background-color: hsl(var(--pure-background) / var(--pure-header-bg-opacity, 0.5));
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: var(--pure-header-backdrop-filter, blur(6px));
+  backdrop-filter: var(--pure-header-backdrop-filter, blur(6px));
 }
 
 html.dark .pure-header.is-not-top::before {
@@ -343,8 +348,8 @@ html.dark .pure-header.is-not-top::before {
     border: 1px solid hsl(var(--pure-border));
     border-radius: 0.75rem;
     background-color: hsl(var(--pure-background) / var(--pure-header-bg-opacity, 0.5));
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: var(--pure-header-backdrop-filter, blur(6px));
+    backdrop-filter: var(--pure-header-backdrop-filter, blur(6px));
     box-shadow:
       rgb(24 24 27 / 0.08) 0 0 0 1px,
       rgb(39 39 42 / 0.08) 0 10px 15px -3px,
@@ -373,6 +378,27 @@ html.dark .pure-header.is-not-top::before {
 
   html.dark .pure-nav {
     background-color: hsl(var(--pure-muted) / var(--pure-header-bg-opacity, 0.5));
+  }
+}
+
+/* 不支持 backdrop-filter 时回退为不透明背景，避免半透明底色影响文字可读性 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .pure-header.is-not-top::before {
+    background-color: hsl(var(--pure-background));
+  }
+
+  html.dark .pure-header.is-not-top::before {
+    background-color: hsl(var(--pure-muted));
+  }
+
+  @media (max-width: 640px) {
+    .pure-nav {
+      background-color: hsl(var(--pure-background));
+    }
+
+    html.dark .pure-nav {
+      background-color: hsl(var(--pure-muted));
+    }
   }
 }
 </style>
