@@ -19,7 +19,7 @@
 - **中文阅读细节**：默认日期格式 `yyyy年MM月dd日`，支持自定义 `dateFormat`；存在独立更新日期时，文章页日期可在更新日期与发布日期之间切换；文章列表卡片将日期、字数与阅读时长合并展示；文章语言标识在浏览器语言与文章语言不一致时显示，一致时自动隐藏。
 - **Waline 评论与信息栏**：集成 Waline，评论时间可跟随全站日期格式或单独配置（`comments.walineDateFormat`）；浏览量、评论数及元信息使用统一图标。
 - **首页与个性化**：头像与作者回退、可选动态头像（`home.avatarAnimated`）、品牌色社交图标、随机语录与重访刷新（`home.quote.refresh`）、关于区块、项目卡片与最新文章列表。
-- **内容组件**：`PureTimeline`、`PureCard`、`PureCollapse`、`PureTabs` / `PureTabItem`、`PureAside`、`PureSteps`、`PureCardList`、`PureButton`、`PureSpoiler`、`PureLabel`、`PureFormattedDate`、`PureQRCode`。
+- **内容组件**：`PureTimeline`、`PureCard`、`PureCollapse`、`PureTabs` / `PureTabItem`、`PureAside`、`PureSteps`、`PureCardList`、`PureLinkCard`、`PureButton`、`PureSpoiler`、`PureLabel`、`PureFormattedDate`、`PureQRCode`。
 - **Markdown 增强**：Shiki 双主题代码高亮、代码复制、medium-zoom 灯箱、`demo` 交互演示容器、2px 网格表格、外链 `↗` 与长代码块折叠。
 - **周边功能**：`zh-CN` / `en` 界面文案与 CSS i18n、页脚版权与备案信息、`theme-color` 与 `heroImage` 分享图映射、暗色模式。
 
