@@ -30,6 +30,36 @@ export interface PureProjectItem {
   image?: string
 }
 
+/** 子站卡片底部圆形链接按钮的类型 */
+export type PureSiteLinkType = 'github' | 'site' | 'doc' | 'release'
+
+export interface PureSiteLink {
+  /** 链接类型，决定按钮图标（未知类型回退为 site） */
+  type: PureSiteLinkType
+  /** 链接地址 */
+  href: string
+}
+
+export interface PureSiteItem {
+  /** 卡片标题（通常为域名） */
+  title: string
+  /** 卡片简介 */
+  description: string
+  /** 卡片主链接（标题与默认主站链接指向此地址） */
+  link: string
+  /** 卡片右侧背景图（public 路径），可选；留空时不显示 */
+  background?: string
+  /** 底部圆形图标链接按钮；留空时不显示按钮行 */
+  links?: PureSiteLink[]
+}
+
+export interface PureHomeSitesConfig {
+  /** 区块标题，缺省时使用主题语言包中的「子站 / Sites」 */
+  title?: string
+  /** 子站卡片列表；留空时不显示区块 */
+  items?: PureSiteItem[]
+}
+
 export interface PureHomeQuoteRefreshConfig {
   /** 重访刷新总开关；默认 false，关闭时语录行为与旧版本完全一致 */
   enable?: boolean
@@ -87,6 +117,8 @@ export interface PureHomeConfig {
     moreText?: string
     moreLink?: string
   }
+  /** 首页子站卡片区（位于文章列表之后）；未配置或为空时不渲染 */
+  sites?: PureHomeSitesConfig
 }
 
 export interface PureTimelineEvent {

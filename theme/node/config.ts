@@ -39,6 +39,9 @@ export const defaultThemeConfig: ThemeConfig = {
     projects: {
       items: [],
     },
+    sites: {
+      items: [],
+    },
     posts: {
       limit: 9,
       moreLink: '/posts',

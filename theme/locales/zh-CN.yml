@@ -71,6 +71,12 @@ pure:
     about: 关于
     projects: 主要
     posts: 文章
+    sites: 子站
+    siteLinks:
+      github: GitHub
+      site: 访问站点
+      doc: 文档
+      release: 发布页
     more: 更多
     morePosts: 更多我的文章
     socials: 社交平台

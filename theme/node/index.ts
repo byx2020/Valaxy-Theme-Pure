@@ -3,6 +3,7 @@ import type { Plugin } from 'vite'
 import type { ThemeConfig } from '../types'
 import { normalizeColorToHex } from '../utils/color'
 import { createPureFontSassVariable } from '../utils/font'
+import { resolvePureSiteLinkIcon } from '../utils/site'
 
 export * from './config'
 export * from './ssg'
@@ -57,6 +58,8 @@ export function generateSafelist(themeConfig: ThemeConfig, extraIcons: Array<str
   ;(themeConfig.nav || []).forEach(item => addIcon(safelist, item.icon))
   ;(themeConfig.footer?.social || []).forEach(item => addIcon(safelist, item.icon))
   ;(themeConfig.home?.socials || []).forEach(item => addIcon(safelist, item.icon))
+  ;(themeConfig.home?.sites?.items || []).forEach(item =>
+    (item.links || []).forEach(link => addIcon(safelist, resolvePureSiteLinkIcon(link.type))))
   extraIcons.forEach(icon => addIcon(safelist, icon))
 
   return safelist

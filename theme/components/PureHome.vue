@@ -35,6 +35,7 @@ const visiblePosts = computed(() => {
     .slice(0, limit)
 })
 const projects = computed(() => home.value.projects?.items || [])
+const sites = computed(() => home.value.sites?.items || [])
 </script>
 
 <template>
@@ -148,6 +149,19 @@ const projects = computed(() => home.value.projects?.items || [])
           <PureButtonIcon direction="ahead" />
         </RouterLink>
       </PureSection>
+
+      <PureSection
+        v-if="sites.length"
+        :title="home.sites?.title || t('pure.home.sites')"
+      >
+        <div class="pure-home-sites">
+          <PureSiteCard
+            v-for="site in sites"
+            :key="site.link"
+            :site="site"
+          />
+        </div>
+      </PureSection>
     </div>
   </main>
 </template>
@@ -251,6 +265,20 @@ html.dark .pure-home-social {
 @media (min-width: 640px) {
   .pure-home-projects {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pure-home-sites {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .pure-home-sites {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+    row-gap: 1rem;
   }
 }
 

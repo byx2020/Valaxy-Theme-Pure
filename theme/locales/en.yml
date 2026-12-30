@@ -71,6 +71,12 @@ pure:
     about: About
     projects: Projects
     posts: Posts
+    sites: Sites
+    siteLinks:
+      github: GitHub
+      site: Visit site
+      doc: Documentation
+      release: Releases
     more: More
     morePosts: More posts
     socials: Social links
