@@ -97,6 +97,11 @@ export interface PureHomeConfig {
    * 首页品牌色社交图标栏；未配置时回退 `siteConfig.social`，显式设为 `[]` 则不显示。
    * （如需 `scale` 视觉归一、`custom:*` 自绘图标或 `darkColor`，请在此显式配置）
    */
+  /**
+   * 首页区块标题列宽度（px，0–320），控制标题文案与右侧内容之间的留白；默认 80。
+   * 桌面端（≥768px）生效，移动端标题与内容上下排列。
+   */
+  sectionTitleWidth?: number
   socials?: PureHomeSocial[]
   quote?: PureHomeQuoteConfig
   about?: {

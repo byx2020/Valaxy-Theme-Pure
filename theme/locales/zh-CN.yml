@@ -70,8 +70,8 @@ pure:
   home:
     about: 关于
     projects: 主要
-    posts: 文章
-    sites: 子站
+    posts: 文章列表
+    sites: 子站列表
     siteLinks:
       github: GitHub
       site: 访问站点

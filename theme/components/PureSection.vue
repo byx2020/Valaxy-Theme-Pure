@@ -1,13 +1,20 @@
 <script lang="ts" setup>
-defineProps<{
+import { computed } from 'vue'
+import { splitPureSectionTitle } from '../utils'
+
+const props = defineProps<{
   title: string
 }>()
+
+const titleParts = computed(() => splitPureSectionTitle(props.title))
 </script>
 
 <template>
   <section class="pure-section">
     <div class="pure-section-heading">
-      <h2>{{ title }}</h2>
+      <h2 :aria-label="title">
+        <span>{{ titleParts.base }}</span><span v-if="titleParts.suffix" class="pure-section-heading-suffix">{{ titleParts.suffix }}</span>
+      </h2>
     </div>
     <div class="pure-section-body">
       <slot />
@@ -49,8 +56,13 @@ defineProps<{
 
   .pure-section-heading {
     flex: none;
-    /* 旧站标题列宽 9rem（144px），按站点要求收紧到 100px */
-    min-width: 6.25rem;
+    /* 标题列宽度由主题配置 home.sectionTitleWidth 控制，默认 80px（回退值 5rem） */
+    min-width: var(--pure-section-title-width, 5rem);
+  }
+
+  /* 桌面端将「文章列表 / 子站列表」的「列表」折到标题下方一行 */
+  .pure-section-heading-suffix {
+    display: block;
   }
 }
 </style>

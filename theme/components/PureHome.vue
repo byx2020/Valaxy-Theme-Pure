@@ -6,7 +6,7 @@ import { usePostList, useSiteConfig } from 'valaxy'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useThemeConfig } from '../composables'
-import { isExternalLink, isPostHiddenOnPage } from '../utils'
+import { isExternalLink, isPostHiddenOnPage, resolvePureSectionTitleWidth } from '../utils'
 import PureHomeAvatar from './PureHomeAvatar.vue'
 import PureSocialIcon from './PureSocialIcon.vue'
 
@@ -36,10 +36,11 @@ const visiblePosts = computed(() => {
 })
 const projects = computed(() => home.value.projects?.items || [])
 const sites = computed(() => home.value.sites?.items || [])
+const sectionTitleWidth = computed(() => `${resolvePureSectionTitleWidth(home.value.sectionTitleWidth)}px`)
 </script>
 
 <template>
-  <main class="pure-home">
+  <main class="pure-home" :style="{ '--pure-section-title-width': sectionTitleWidth }">
     <section class="pure-home-header">
       <PureHomeAvatar
         v-if="avatar"
