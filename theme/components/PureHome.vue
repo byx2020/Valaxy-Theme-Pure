@@ -63,6 +63,7 @@ const sectionTitleWidth = computed(() => `${resolvePureSectionTitleWidth(home.va
             :title="item.name"
             :aria-label="item.name"
             class="pure-home-social"
+            :class="{ 'pure-home-social-flip': item.flip }"
             :style="{
               '--pure-social-color': item.color || 'inherit',
               '--pure-social-dark-color': item.darkColor || item.color || 'inherit',
@@ -226,6 +227,31 @@ html.dark .pure-home-social {
 
 .pure-home-social:hover {
   opacity: 0.7;
+}
+
+/* 按配置为单个社交图标启用周期性左右镜像翻转（6s 周期：翻转 0.48s、镜像停留约 2s、翻回 0.48s、正常停留 3s） */
+.pure-home-social-flip {
+  transform-origin: center;
+  animation: pure-home-social-flip 6s ease-in-out infinite;
+}
+
+@keyframes pure-home-social-flip {
+  0%,
+  50%,
+  100% {
+    transform: scaleX(1);
+  }
+
+  8%,
+  42% {
+    transform: scaleX(-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pure-home-social-flip {
+    animation: none;
+  }
 }
 
 .pure-home-content {

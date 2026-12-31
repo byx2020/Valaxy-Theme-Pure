@@ -21,6 +21,11 @@ export interface PureHomeSocial {
    * 用于将不同设计密度的图标统一到相同的视觉高度
    */
   scale?: number
+  /**
+   * 是否启用周期性左右镜像翻转动效（默认关闭）；
+   * 仅在首页社交图标行生效，`prefers-reduced-motion: reduce` 时自动停用。
+   */
+  flip?: boolean
 }
 
 export interface PureProjectItem {

@@ -18,7 +18,7 @@
 - **主题与界面可调**：主色支持 `#hex` / `rgb()` / `hsl()`，自动推导或显式指定暗色主色；支持全站字体 `font`、文章首行缩进 `post.firstLineIndent`、顶栏搜索入口、背景不透明度 `header.backgroundOpacity` 与背景模糊 `header.backgroundBlur`。
 - **中文阅读细节**：默认日期格式 `yyyy年MM月dd日`，支持自定义 `dateFormat`；存在独立更新日期时，文章页日期可在更新日期与发布日期之间切换；文章列表卡片将日期、字数与阅读时长合并展示；文章语言标识在浏览器语言与文章语言不一致时显示，一致时自动隐藏。
 - **Waline 评论与信息栏**：集成 Waline，评论时间可跟随全站日期格式或单独配置（`comments.walineDateFormat`）；浏览量、评论数及元信息使用统一图标。
-- **首页与个性化**：头像与作者回退、可选动态头像（`home.avatarAnimated`）、品牌色社交图标、随机语录与重访刷新（`home.quote.refresh`）、关于区块、项目卡片、最新文章列表与子站卡片区（`home.sites`：右侧背景图、标题简介与站点等圆形链接按钮）；首页区块标题列宽度可通过 `home.sectionTitleWidth` 调整（默认 `80px`）。
+- **首页与个性化**：头像与作者回退、可选动态头像（`home.avatarAnimated`）、品牌色社交图标、随机语录与重访刷新（`home.quote.refresh`）、关于区块、项目卡片、最新文章列表与子站卡片区（`home.sites`：右侧背景图、标题简介与站点等圆形链接按钮）；首页区块标题列宽度可通过 `home.sectionTitleWidth` 调整（默认 `80px`），社交图标支持按项开启周期性镜像翻转动效（`home.socials[].flip`）。
 - **内容组件**：`PureTimeline`、`PureCard`、`PureCollapse`、`PureTabs` / `PureTabItem`、`PureAside`、`PureSteps`、`PureCardList`、`PureLinkCard`、`PureButton`、`PureSpoiler`、`PureLabel`、`PureFormattedDate`、`PureQRCode`。
 - **Markdown 增强**：Shiki 双主题代码高亮、代码复制、medium-zoom 灯箱、`demo` 交互演示容器、2px 网格表格、外链 `↗` 与长代码块折叠。
 - **周边功能**：`zh-CN` / `en` 界面文案与 CSS i18n、页脚版权与备案信息、`theme-color` 与 `heroImage` 分享图映射、暗色模式。
@@ -26,7 +26,7 @@
 ## 相对上游的差异
 
 - **框架迁移**：由 Astro 改为 Valaxy（Vue 3 单文件组件，使用 Valaxy 原生布局、路由、SSG、i18n、Waline 与 SEO）。
-- **新增可配置项**：`font`、`dateFormat`、`comments.walineDateFormat`、`post.firstLineIndent`、`home.avatarAnimated`、`home.quote.refresh`、`home.sectionTitleWidth`、`home.sites`、`header.backgroundOpacity`、`header.backgroundBlur` 等均带类型与默认值。
+- **新增可配置项**：`font`、`dateFormat`、`comments.walineDateFormat`、`post.firstLineIndent`、`home.avatarAnimated`、`home.quote.refresh`、`home.sectionTitleWidth`、`home.socials[].flip`、`home.sites`、`header.backgroundOpacity`、`header.backgroundBlur` 等均带类型与默认值。
 - **阅读体验**：更新/发布日期点击切换、列表元信息合并展示、字数与中文阅读时长、语言标识自动隐藏、浏览量/评论数图标。
 - **静态路由**：分页与标签路由由主题默认注入，减少站点 `vite.config.ts` 中的模板代码。
 - **搜索**：采用 Valaxy Fuse 本地搜索（在 `site.config.ts` 中启用 `search.enable`）。
