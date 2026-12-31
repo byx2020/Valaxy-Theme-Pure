@@ -5,6 +5,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useThemeConfig } from '../composables'
 import themePkg from '../package.json' with { type: 'json' }
+import PureSocialIcon from './PureSocialIcon.vue'
 
 const siteConfig = useSiteConfig()
 const themeConfig = useThemeConfig()
@@ -88,7 +89,7 @@ const themeVersion = themePkg.version
           :title="item.name"
           class="pure-footer-social"
         >
-          <span :class="item.icon" />
+          <PureSocialIcon :icon="item.icon" size="1.25rem" />
         </a>
       </div>
     </div>
