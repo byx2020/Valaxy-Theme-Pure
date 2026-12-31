@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import type { PureFooterSocial } from '../types'
 import { useSiteConfig, withBase } from 'valaxy'
 import valaxyPkg from 'valaxy/package.json' with { type: 'json' }
 import { computed } from 'vue'
@@ -13,7 +14,7 @@ const { t } = useI18n()
 
 const year = new Date().getFullYear()
 const since = computed(() => themeConfig.value.footer?.since ?? year)
-const socials = computed(() => {
+const socials = computed<PureFooterSocial[]>(() => {
   const configured = themeConfig.value.footer?.social
   if (Array.isArray(configured))
     return configured
@@ -89,7 +90,7 @@ const themeVersion = themePkg.version
           :title="item.name"
           class="pure-footer-social"
         >
-          <PureSocialIcon :icon="item.icon" size="1.25rem" />
+          <PureSocialIcon :icon="item.icon" :scale="item.scale" size="1.25rem" />
         </a>
       </div>
     </div>

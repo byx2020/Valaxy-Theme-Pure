@@ -154,6 +154,11 @@ export interface PureFooterSocial {
   name: string
   link: string
   icon: string
+  /**
+   * 视觉缩放系数（仅缩放图标视觉，不改变布局盒尺寸），
+   * 用于校准不同设计密度图标在页脚中的视觉高度
+   */
+  scale?: number
 }
 
 export interface PureColorConfig {
