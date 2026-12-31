@@ -22,7 +22,7 @@ function linkLabel(type: unknown) {
       :src="site.background"
       alt=""
       width="800"
-      height="520"
+      height="360"
       loading="lazy"
       decoding="async"
       aria-hidden="true"
@@ -60,6 +60,7 @@ function linkLabel(type: unknown) {
 <style scoped>
 .pure-site-card {
   position: relative;
+  isolation: isolate;
   height: 100%;
   overflow: hidden;
   border: 1px solid hsl(var(--pure-border));
@@ -75,11 +76,31 @@ function linkLabel(type: unknown) {
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
 }
 
+/* 悬停整卡变暗：轻量遮罩覆盖整张卡片（含文字与背景图），不拦截点击 */
+.pure-site-card::after {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background-color: rgb(0 0 0 / 0);
+  content: '';
+  pointer-events: none;
+  transition: background-color 0.2s ease;
+}
+
+.pure-site-card:hover::after {
+  background-color: rgb(0 0 0 / 0.045);
+}
+
+html.dark .pure-site-card:hover::after {
+  background-color: rgb(0 0 0 / 0.16);
+}
+
 .pure-site-card-bg {
   position: absolute;
   top: 0;
   right: 0;
-  z-index: 0;
+  z-index: -1;
   display: block;
   width: 50%;
   max-width: none;
@@ -102,8 +123,6 @@ html.dark .pure-site-card-bg {
 }
 
 .pure-site-card-body {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -112,7 +131,7 @@ html.dark .pure-site-card-bg {
 }
 
 .pure-site-card-body.has-background {
-  margin-inline-end: 5rem;
+  padding-inline-end: 5rem;
 }
 
 .pure-site-card-title {
@@ -128,9 +147,26 @@ html.dark .pure-site-card-bg {
   transition: color 0.2s ease;
 }
 
+/* 整卡跳转：伪元素铺满卡片，卡片内其余文字不可点但均可触发同一链接 */
+.pure-site-card-title::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 1rem;
+  content: '';
+}
+
 .pure-site-card-title:hover,
 .pure-site-card-title:focus-visible {
   color: hsl(var(--pure-primary));
+}
+
+.pure-site-card-title:focus-visible {
+  outline: none;
+}
+
+.pure-site-card-title:focus-visible::after {
+  box-shadow: inset 0 0 0 2px hsl(var(--pure-primary));
 }
 
 .pure-site-card-desc {
@@ -140,12 +176,15 @@ html.dark .pure-site-card-bg {
   color: hsl(var(--pure-muted-foreground));
   font-size: 0.875rem;
   line-height: 1.5;
+  min-height: 2.625rem;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
 }
 
 .pure-site-card-links {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -173,7 +212,6 @@ html.dark .pure-site-card-bg {
   color: hsl(var(--pure-foreground));
 }
 
-.pure-site-card-title:focus-visible,
 .pure-site-card-link:focus-visible {
   outline: 2px solid hsl(var(--pure-primary));
   outline-offset: 2px;
@@ -191,8 +229,8 @@ html.dark .pure-site-card-bg {
     padding: 0.5rem 0.75rem;
   }
 
-  .pure-site-card-desc {
-    min-height: 2.625rem;
+  .pure-site-card-body.has-background {
+    padding-inline-end: 5rem;
   }
 
   .pure-site-card-links {
@@ -206,6 +244,7 @@ html.dark .pure-site-card-bg {
 
 @media (prefers-reduced-motion: reduce) {
   .pure-site-card,
+  .pure-site-card::after,
   .pure-site-card-title,
   .pure-site-card-link {
     transition: none;
