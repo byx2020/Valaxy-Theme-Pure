@@ -106,6 +106,12 @@ export interface PureHomeConfig {
    * 弱网、减少动态效果、加载失败时保持静态首帧。缺省时不加载动画，保持单图行为。
    */
   avatarAnimated?: string
+  /**
+   * 低像素密度屏幕使用的动态头像小图地址（可选，如 180×180）。
+   * 配置后当 `devicePixelRatio <= 1.5` 时优先加载该文件以减少流量，高像素密度屏幕仍使用 `avatarAnimated`；
+   * 未配置时始终使用 `avatarAnimated`。
+   */
+  avatarAnimatedSmall?: string
   /** 首页展示的作者名，缺省回退 `siteConfig.author.name` 或站点标题 */
   author?: string
   /**

@@ -46,6 +46,7 @@ const sectionTitleWidth = computed(() => `${resolvePureSectionTitleWidth(home.va
         v-if="avatar"
         :src="avatar"
         :animated-src="home.avatarAnimated"
+        :animated-src-small="home.avatarAnimatedSmall"
         :alt="authorName"
       />
       <div class="pure-home-intro">

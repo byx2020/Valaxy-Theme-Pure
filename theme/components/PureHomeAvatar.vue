@@ -133,15 +133,22 @@ const props = withDefaults(defineProps<{
   src: string
   /** 可选动态头像地址；为空时不加载任何动画，保持原有行为 */
   animatedSrc?: string
+  /** 可选低像素密度动态头像小图；devicePixelRatio ≤ 1.5 时优先使用 */
+  animatedSrcSmall?: string
   /** 头像替代文本 */
   alt: string
 }>(), {
   animatedSrc: undefined,
+  animatedSrcSmall: undefined,
 })
+
+/** 低像素密度阈值：devicePixelRatio 不超过该值时优先加载 avatarAnimatedSmall */
+const AVATAR_SMALL_MAX_DPR = 1.5
 
 const posterFailed = ref(false)
 const animRequested = ref(false)
 const playing = ref(false)
+const activeAnimatedSrc = ref<string | undefined>(undefined)
 const posterEl = ref<HTMLImageElement | null>(null)
 const animEl = ref<HTMLImageElement | null>(null)
 
@@ -184,8 +191,8 @@ async function handleAnimLoad() {
 }
 
 function handleAnimError() {
-  if (props.animatedSrc)
-    avatarAnimStatus.set(props.animatedSrc, 'failed')
+  if (activeAnimatedSrc.value)
+    avatarAnimStatus.set(activeAnimatedSrc.value, 'failed')
   playing.value = false
   animRequested.value = false
 }
@@ -207,10 +214,15 @@ onMounted(() => {
   }
   if (!shouldLoadAvatarAnimation())
     return
-  if (avatarAnimStatus.get(props.animatedSrc) === 'failed')
+
+  const dpr = window.devicePixelRatio || 1
+  const url = props.animatedSrcSmall && dpr <= AVATAR_SMALL_MAX_DPR
+    ? props.animatedSrcSmall
+    : props.animatedSrc
+  activeAnimatedSrc.value = url
+  if (avatarAnimStatus.get(url) === 'failed')
     return
 
-  const url = props.animatedSrc
   const start = () => {
     if (unmounted || posterFailed.value)
       return
@@ -272,7 +284,7 @@ onBeforeUnmount(() => {
       ref="animEl"
       class="pure-home-avatar-anim"
       :class="{ 'is-ready': playing }"
-      :src="animatedSrc"
+      :src="activeAnimatedSrc"
       alt=""
       aria-hidden="true"
       width="112"
