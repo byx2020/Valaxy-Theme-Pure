@@ -26,7 +26,7 @@
 ## 相对上游的差异
 
 - **框架迁移**：由 Astro 改为 Valaxy（Vue 3 单文件组件，使用 Valaxy 原生布局、路由、SSG、i18n、Waline 与 SEO）。
-- **新增可配置项**：`font`、`dateFormat`、`comments.walineDateFormat`、`post.firstLineIndent`、`home.avatarAnimated`、`home.quote.refresh`、`home.sectionTitleWidth`、`home.socials[].flip`、`footer.social[].scale`、`home.sites`、`header.backgroundOpacity`、`header.backgroundBlur` 等均带类型与默认值。
+- **新增可配置项**：`font`、`dateFormat`、`comments.walineDateFormat`、`post.firstLineIndent`、`home.avatarAnimated`、`home.quote.refresh`、`home.sectionTitleWidth`、`home.socials[].flip`、`home.projects[].imageSrcset`、`footer.social[].scale`、`home.sites`、`header.backgroundOpacity`、`header.backgroundBlur` 等均带类型与默认值。
 - **阅读体验**：更新/发布日期点击切换、列表元信息合并展示、字数与中文阅读时长、语言标识自动隐藏、浏览量/评论数图标。
 - **静态路由**：分页与标签路由由主题默认注入，减少站点 `vite.config.ts` 中的模板代码。
 - **搜索**：采用 Valaxy Fuse 本地搜索（在 `site.config.ts` 中启用 `search.enable`）。

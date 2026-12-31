@@ -21,6 +21,8 @@ withDefaults(defineProps<{
       v-if="project.image"
       class="pure-project-image"
       :src="project.image"
+      :srcset="project.imageSrcset"
+      :sizes="project.imageSizes"
       :alt="project.title"
       :loading="priority ? 'eager' : 'lazy'"
       :fetchpriority="priority ? 'high' : undefined"

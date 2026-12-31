@@ -33,6 +33,16 @@ export interface PureProjectItem {
   description: string
   link: string
   image?: string
+  /**
+   * 背景图响应式候选（原生 `srcset` 语法），如
+   * `/images/projects/cover-400.<hash>.webp 400w, /images/projects/cover-800.<hash>.webp 800w`
+   */
+  imageSrcset?: string
+  /**
+   * 配合 `imageSrcset` 使用的 `sizes` 属性，描述卡片在不同视口的展示宽度；
+   * 缺省时由浏览器按 `100vw` 估算
+   */
+  imageSizes?: string
 }
 
 /** 子站卡片底部圆形链接按钮的类型 */
